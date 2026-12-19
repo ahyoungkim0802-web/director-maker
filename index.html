@@ -10,16 +10,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="원장 메이커">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ahyoungkim0802-web.github.io/director-maker/">
 <meta property="og:title" content="원장 메이커 · 학원 키우는 도트 육성 게임">
 <meta property="og:description" content="실전 미션을 실행하고 인증샷을 남기면 학원이 자란다. Lv.1 1인 공부방 → Lv.5 월 5천 전설의 원장!">
-<meta property="og:image" content="https://ahyoungkim0802-web.github.io/director-maker/og-image.png">
+<meta property="og:image" content="./og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="원장 메이커 · 학원 키우는 도트 육성 게임">
 <meta name="twitter:description" content="실전 미션을 실행하고 인증샷을 남기면 학원이 자란다. Lv.1 1인 공부방 → Lv.5 월 5천 전설의 원장!">
-<meta name="twitter:image" content="https://ahyoungkim0802-web.github.io/director-maker/og-image.png">
+<meta name="twitter:image" content="./og-image.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -83,9 +82,41 @@ main{max-width:1060px;margin:0 auto;padding:14px 14px 124px}
 }
 
 /* ---------- hero ---------- */
-.scene-wrap{position:relative;background:#F8EED8;border-bottom:2px solid var(--ink);padding-top:10px}
+.scene-wrap{position:relative;background:#0B1A34;border-bottom:2px solid var(--ink);padding-top:10px}
 #sceneCanvas{display:block;width:100%;height:auto;aspect-ratio:180/110}
-.scene-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.scene-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:0 12px 8px}
+.scene-wrap .chip{background:rgba(234,244,255,.08);border-color:rgba(90,209,255,.6);color:#EAF4FF}
+.scene-wrap .chip.navy{background:#FFD24D;color:#0F1E36;border-color:#FFD24D}
+.scene-wrap .chip.streak{background:rgba(255,210,77,.14);color:#FFD24D;border-color:rgba(255,210,77,.85)}
+.chip-bp{margin-left:auto;background:rgba(90,209,255,.14) !important;border-color:rgba(143,228,255,.75) !important;color:#CBEEFF !important;cursor:pointer;transition:transform .08s}
+.chip-bp:active{transform:translateY(1px)}
+.chip-bp[aria-pressed="true"]{background:#FFD24D !important;color:#0F1E36 !important;border-color:#FFD24D !important}
+.bp-ico{display:inline-block;flex:none;vertical-align:-1px}
+/* 성장 청사진 5단계 로드맵 */
+.bp-road{border-top:2px solid var(--ink);padding:10px 12px 12px;background:linear-gradient(180deg,#FFFDF7,#F5EEDD)}
+.bp-road-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.bp-road-title{font-family:var(--font-pixel);font-size:12px;color:var(--ink);display:inline-flex;align-items:center;gap:5px;line-height:1.1;white-space:nowrap}
+.bp-road-title small{font-family:var(--font-body);font-size:10px;color:var(--ink-2)}
+.bp-road-now{font-family:var(--font-pixel);font-size:9.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bp-stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.bp-stage{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:3px 3px 5px;border:1.8px solid rgba(34,48,79,.35);border-radius:11px;background:#0F1E36;min-width:0;cursor:pointer;text-align:center;transition:transform .08s, border-color .15s}
+.bp-stage:active{transform:translateY(1px)}
+.bp-stage canvas{display:block;width:100%;height:auto;aspect-ratio:180/110;border-radius:6px;background:#0B1A34}
+.bp-stage b{font-family:var(--font-pixel);font-weight:400;font-size:9px;line-height:1.1;color:#EAF4FF;margin-top:2px}
+.bp-stage span{font-size:8.5px;line-height:1.15;color:#9FC4E8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em}
+.bp-stage.done{border-color:rgba(90,209,255,.65)}
+.bp-stage.future canvas{opacity:.86}
+.bp-stage.cur{border-color:#C8942B;box-shadow:0 0 0 2px #F3C651}
+.bp-stage.cur b{color:#FFD24D}
+.bp-stage.cur span{color:#FFE9A8}
+.bp-stage.preview{outline:3px solid #4A7BB0;outline-offset:1px}
+.bp-tag{position:absolute;left:5px;top:5px;font-style:normal;font-family:var(--font-pixel);font-size:7.5px;line-height:1;padding:2px 4px;border-radius:99px;background:#FFD24D;color:#0F1E36;pointer-events:none}
+.bp-stage.done .bp-tag{background:#5AD1FF;color:#0F1E36}
+.bp-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:7px 10px;border:1.6px dashed var(--blue);border-radius:12px;background:#EAF2FA}
+.bp-preview-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.bp-preview-txt b{font-family:var(--font-pixel);font-weight:400;font-size:10.5px;color:#2B5280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-preview-txt small{font-size:10px;color:var(--ink-2)}
+.bp-preview-exit{flex:none;font-family:var(--font-pixel);font-size:9.5px;padding:7px 9px;border-radius:99px;border:1.6px solid var(--ink);background:var(--ink);color:#FFF6E4;line-height:1}
 .chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-pixel);font-size:10.5px;line-height:1;padding:6px 9px;border-radius:999px;border:1.8px solid var(--ink);background:var(--paper);white-space:nowrap}
 .chip.navy{background:var(--ink);color:#FFF6E4}
 .chip.gold{background:var(--gold-bright)}
@@ -355,6 +386,7 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
           <span class="chip navy" id="lvChip">Lv.1 · 1인 공부방</span>
           <span class="chip" id="studentChip">원생 5명</span>
           <span class="chip streak" id="streakChip" hidden>연속 1일</span>
+          <button class="chip chip-bp" type="button" id="bpToggle" aria-pressed="false" title="Lv.1→Lv.5 학원이 커지는 청사진 보기"><svg class="bp-ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2.6 13.4V2.6l10.8 10.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.4 10.6V8l2.6 2.6z" fill="currentColor"/></svg><span id="bpToggleTxt">성장 청사진</span></button>
         </div>
         <canvas id="sceneCanvas" width="1080" height="660" role="img" aria-label="내 학원과 원장님 캐릭터가 레벨에 따라 성장하는 도트 그림"></canvas>
       </div>
@@ -368,6 +400,17 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
           <span class="next-text" id="nextText">다음 · Lv.2 동네 소수정예</span>
           <span class="bar"><i id="nextBar"></i></span>
           <span class="next-pct" id="nextPct">0%</span>
+        </div>
+      </div>
+      <div class="bp-road" aria-label="성장 청사진 5단계 로드맵">
+        <div class="bp-road-head">
+          <span class="bp-road-title"><svg class="bp-ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2.6 13.4V2.6l10.8 10.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.4 10.6V8l2.6 2.6z" fill="currentColor"/></svg> 성장 청사진 <small>5단계 로드맵</small></span>
+          <span class="bp-road-now" id="bpRoadNow">Lv.1 / 5 · 1인 공부방</span>
+        </div>
+        <div class="bp-stages" id="bpStages" role="group" aria-label="레벨별 청사진 미리보기"></div>
+        <div class="bp-preview-bar" id="bpPreviewBar" hidden>
+          <span class="bp-preview-txt"><b id="bpPreviewTxt">Lv.3 미리보기</b><small id="bpPreviewNote"></small></span>
+          <button class="bp-preview-exit" type="button" id="bpPreviewExit">내 학원 보기</button>
         </div>
       </div>
     </section>
@@ -625,6 +668,7 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:20px;text-align:center">원장 메이커를 쓰려면 JavaScript를 켜 주세요.</p></noscript>
 
+<script src="./blueprint.js"></script>
 <script>
 (function(){
 'use strict';
@@ -909,318 +953,34 @@ function toast(msg){
 }
 
 /* ============================================================
-   SCENE PIXEL ART  (virtual 180 × 110 grid)
+   SCENE — 성장 청사진(Blueprint) 렌더  (엔진: ./blueprint.js)
    ============================================================ */
 function drawScene(ctx, W, H, opt){
-  const lv = opt.level || 1;
-  const t = opt.t || 0;
-  const academy = (opt.academy || "나의 첫 학원").trim().slice(0, 14);
-  const u = W / 180;
-  ctx.save();
-  ctx.imageSmoothingEnabled = false;
-  const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x * u), Math.round(y * u), Math.max(1, Math.ceil(w * u)), Math.max(1, Math.ceil(h * u))); };
-  const disc = (cx, cy, r, c) => { for(let y = -r; y <= r; y++){ const hw = Math.floor(Math.sqrt(Math.max(0, r * r - y * y))); R(cx - hw, cy + y, hw * 2 + 1, 1.1, c); } };
-  const sparkle = (x, y, s, c) => { R(x - s, y - 0.5, s * 2, 1.05, c); R(x - 0.5, y - s, 1.05, s * 2, c); };
-  const n2 = (v) => Math.round(v * 100) / 100;
-  const sign = (str, cx, cy, maxW, sizeV, color) => {
-    let px = sizeV * u;
-    ctx.font = px + "px Galmuri11";
-    while(ctx.measureText(str).width > maxW * u && px > 5){ px -= 0.4; ctx.font = px + "px Galmuri11"; }
-    ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(str, cx * u, cy * u + px * 0.04);
-    ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-  };
-
-  /* ---- sky ---- */
-  R(0, 0, 180, 110, "#F8EFDB");
-  R(0, 0, 180, 28, "#F2E4C8");
-  R(0, 28, 180, 30, "#F6EAD2");
-  R(0, 58, 180, 30, "#FAF1E0");
-  disc(155, 15, 6.6, "#F4C56A");
-  disc(155, 15, 4.2, "#FFE09E");
-  const cloud = (cx, cy, s) => {
-    R(cx, cy, 16 * s, 3.4, "#FFFCF3");
-    R(cx + 2.5 * s, cy - 2.4, 6 * s, 2.8, "#FFFCF3");
-    R(cx + 7.5 * s, cy - 3.4, 5.5 * s, 3.8, "#FFFCF3");
-    R(cx, cy + 3.2, 16 * s, 1.1, "#EBDDC4");
-  };
-  cloud(((14 + t * 2.2) % 206) - 18, 10, 1);
-  cloud(((84 + t * 1.4) % 206) - 18, 20, 0.8);
-  cloud(((122 + t * 2.8) % 206) - 18, 7, 0.62);
-
-  /* ---- ground ---- */
-  R(0, 86, 180, 24, "#DFE7CD");
-  R(0, 86, 180, 1.2, "#C7D4B1");
-  R(0, 92, 180, 10.5, "#F0E1C5");
-  R(0, 92, 180, 1.1, "#E1CFAC");
-  R(0, 102.5, 180, 1.1, "#E1CFAC");
-  R(0, 103.6, 180, 6.4, "#D7E1C3");
-  [[8,99],[24,100],[58,100],[96,99],[142,100],[168,99],[118,104],[40,105],[150,105]].forEach(g => {
-    R(g[0], g[1] - 2.2, 1, 2.4, "#8FB37E"); R(g[0] - 1.6, g[1] - 1.4, 1, 1.6, "#9FC08D"); R(g[0] + 1.5, g[1] - 1.8, 1, 2, "#9FC08D");
-  });
-
-  /* ---- part helpers ---- */
-  const win = (x, y, w, h) => {
-    R(x - 1.1, y - 1.1, w + 2.2, h + 2.2, "#22304F");
-    R(x, y, w, h, "#FFE9B5");
-    R(x, y, w, 1.1, "#F5D183");
-    R(x + w / 2 - 0.6, y, 1.2, h, "#22304F");
-    R(x, y + h / 2 - 0.6, w, 1.2, "#22304F");
-    R(x + 1.2, y + 1.2, 2, 1.6, "#FFFBF0");
-  };
-  const door = (x, y, w, h, c) => {
-    R(x - 1.1, y - 1.1, w + 2.2, h + 1.1, "#22304F");
-    R(x, y, w, h, c || "#C68B52");
-    R(x + 1.4, y + 1.4, w - 2.8, 3.4, "#FFE9B5");
-    R(x + w - 3.2, y + h / 2 - 0.7, 1.3, 1.3, "#F3C651");
-  };
-  const awning = (x, w, y, c1, c2) => {
-    const n = Math.max(3, Math.round(w / 6));
-    const sw = w / n;
-    for(let i = 0; i < n; i++){
-      R(x + i * sw, y, sw, 4.4, i % 2 ? c2 : c1);
-      R(x + i * sw + 0.7, y + 4.4, sw - 1.4, 1.4, i % 2 ? c2 : c1);
-    }
-    R(x, y - 0.8, w, 1.1, "#22304F");
-  };
-  const tree = (cx, feet, s) => {
-    s = s || 1;
-    R(cx - 1.4 * s, feet - 14 * s, 2.8 * s, 14 * s, "#8A5A3B");
-    disc(cx, feet - 20 * s, 6.5 * s, "#7BA36E");
-    disc(cx - 2 * s, feet - 22 * s, 3.6 * s, "#8DB37E");
-    disc(cx + 2.6 * s, feet - 18.5 * s, 3 * s, "#6C9560");
-  };
-  const banner = (x, feet, c) => {
-    R(x, feet - 24, 1.3, 24, "#22304F");
-    R(x - 0.4, feet - 1.4, 4.6, 1.6, "#22304F");
-    R(x + 1.3, feet - 24, 9, 13, c);
-    R(x + 2.4, feet - 21.4, 6.8, 1.1, "#FFF6E4");
-    R(x + 2.4, feet - 18.8, 6.8, 1.1, "#FFF6E4");
-    R(x + 2.4, feet - 16.2, 4.4, 1.1, "#FFF6E4");
-  };
-  const kid = (x, feet, body, hair, cheer) => {
-    R(x - 0.3, feet - 1.2, 7.6, 1.4, "rgba(34,48,79,.14)");
-    R(x + 1.2, feet - 4, 1.7, 3, "#3A4460"); R(x + 4.1, feet - 4, 1.7, 3, "#3A4460");
-    R(x, feet - 11.4, 7, 7.4, body);
-    if(cheer){ R(x - 1.8, feet - 16.6, 1.7, 5.6, body); R(x + 7.1, feet - 16.6, 1.7, 5.6, body); }
-    else { R(x - 1.3, feet - 10.8, 1.4, 5, body); R(x + 6.9, feet - 10.8, 1.4, 5, body); }
-    R(x + 0.9, feet - 18.6, 5.2, 5.2, "#F7D2B0");
-    R(x + 0.5, feet - 19.8, 6, 2.6, hair);
-    R(x + 0.5, feet - 17.8, 1.4, 2, hair); R(x + 5.1, feet - 17.8, 1.4, 2, hair);
-    R(x + 2, feet - 17, 0.85, 0.85, "#22304F"); R(x + 4, feet - 17, 0.85, 0.85, "#22304F");
-    R(x + 2.6, feet - 15.4, 1.4, 0.7, "#B75B4A");
-  };
-  const keyShape = (kx, ky) => {
-    R(kx, ky, 3.4, 3.4, "#E9B949"); R(kx + 1.1, ky + 1.1, 1.2, 1.2, "#22304F");
-    R(kx + 1.4, ky + 3.4, 0.9, 3.6, "#E9B949"); R(kx + 2.3, ky + 5, 1.3, 0.9, "#E9B949");
-  };
-  const trophyShape = (x, feet) => {
-    R(x + 2, feet - 10, 10, 10, "#E7DDC8"); R(x + 2, feet - 10, 10, 1.2, "#CBBFA6");
-    R(x + 3.4, feet - 12.4, 7.2, 2.4, "#C9922E");
-    R(x + 4.4, feet - 14, 2.4, 2, "#E9B949");
-    R(x + 3, feet - 21.5, 8, 7.5, "#E9B949");
-    R(x + 2.4, feet - 20.6, 1.5, 4.6, "#E9B949"); R(x + 10.1, feet - 20.6, 1.5, 4.6, "#E9B949");
-    R(x + 2.4, feet - 17.4, 1.5, 1.4, "#C9922E"); R(x + 10.1, feet - 17.4, 1.5, 1.4, "#C9922E");
-    R(x + 5, feet - 20.6, 1.4, 2, "#FFF3C4");
-    sparkle(x + 7, feet - 24.4, 1.1, "#FFF1B8");
-  };
-  const director = (x, f, lvl) => {
-    R(x - 1, f - 1.3, 17, 1.6, "rgba(34,48,79,.16)");
-    if(lvl >= 4){
-      const cape = lvl >= 5 ? "#C9922E" : "#22304F";
-      R(x - 2.6, f - 19, 4, 13, cape); R(x + 13.6, f - 19, 4, 13, cape);
-      R(x - 2.6, f - 19, 20.2, 2.2, cape);
-    }
-    R(x + 3.4, f - 7.4, 2.8, 7.4, "#2C3854"); R(x + 8.2, f - 7.4, 2.8, 7.4, "#2C3854");
-    R(x + 2.4, f - 1.8, 4.4, 1.8, "#1B2438"); R(x + 7.8, f - 1.8, 4.4, 1.8, "#1B2438");
-    const outfit = [null, "#E2A85C", "#D9795C", "#4F7FA8", "#22304F", "#E9B949"][lvl];
-    R(x + 1.6, f - 17.2, 11.6, 11, outfit);
-    R(x + 5.2, f - 17.2, 4.4, 3, "#FFF8EA");
-    if(lvl === 1){ R(x + 4.4, f - 13.4, 6, 7, "#FFF3DC"); R(x + 5.4, f - 10.4, 4, 0.9, "#D9B98A"); }
-    if(lvl === 2){ R(x + 7.1, f - 14, 1.1, 1.1, "#FFF3DC"); R(x + 7.1, f - 11.4, 1.1, 1.1, "#FFF3DC"); }
-    if(lvl === 3){ R(x + 9.6, f - 15.6, 2.2, 2.2, "#F3C651"); R(x + 7.1, f - 13.4, 1.1, 1.1, "#FFF3DC"); }
-    if(lvl === 4){ R(x + 1.6, f - 17.2, 11.6, 1.3, "#E9B949"); R(x + 7.1, f - 13.4, 1.1, 1.1, "#E9B949"); R(x + 7.1, f - 10.8, 1.1, 1.1, "#E9B949"); }
-    if(lvl === 5){ R(x + 2, f - 16.6, 3.2, 10, "#D96C4D"); R(x + 9.2, f - 16.8, 2.4, 2.4, "#FFF3DC"); R(x + 1.6, f - 17.2, 11.6, 1.3, "#FFF3DC"); }
-    R(x - 0.6, f - 16.2, 2.4, 7.8, outfit); R(x + 13, f - 16.2, 2.4, 7.8, outfit);
-    R(x - 0.6, f - 8.8, 2.4, 1.8, "#F7D2B0"); R(x + 13, f - 8.8, 2.4, 1.8, "#F7D2B0");
-    R(x + 5.6, f - 19.4, 3.6, 2.6, "#EDBE9A");
-    R(x + 3.4, f - 26.6, 8.4, 8, "#F7D2B0");
-    R(x + 3, f - 27.8, 9.2, 3.4, "#2B2F45");
-    R(x + 2.6, f - 26.4, 1.8, 4.2, "#2B2F45"); R(x + 11, f - 26.4, 1.8, 4.2, "#2B2F45");
-    R(x + 6.8, f - 30.2, 3.2, 2.8, "#2B2F45");
-    R(x + 4.9, f - 23.6, 1.2, 1.3, "#22304F"); R(x + 8.7, f - 23.6, 1.2, 1.3, "#22304F");
-    R(x + 4.1, f - 21.8, 1.4, 1, "#F2A48E"); R(x + 9.4, f - 21.8, 1.4, 1, "#F2A48E");
-    R(x + 6.6, f - 21.4, 2.2, 0.8, "#B75B4A");
-    if(lvl >= 2){
-      R(x + 4.3, f - 24.2, 2.7, 0.7, "#22304F"); R(x + 8.2, f - 24.2, 2.7, 0.7, "#22304F"); R(x + 7, f - 23.9, 1.3, 0.6, "#22304F");
-    }
-    if(lvl === 1){ R(x + 14.2, f - 14.4, 3.4, 4.6, "#4A7BB0"); R(x + 14.2, f - 14.4, 3.4, 0.9, "#FFF3DC"); }
-    if(lvl === 2){ R(x + 15.2, f - 22.6, 1.2, 13, "#8A5A3B"); R(x + 14.4, f - 24.2, 2.8, 2, "#E9B949"); }
-    if(lvl === 3){ R(x + 13.8, f - 14.6, 4, 5.6, "#FFF3DC"); R(x + 13.8, f - 14.6, 4, 1.2, "#22304F"); R(x + 14.6, f - 12.4, 2.4, 0.8, "#5A6786"); R(x + 14.6, f - 10.8, 2.4, 0.8, "#5A6786"); }
-    if(lvl === 4){ keyShape(x + 14, f - 12.4); keyShape(x - 4.4, f - 24); }
-    if(lvl === 5){
-      R(x + 2.6, f - 32, 10, 2.8, "#E9B949");
-      R(x + 2.6, f - 34.2, 2, 2.4, "#E9B949"); R(x + 6.8, f - 34.8, 2.2, 2.8, "#E9B949"); R(x + 10.6, f - 34.2, 2, 2.4, "#E9B949");
-      R(x + 6.9, f - 31.6, 1.6, 1.4, "#D96C4D");
-      R(x - 5.6, f - 17.4, 5, 4.4, "#E9B949"); R(x - 6.8, f - 16.6, 1.3, 2, "#E9B949"); R(x - 0.6, f - 16.6, 1.3, 2, "#E9B949");
-      R(x - 3.8, f - 13, 1.6, 2.4, "#E9B949"); R(x - 4.6, f - 10.8, 3.2, 1.4, "#C9922E");
-      sparkle(x - 3.4, f - 20.4, 1.2, "#FFF1B8"); sparkle(x + 15.6, f - 24, 1.2, "#FFF1B8"); sparkle(x - 7, f - 27, 0.9, "#F3C651");
-    }
-  };
-
-  /* ---- level layouts ---- */
-  if(lv === 1){
-    // 1인 공부방: 아담한 상가주택 한 칸
-    R(50, 42, 64, 48, "#22304F");
-    R(51.4, 50, 61.2, 38.6, "#FFF8E8");
-    R(51.4, 42.8, 61.2, 8.4, "#22304F");
-    sign(academy, 82, 47.2, 54, 4.4, "#FFF6E4");
-    R(98, 33.6, 7, 10, "#B85F45"); R(97, 33.6, 9, 2.2, "#8F4732");
-    awning(49, 66, 50, "#D96C4D", "#FFF6E4");
-    win(57, 62, 13, 13);
-    door(92, 64, 14, 25, "#C68B52");
-    R(55, 77, 17, 2.6, "#D96C4D"); R(57, 75.2, 1.4, 1.8, "#6FA06F"); R(61, 74.6, 1.4, 2.4, "#E9B949"); R(65, 75.2, 1.4, 1.8, "#6FA06F");
-    // 책상·스탠드·책 (왼쪽)
-    R(20, 78, 27, 3, "#B57A47"); R(21, 81, 2.6, 15, "#8A5A3B"); R(43, 81,2.6,15,"#8A5A3B");
-    R(23, 74, 8, 4, "#4A7BB0"); R(24.4, 71.4, 7, 2.6, "#D96C4D");
-    R(39, 64, 1.4, 14, "#22304F"); R(36.4, 61.4, 6.6, 3.4, "#E9B949");
-    // 화분 (문 오른쪽)
-    R(110, 82, 8, 6, "#D96C4D"); R(109.4, 82, 9.2, 1.4, "#C05F42");
-    R(112, 75.6, 1.8, 6.4, "#6FA06F"); R(114.4, 73.8, 1.8, 8.2, "#7BA36E"); R(109.8, 77, 1.6, 5, "#8DB37E");
-    kid(118.5, 101, "#E9B949", "#2B2F45");
-    director(131, 101.5, 1);
-    sparkle(30, 22, 1.1, "#F0C66B"); sparkle(140, 30, 0.9, "#F0C66B");
-  } else if(lv === 2){
-    // 동네 소수정예: 어닝 달린 제대로 된 학원
-    R(40, 30, 92, 60, "#22304F");
-    R(41.4, 38.5, 89.2, 50.1, "#FFF8E8");
-    R(41.4, 30.8, 89.2, 8.6, "#22304F");
-    sign(academy, 86, 35.3, 82, 4.6, "#FFF6E4");
-    R(38, 27.2, 96, 3.6, "#22304F");
-    awning(40, 92, 39.4, "#D96C4D", "#FFF6E4");
-    win(46, 56, 21, 17);
-    win(102, 56, 21, 17);
-    door(79, 58, 15, 31, "#C68B52");
-    R(46, 74.4, 21, 2.8, "#D96C4D"); R(50, 72.6, 1.4, 2, "#6FA06F"); R(54, 71.8, 1.4, 2.8, "#E9B949"); R(58, 72.6, 1.4, 2, "#6FA06F"); R(62, 72.6, 1.4, 2, "#8DB37E");
-    R(102, 74.4, 21, 2.8, "#D96C4D"); R(106, 72.6, 1.4, 2, "#6FA06F"); R(110, 71.8, 1.4, 2.8, "#E9B949"); R(114, 72.6, 1.4, 2, "#6FA06F");
-    tree(22, 96, 0.95);
-    banner(152, 97, "#4A7BB0");
-    kid(50, 101, "#E9B949", "#2B2F45"); kid(60, 101, "#4A7BB0", "#5B3A29"); kid(70, 101, "#6FA06F", "#2B2F45");
-    director(122, 101.5, 2);
-    sparkle(36, 14, 1.1, "#F0C66B"); sparkle(122, 10, 0.9, "#F0C66B"); sparkle(14, 44, 0.9, "#F0C66B");
-  } else if(lv === 3){
-    // 대기자 생기는 학원: 2층 건물 + 줄 선 대기자들
-    R(34, 18, 100, 72, "#22304F");
-    R(35.4, 27.5, 97.2, 61.1, "#FFF8E8");
-    R(35.4, 18.8, 97.2, 8.7, "#22304F");
-    sign(academy, 84, 23.3, 90, 4.8, "#FFF6E4");
-    R(32, 15.2, 104, 3.6, "#22304F");
-    R(83, 6.4, 1.4, 9, "#22304F"); R(84.4, 6.4, 8, 5, "#D96C4D"); R(84.4, 9.1, 8, 0.8, "#FFF6E4");
-    R(35.4, 56.4, 97.2, 1.5, "#22304F");
-    win(42, 34, 17, 14); win(66, 34, 17, 14); win(90, 34, 17, 14);
-    win(42, 64, 17, 15); win(94, 64, 17, 15);
-    awning(68, 22, 58, "#4F8C82", "#FFF6E4");
-    door(71, 63, 16, 26, "#C68B52");
-    banner(2.5, 97, "#D96C4D");
-    // 대기 안내판
-    R(128, 80, 14, 10, "#22304F"); R(129.2, 81.2, 11.6, 7.6, "#FFFDF7");
-    sign("대기", 135, 85.1, 10, 2.6, "#22304F");
-    R(133.4, 90, 1.4, 10, "#22304F");
-    // 줄 선 대기자들
-    kid(144, 101, "#4A7BB0", "#2B2F45"); kid(153, 101, "#E9B949", "#5B3A29"); kid(162, 101, "#D96C4D", "#2B2F45"); kid(171, 101, "#6FA06F", "#2B2F45");
-    kid(54, 101, "#E9B949", "#2B2F45"); kid(62, 101, "#6FA06F", "#5B3A29");
-    director(14, 101.5, 3);
-    sparkle(24, 34, 1.1, "#F0C66B"); sparkle(122, 10, 0.9, "#F0C66B"); sparkle(68, 8, 1, "#F0C66B");
-  } else if(lv === 4){
-    // 2관 확장 원장: 본관 + 별관(2관) + 열쇠 두 개
-    R(12, 16, 70, 74, "#22304F");
-    R(13.4, 25.5, 67.2, 63.1, "#FFF8E8");
-    R(13.4, 16.8, 67.2, 8.7, "#22304F");
-    sign(academy, 47, 21.3, 60, 4.4, "#FFF6E4");
-    R(10, 13.2, 74, 3.6, "#22304F");
-    R(18, 4.6, 1.4, 9, "#22304F"); R(19.4, 4.6, 8, 5, "#D96C4D"); R(19.4, 7.2, 8, 0.8, "#FFF6E4");
-    R(13.4, 54.4, 67.2, 1.5, "#22304F");
-    win(18, 31, 14, 14); win(38, 31, 14, 14); win(58, 31, 14, 14);
-    win(18, 62, 14, 16);
-    awning(39, 20, 56.6, "#D96C4D", "#FFF6E4");
-    door(42, 62, 14, 28, "#C68B52");
-    win(58, 62, 14, 14);
-    // 별관 2관
-    R(100, 40, 58, 50, "#22304F");
-    R(101.4, 48.5, 55.2, 40.1, "#FFF4E2");
-    R(101.4, 40.8, 55.2, 7.8, "#22304F");
-    sign("2관", 129, 44.8, 40, 5, "#FFF6E4");
-    R(98, 37.2, 62, 3.6, "#22304F");
-    awning(100, 58, 48.8, "#4F8C82", "#FFF6E4");
-    win(106, 60, 15, 15);
-    door(131, 62, 14, 28, "#C68B52");
-    // 건물 사이 현수막 깃발
-    [["#D96C4D",1],["#E9B949",3],["#4F8C82",5],["#4A7BB0",7]].forEach(f => {
-      const fx = 82 + f[1] * 2.1, fy = 20 + f[1] * f[1] * 0.24;
-      R(fx, fy, 2.6, 3.2, f[0]); R(fx + 0.7, fy + 3.2, 1.2, 1, f[0]);
-    });
-    keyShape(77, 58); keyShape(102.5, 57);
-    kid(26, 101, "#E9B949", "#2B2F45"); kid(36, 101, "#4A7BB0", "#5B3A29"); kid(46, 101, "#6FA06F", "#2B2F45");
-    kid(118, 101, "#D96C4D", "#2B2F45"); kid(128, 101, "#4A7BB0", "#2B2F45");
-    director(86, 101.5, 4);
-    tree(168, 96, 0.9);
-    sparkle(92, 9, 1.1, "#F0C66B"); sparkle(146, 26, 0.9, "#F0C66B"); sparkle(6, 34, 0.9, "#F0C66B");
-  } else {
-    // 월 5천 전설의 원장: 탑이 있는 그랜드 학원 + 트로피 + 축하 깃발
-    R(32, 20, 116, 70, "#22304F");
-    R(33.4, 29.5, 113.2, 59.1, "#FFF8E8");
-    R(33.4, 20.8, 113.2, 8.7, "#22304F");
-    sign(academy, 91, 25.3, 104, 4.8, "#FFF6E4");
-    // 중앙 탑
-    R(74, 6, 34, 15, "#22304F");
-    R(75.4, 6.8, 31.2, 13.2, "#FFF8E8");
-    R(71.6, 3.2, 38.8, 3.6, "#22304F");
-    R(90, 0.6, 1.4, 3.2, "#22304F");
-    sparkle(90.7, 1.4, 1.7, "#F3C651");
-    R(79, 9, 24, 9.6, "#22304F"); R(80.2, 10.2, 21.6, 7.2, "#E9B949");
-    sign("월 5천", 91, 13.8, 20, 3.8, "#22304F");
-    R(33.4, 56.4, 113.2, 1.5, "#22304F");
-    // 2층 창문 6개
-    [40, 57.5, 75, 92.5, 110, 127.5].forEach(wx => win(wx, 36, 12, 12));
-    // 1층 창문 + 중앙 문 + 황금 어닝
-    win(40, 64, 14, 16); win(57.5, 64, 14, 16);
-    win(110, 64, 14, 16); win(127.5, 64, 14, 16);
-    awning(76, 30, 55.8, "#E9B949", "#FFF6E4");
-    door(84, 62, 14, 28, "#C68B52");
-    R(84, 78, 14, 1.6, "#E9B949");
-    R(84, 90, 14, 5, "#D96C4D");
-    // 좌우 축하 깃발
-    for(let i = 0; i < 6; i++){
-      R(72 - i * 6.4, 9 + i * 2.1, 2.4, 3, i % 2 ? "#4F8C82" : "#D96C4D");
-      R(108 + i * 6.4, 9 + i * 2.1, 2.4, 3, i % 2 ? "#4A7BB0" : "#E9B949");
-    }
-    trophyShape(14, 90);
-    // 황금 코인 더미
-    disc(157, 87, 2.8, "#E9B949"); disc(157, 87, 1.4, "#F7D77F");
-    disc(164, 88, 2.6, "#E9B949"); disc(164, 88, 1.2, "#F7D77F");
-    disc(160, 83, 2.4, "#E9B949"); disc(160, 83, 1.1, "#FFE9A8");
-    // 응원하는 아이들
-    kid(46, 101, "#E9B949", "#2B2F45", true); kid(56, 101, "#4A7BB0", "#5B3A29", true); kid(66, 101, "#6FA06F", "#2B2F45", true);
-    kid(112, 101, "#D96C4D", "#2B2F45", true); kid(122, 101, "#4A7BB0", "#5B3A29", true); kid(132, 101, "#E9B949", "#2B2F45", true);
-    director(84.5, 101.5, 5);
-    // 색종이
-    [[30,10,"#D96C4D"],[52,18,"#E9B949"],[66,8,"#4F8C82"],[118,14,"#D96C4D"],[136,8,"#4A7BB0"],[152,26,"#E9B949"],[22,30,"#4A7BB0"],[168,46,"#D96C4D"],[12,20,"#4F8C82"],[122,30,"#E9B949"]].forEach((c, i) => {
-      const off = Math.sin((t * 1.4) + i * 1.7) * 1.4;
-      R(c[0] + off, c[1], 1.7, 1.2, c[2]);
-    });
-  }
-  ctx.restore();
+  if(window.DMBlueprint) window.DMBlueprint.drawScene(ctx, W, H, opt);
 }
+let bpOverview = false;   // 메인 스테이지에 5단계 '성장 청사진' 오버뷰 표시
+let bpPreview = null;     // 로드맵에서 미리 보는 레벨 (null = 내 학원)
+const BP_SHORT = ["1인 공부방", "동네 소수정예", "대기자 학원", "2관 확장", "월 5천 전설"];
 
 let sceneT0 = performance.now();
 const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function drawSceneCanvas(){
   const cv = $("#sceneCanvas");
   if(!cv) return;
+  const B = window.DMBlueprint;
+  if(!B) return;
   const ctx = cv.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, cv.width, cv.height);
   const t = reducedMotion ? 0 : (performance.now() - sceneT0) / 1000;
-  drawScene(ctx, cv.width, cv.height, { level: state.level, academy: state.academy || "나의 첫 학원", t: t });
+  const academy = state.academy || "나의 첫 학원";
+  if(bpPreview != null){
+    B.drawScene(ctx, cv.width, cv.height, { level: bpPreview, academy: academy, t: t });
+  } else if(bpOverview){
+    B.drawOverview(ctx, cv.width, cv.height, { level: state.level, t: t });
+  } else {
+    B.drawScene(ctx, cv.width, cv.height, { level: state.level, academy: academy, t: t });
+  }
 }
 setInterval(() => { if(!document.hidden && !reducedMotion) drawSceneCanvas(); }, 120);
 
@@ -1369,12 +1129,63 @@ function renderGallery(){
     '</button>';
   }).join("");
 }
+function buildBpRoad(){
+  const box = $("#bpStages");
+  if(!box) return;
+  box.innerHTML = LEVELS.map(L =>
+    '<button class="bp-stage" type="button" data-lv="' + L.lv + '" aria-label="Lv.' + L.lv + ' ' + L.name + ' 청사진 미리보기" aria-pressed="false">' +
+      '<em class="bp-tag" hidden></em>' +
+      '<canvas width="360" height="220" aria-hidden="true"></canvas>' +
+      '<b>Lv.' + L.lv + '</b>' +
+      '<span>' + BP_SHORT[L.lv - 1] + '</span>' +
+    '</button>'
+  ).join("");
+}
+function renderBpRoad(){
+  const box = $("#bpStages");
+  if(box){
+    $$(".bp-stage", box).forEach(btn => {
+      const lv = Number(btn.getAttribute("data-lv"));
+      const cur = lv === state.level, done = lv < state.level;
+      btn.classList.toggle("cur", cur);
+      btn.classList.toggle("done", done);
+      btn.classList.toggle("future", lv > state.level);
+      btn.classList.toggle("preview", bpPreview === lv);
+      btn.setAttribute("aria-pressed", ((bpPreview === lv) || (bpPreview == null && cur && !bpOverview)) ? "true" : "false");
+      const tag = btn.querySelector(".bp-tag");
+      tag.textContent = cur ? "지금" : (done ? "완료" : "");
+      tag.hidden = !tag.textContent;
+      const cv = btn.querySelector("canvas");
+      if(cv && window.DMBlueprint){
+        const c = cv.getContext("2d");
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.clearRect(0, 0, cv.width, cv.height);
+        window.DMBlueprint.drawScene(c, cv.width, cv.height, { level: lv, academy: state.academy || "나의 첫 학원", t: 0, mini: true });
+      }
+    });
+  }
+  const now = $("#bpRoadNow");
+  if(now) now.textContent = "Lv." + state.level + " / 5 · " + LEVELS[state.level - 1].name;
+  const bar = $("#bpPreviewBar");
+  if(bar){
+    const show = (bpPreview != null && bpPreview !== state.level);
+    bar.hidden = !show;
+    if(show){
+      $("#bpPreviewTxt").textContent = "Lv." + bpPreview + " · " + LEVELS[bpPreview - 1].name + " 미리보기";
+      $("#bpPreviewNote").textContent = "지금 내 학원은 Lv." + state.level + " " + LEVELS[state.level - 1].name;
+    }
+  }
+  const tg = $("#bpToggle"), tgTxt = $("#bpToggleTxt");
+  if(tg) tg.setAttribute("aria-pressed", bpOverview ? "true" : "false");
+  if(tgTxt) tgTxt.textContent = bpOverview ? "내 학원 보기" : "성장 청사진";
+}
 function renderAll(bumpedKey){
   renderHero();
   renderStats(bumpedKey);
   renderPromo();
   renderMissions();
   renderGallery();
+  renderBpRoad();
   drawSceneCanvas();
 }
 function escapeHtml(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
@@ -1684,6 +1495,7 @@ function submitPromo(){
 }
 function promote(memo){
   const prevLv = state.level;
+  bpOverview = false; bpPreview = null;
   state.level = Math.min(5, state.level + 1);
   state.promotedLog = state.promotedLog || [];
   state.promotedLog.push({ from: prevLv, to: state.level, at: Date.now(), memo: memo || "" });
@@ -2023,6 +1835,22 @@ $$(".teaser-item").forEach(b => b.addEventListener("click", () => {
 }));
 $("#topCardBtn").addEventListener("click", openCard);
 $("#barCardBtn").addEventListener("click", openCard);
+$("#bpToggle").addEventListener("click", () => {
+  bpOverview = !bpOverview; bpPreview = null;
+  renderBpRoad(); drawSceneCanvas();
+});
+$("#bpStages").addEventListener("click", e => {
+  const b = e.target.closest(".bp-stage");
+  if(!b) return;
+  const lv = Number(b.getAttribute("data-lv"));
+  bpOverview = false;
+  bpPreview = (lv === state.level) ? null : lv;
+  renderBpRoad(); drawSceneCanvas();
+});
+$("#bpPreviewExit").addEventListener("click", () => {
+  bpPreview = null;
+  renderBpRoad(); drawSceneCanvas();
+});
 
 $("#tabs").addEventListener("click", e => {
   const t = e.target.closest(".tab");
@@ -2046,6 +1874,7 @@ function init(){
   $("#setupLogo").innerHTML = iconSvg("crown", "#F3C651", 30);
   $("#dzIcon").innerHTML = iconSvg("camera", "#8E98AF", 30);
   buildStats();
+  buildBpRoad();
   loadState();
   sceneT0 = performance.now();
   renderAll();
@@ -2057,25 +1886,25 @@ function init(){
     document.fonts.ready.then(() => drawSceneCanvas()).catch(() => {});
   }
 }
-// 테스트용 디버그 훅 — 로컬(localhost/127.0.0.1/file)에서만 노출하고 프로덕션에서는 숨긴다
-if(location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1"){
-  window.__dm = {
-    state: () => JSON.parse(JSON.stringify(state)),
-    getTitle: getTitle,
-    canPromote: canPromote,
-    openMission: openMission,
-    submitMission: submitMission,
-    openEvent: (id) => openEvent(id ? EVENTS.find(e => e.id === id) : null),
-    chooseEventOption: chooseEventOption,
-    closeEvent: closeEvent,
-    openPromo: openPromo,
-    submitPromo: submitPromo,
-    openCard: openCard,
-    renderCard: renderCard,
-    openModal: openModal,
-    closeModal: closeModal
-  };
-}
+window.__dm = {
+  state: () => JSON.parse(JSON.stringify(state)),
+  bp: () => ({ overview: bpOverview, preview: bpPreview }),
+  bpToggle: () => { $("#bpToggle").click(); },
+  bpStage: (lv) => { const b = document.querySelector('.bp-stage[data-lv="' + lv + '"]'); if(b) b.click(); },
+  getTitle: getTitle,
+  canPromote: canPromote,
+  openMission: openMission,
+  submitMission: submitMission,
+  openEvent: (id) => openEvent(id ? EVENTS.find(e => e.id === id) : null),
+  chooseEventOption: chooseEventOption,
+  closeEvent: closeEvent,
+  openPromo: openPromo,
+  submitPromo: submitPromo,
+  openCard: openCard,
+  renderCard: renderCard,
+  openModal: openModal,
+  closeModal: closeModal
+};
 init();
 })();
 </script>
