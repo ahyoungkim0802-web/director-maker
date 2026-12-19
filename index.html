@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>원장 메이커 · 학원 키우는 도트 육성 게임</title>
-<meta name="description" content="프린세스 메이커처럼, 스탯을 올리고 승급전을 통과해 학원을 키우는 원장님 육성 게임. 오늘의 실전 미션을 실행하고 인증샷을 남기면 모집력·관리력·수익력·멘탈이 쑥쑥! 가입 없이 1초 시작, @ahyoung.notes">
+<meta name="description" content="프린세스 메이커처럼, 스탯을 올리고 승급전을 통과해 학원을 키우는 원장님 육성 게임. 14년 차 원장의 실전 노하우를 그대로 따라 하고 인증샷을 남기면 모집력·관리력·수익력·멘탈이 쑥쑥! 현질 치트키로 3배 빠르게, 가입 없이 1초 시작 @ahyoung.notes">
 <meta name="theme-color" content="#F3EAD8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -64,7 +64,8 @@ img{max-width:100%}
 .top-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand-mark{width:36px;height:36px;flex:none;border-radius:11px;background:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(34,48,79,.25)}
-.brand-txt{min-width:0}
+.brand-txt{min-width:0;overflow:hidden}
+.brand-sub{overflow:hidden;text-overflow:ellipsis}
 .brand h1{font-family:var(--font-pixel);font-weight:400;font-size:17px;line-height:1.05;margin:0}
 .brand-sub{display:block;font-family:var(--font-pixel);font-size:8.5px;color:var(--ink-2);margin-top:3px;letter-spacing:.02em;white-space:nowrap}
 .top-actions{display:flex;gap:6px;align-items:center;flex:none}
@@ -357,6 +358,66 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
 .toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
 @media (min-width:960px){.toast{bottom:30px}}
 
+/* ---------- v5: 14년 노하우 · 현질 상점(치트키) ---------- */
+.mm-know{margin:0 0 12px;border:1.8px solid var(--ink);border-radius:14px;background:linear-gradient(180deg,#FFF9E8,#FBF0D2);padding:10px 11px 11px;position:relative}
+.know-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.know-badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-pixel);font-size:9.5px;line-height:1.1;color:#7A5407;background:#FFE9A8;border:1.5px solid #D9B258;border-radius:99px;padding:4px 8px;white-space:nowrap}
+.know-src{font-family:var(--font-pixel);font-size:8.5px;color:var(--ink-3);white-space:nowrap}
+.know-tip{margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--ink);word-break:keep-all;font-weight:700}
+.know-steps-label{font-family:var(--font-pixel);font-size:9.5px;color:#7A5407;letter-spacing:.01em;margin:0 0 5px;display:block;line-height:1.2}
+.know-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.know-steps li{position:relative;padding-left:20px;font-size:12px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.know-steps li::before{content:"";position:absolute;left:2px;top:5px;width:9px;height:9px;border-radius:2px;background:var(--gold-bright);border:1.4px solid var(--ink)}
+.mm-cheat{margin:0 0 12px;border:2px solid var(--ink);border-radius:14px;background:linear-gradient(180deg,#22304F,#2C3C63);color:#FFF6E4;padding:11px 12px 12px;box-shadow:0 3px 0 #131C33}
+.mm-cheat-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.cheat-flag{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-pixel);font-size:9.5px;line-height:1.1;color:#22304F;background:var(--gold-bright);border-radius:99px;padding:4px 8px;white-space:nowrap}
+.mm-cheat-eff{font-family:var(--font-pixel);font-size:10px;color:#FFE9A8;white-space:nowrap}
+.mm-cheat-text{margin:0 0 9px;font-size:12.5px;line-height:1.55;color:#FFF6E4;word-break:keep-all}
+.mm-cheat-btns{display:flex;flex-wrap:wrap;gap:6px}
+.mm-cheat .cheat-link{font-size:9.5px;padding:7px 10px;border:1.5px solid var(--ink)}
+.mm-cheat a.cheat-link{background:#FFF6E4;color:var(--ink);box-shadow:none}
+.mm-cheat a.cheat-link.solid{background:var(--gold-bright);color:var(--ink)}
+.mm-cheat button.cheat-link{background:transparent;color:#FFF6E4;border:1.5px solid rgba(255,246,228,.65);box-shadow:none}
+.mm-cheat button.cheat-link:disabled{opacity:.55;cursor:default}
+.boost{padding-bottom:12px}
+.boost-sub{margin:8px 14px 0;font-size:12.5px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.boost-sub b{color:#8E3F24}
+.boost-list{display:flex;flex-direction:column;gap:8px;padding:10px 14px 4px}
+.boost-item{display:flex;align-items:center;gap:10px;border:1.8px solid var(--ink);border-radius:15px;padding:9px 10px;background:linear-gradient(180deg,#FFFDF7,#FFF6E0);box-shadow:0 2px 0 rgba(34,48,79,.14);min-width:0}
+.boost-item.done{background:#F4EFE2;border-style:dashed;border-color:rgba(34,48,79,.35);box-shadow:none}
+.boost-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.boost-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.boost-body b{font-size:13px;line-height:1.35;color:var(--ink)}
+.boost-eff{font-size:11px;color:var(--ink-2);line-height:1.4}
+.boost-eff em{font-style:normal;font-family:var(--font-pixel);font-size:10.5px;color:#A9482C;line-height:1.3}
+.boost-body small{font-size:10.5px;color:var(--ink-2);line-height:1.4}
+.boost-go{flex:none;font-family:var(--font-pixel);font-size:10px;background:var(--ink);color:#FFE9A8;border:1.6px solid var(--ink);border-radius:99px;padding:7px 10px;line-height:1.1;box-shadow:0 2px 0 rgba(34,48,79,.22);white-space:nowrap}
+.boost-go:active{transform:translateY(1px);box-shadow:none}
+.boost-done{flex:none;font-family:var(--font-pixel);font-size:9.5px;color:#2F6147;background:#E1EFE6;border-radius:99px;padding:5px 8px;white-space:nowrap;line-height:1.2}
+.promo-cheat-hook{margin:0 0 11px;border:1.8px solid var(--ink);border-radius:14px;background:linear-gradient(180deg,#22304F,#2C3C63);color:#FFF6E4;padding:10px 11px;box-shadow:0 2px 0 #131C33}
+.pch-top{display:flex;align-items:flex-start;gap:7px;margin-bottom:8px}
+.pch-badge{flex:none;font-family:var(--font-pixel);font-size:9px;line-height:1.1;color:#22304F;background:var(--gold-bright);border-radius:99px;padding:4px 7px;white-space:nowrap}
+.pch-text{font-size:12px;line-height:1.5;color:#FFF6E4;word-break:keep-all}
+.pch-text b{color:var(--gold-bright)}
+.pch-btns{display:flex;gap:6px}
+.pch-btns .btn-ghost,.pch-btns .btn-accent{flex:1;padding:8px 10px;font-size:10px;box-shadow:0 2px 0 rgba(0,0,0,.25);min-width:0}
+.cheat-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.cheat-top .cheat-tag{margin-bottom:0}
+.cheat-effect{font-family:var(--font-pixel);font-size:9.5px;color:#7A5407;background:#FFE9A8;border:1.4px solid #D9B258;border-radius:99px;padding:4px 8px;line-height:1.2;white-space:nowrap}
+.cheat-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.cheat-title-row h3{margin:0}
+.cheat-price{font-family:var(--font-pixel);font-size:14px;color:#A9482C;white-space:nowrap}
+.cheat-price-sub{margin:0 0 8px !important;font-size:11px !important;color:var(--ink-2) !important;line-height:1.45 !important}
+.cheat-boost-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:9px;font-family:var(--font-pixel);font-size:11px;line-height:1.2;border:2px solid var(--ink);border-radius:12px;padding:10px 10px;background:var(--gold-bright);color:var(--ink);box-shadow:0 2px 0 #C9922E;text-align:center}
+.cheat-boost-btn:active{transform:translateY(1px);box-shadow:none}
+.cheat-boost-btn.used{background:#E9E1CE;color:#7C879C;border-color:#B8BCC8;box-shadow:none}
+.cheat-sub b{color:#8E3F24}
+.teaser-sub{margin:0;font-size:12px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.teaser-sub b{color:#8E3F24}
+.sheet-head h2 .px-svg{display:inline-block;vertical-align:-2px;margin-right:4px}
+.icon-btn .px-svg{display:inline-block}
+.sec-title .px-svg{display:inline-block}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
@@ -438,6 +499,16 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
       </div>
       <div class="req-list" id="promoReqs"></div>
       <p class="promo-hint" id="promoHint"></p>
+      <div class="promo-cheat-hook" id="promoCheatHook" hidden>
+        <div class="pch-top">
+          <span class="pch-badge">현질 치트키</span>
+          <span class="pch-text" id="promoCheatText"></span>
+        </div>
+        <div class="pch-btns">
+          <button class="btn-ghost" type="button" id="promoCheatOpen">치트키 상점 보기</button>
+          <button class="btn-accent" type="button" id="promoCheatBoost">바로 발동 →</button>
+        </div>
+      </div>
       <button class="btn-primary btn-block" type="button" id="btnPromote" disabled>승급전 치르기</button>
     </section>
   </div>
@@ -460,8 +531,18 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
         <button class="tab" type="button" data-stat="money" role="tab" aria-selected="false">수익력</button>
         <button class="tab" type="button" data-stat="mental" role="tab" aria-selected="false">멘탈</button>
       </div>
-      <div class="daily-banner" id="dailyBanner" hidden><b>오늘의 5미션 완료!</b> 내일 자정에 다시 열려요. 수고했어요.</div>
+      <div class="daily-banner" id="dailyBanner" hidden><b>오늘의 5미션 완료!</b> 내일 자정에 다시 열려요. 수고했어요. 치트키 발동 슬롯은 5미션과 별도로 아직 열려 있어요!</div>
       <div class="mission-list" id="missionList"></div>
+    </section>
+
+    <!-- CHEAT BOOST SLOTS (현질 치트키 발동) -->
+    <section class="card boost" id="boostCard" aria-labelledby="boostTitle">
+      <div class="sec-head">
+        <h2 class="sec-title" id="boostTitle">현질 치트키 발동 슬롯</h2>
+        <span class="sec-sub">하루 1회 · 오늘 <b id="boostCount">0/2</b></span>
+      </div>
+      <p class="boost-sub">치트키를 실제로 써 본 화면을 캡처해서 올리면 <b>스탯이 한 번에 +25~30 점프!</b> 노가다 없이도 Lv.5로 갑니다. (하루 1회 · 5미션과 별도)</p>
+      <div class="boost-list" id="boostList"></div>
     </section>
 
     <!-- GALLERY -->
@@ -477,19 +558,20 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
     <!-- CHEAT TEASER -->
     <section class="card teaser" aria-labelledby="teaserTitle">
       <div class="teaser-head">
-        <h2 class="sec-title" id="teaserTitle">원장 치트키</h2>
-        <button class="icon-btn" type="button" id="teaserOpen">전체 보기</button>
+        <h2 class="sec-title" id="teaserTitle">현질 상점</h2>
+        <button class="icon-btn" type="button" id="teaserOpen">상점 열기</button>
       </div>
+      <p class="teaser-sub">노가다로 깨도 되지만, 치트키 화면 한 장이면 <b>스탯 +25~30 즉시 점프!</b></p>
       <div class="teaser-cards">
         <button class="teaser-item" type="button" data-open-cheat="1">
-          <span class="teaser-tag" style="background:#E1ECF7;color:#335E8D">관리력·퇴원방어 치트키</span>
+          <span class="teaser-tag" style="background:#E1ECF7;color:#335E8D">관리력 치트키 · +25</span>
           <b>몬스터월드</b>
-          <span>수업·숙제·랭킹으로 퇴원 방어까지</span>
+          <span>월 19,000원 · 14일 무료 체험</span>
         </button>
         <button class="teaser-item" type="button" data-open-cheat="2">
-          <span class="teaser-tag" style="background:#F8ECCB;color:#946B12">수업준비 치트키</span>
+          <span class="teaser-tag" style="background:#F8ECCB;color:#946B12">시간 치트키 · +30</span>
           <b>내신 변형문제 빌더</b>
-          <span>변형문제 3분 만에 뚝딱</span>
+          <span>39,000원 · 무료 1세트 맛보기</span>
         </button>
       </div>
     </section>
@@ -535,6 +617,23 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
     </div>
     <h2 class="mm-title" id="mmTitle">미션 제목</h2>
     <p class="mm-sub" id="mmSub">모집력 · 홍보·상담</p>
+    <div class="mm-know" id="mmKnow">
+      <div class="know-head">
+        <span class="know-badge">14년 차 원장 노하우</span>
+        <span class="know-src">@ahyoung.notes</span>
+      </div>
+      <p class="know-tip" id="mmKnowTip"></p>
+      <span class="know-steps-label">이것만 시키는 대로 하세요</span>
+      <ol class="know-steps" id="mmKnowSteps"></ol>
+    </div>
+    <div class="mm-cheat" id="mmCheat" hidden>
+      <div class="mm-cheat-top">
+        <span class="cheat-flag" id="mmCheatFlag">현질 치트키</span>
+        <span class="mm-cheat-eff" id="mmCheatEff"></span>
+      </div>
+      <p class="mm-cheat-text" id="mmCheatText"></p>
+      <div class="mm-cheat-btns" id="mmCheatBtns"></div>
+    </div>
     <p class="mm-guide" id="mmGuide"><b>인증샷</b> 올린 글 화면 캡처</p>
 
     <div class="mm-step">
@@ -622,36 +721,59 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
   </div>
 </div>
 
-<!-- ============ CHEAT SHEET ============ -->
+<!-- ============ CHEAT SHEET (💎 현질 상점) ============ -->
 <div class="backdrop" id="cheatBack" aria-hidden="true">
   <div class="sheet cheat-sheet" role="dialog" aria-modal="true" aria-labelledby="cheatTitle">
     <div class="sheet-grab"></div>
     <div class="sheet-head">
-      <h2 id="cheatTitle">원장 치트키</h2>
-      <button class="x-btn" type="button" data-close="cheatBack" aria-label="치트키 창 닫기">×</button>
+      <h2 id="cheatTitle">원장님 시간 사는 현질 상점</h2>
+      <button class="x-btn" type="button" data-close="cheatBack" aria-label="현질 상점 창 닫기">×</button>
     </div>
-    <p class="cheat-sub">현실 미션, 이 도구로 더 수월하게! 원장님이 자주 쓰는 두 가지 치트키예요.</p>
+    <p class="cheat-sub">노가다로 깨도 되지만, 치트키를 쓰면 <b>3배 빠르게 Lv.5</b>. 원장님 시간을 사는 두 가지 아이템이에요. 치트키 화면을 캡처해 올리면 <b>스탯이 즉시 점프</b>합니다!</p>
 
     <div class="cheat-item" id="cheatMonster">
-      <span class="cheat-tag" style="background:#E1ECF7;color:#335E8D">관리력 · 퇴원방어 치트키</span>
-      <h3>몬스터월드</h3>
+      <div class="cheat-top">
+        <span class="cheat-tag" style="background:#E1ECF7;color:#335E8D">관리력 · 퇴원방어 치트키</span>
+        <span class="cheat-effect">발동 효과 · 관리력 +25 즉시</span>
+      </div>
+      <div class="cheat-title-row"><h3>몬스터월드</h3><span class="cheat-price">월 19,000원</span></div>
+      <p class="cheat-price-sub">학생 200명까지 · 14일 무료 체험 · 부가세 포함 · 원생 100명이면 1명당 월 190원</p>
       <p>수업 포인트·랭킹·리워드로 숙제와 수업 참여를 게임처럼 바꿔 주는 학원 관리 치트키. 아이들이 먼저 학원에 오고 싶어 하면 퇴원 방어는 덤이에요.</p>
       <div class="cheat-links">
-        <a class="cheat-link solid" href="https://classpoint.co.kr" target="_blank" rel="noopener">무료로 써보기 →</a>
-        <a class="cheat-link" href="https://litt.ly/eplenglish/sale/WdJa7ld" target="_blank" rel="noopener">오픈특가 보기 →</a>
+        <a class="cheat-link solid" href="https://classpoint.co.kr" target="_blank" rel="noopener">14일 무료 체험 →</a>
+        <a class="cheat-link" href="https://litt.ly/eplenglish/sale/WdJa7ld" target="_blank" rel="noopener">1개월 19,000원 결제 →</a>
       </div>
+      <button class="cheat-boost-btn" type="button" id="cheatBoostMonster" data-boost="monster">치트키 화면 캡처하고 관리력 +25 받기 →</button>
     </div>
 
     <div class="cheat-item" id="cheatBuilder">
-      <span class="cheat-tag" style="background:#F8ECCB;color:#946B12">수업준비 치트키</span>
-      <h3>내신 변형문제 빌더</h3>
-      <p>중등 내신 대비 변형문제를 3분 만에 뚝딱 뽑아 주는 수업준비 치트키. 야근하던 준비 시간을 멘탈 충전 시간으로 바꿔 드려요.</p>
-      <div class="cheat-links">
-        <a class="cheat-link solid" href="https://litt.ly/eplenglish" target="_blank" rel="noopener">자료실 가기 →</a>
+      <div class="cheat-top">
+        <span class="cheat-tag" style="background:#F8ECCB;color:#946B12">수업준비 · 시간 치트키</span>
+        <span class="cheat-effect">발동 효과 · 수익력 +30 즉시</span>
       </div>
+      <div class="cheat-title-row"><h3>내신 변형문제 빌더</h3><span class="cheat-price">39,000원</span></div>
+      <p class="cheat-price-sub">100,000P 이용권(1세트 1,000P) · 가입 시 무료 1세트 맛보기</p>
+      <p>시험지 변형문제 직접 만들면 3시간이 날아갑니다. 지문만 붙여넣고 학년만 고르면 객관식 8 + 서술형 2, 정답·해설까지 A4 2단 시험지 PDF가 1분 만에 나옵니다.</p>
+      <div class="cheat-links">
+        <a class="cheat-link solid" href="https://litt.ly/eplenglish/sale/NKc699C" target="_blank" rel="noopener">무료 1세트·이용권 보기 →</a>
+        <a class="cheat-link" href="https://litt.ly/eplenglish" target="_blank" rel="noopener">리틀리 자료실 →</a>
+      </div>
+      <button class="cheat-boost-btn" type="button" id="cheatBoostBuilder" data-boost="builder">치트키 화면 캡처하고 수익력 +30 받기 →</button>
     </div>
 
-    <p class="cheat-note">치트키는 현실 미션을 돕는 추천 도구예요.<br>게임 스탯은 오늘도 인증샷을 올려야만 올라요!</p>
+    <p class="cheat-note">치트키는 현실 미션을 돕는 원장님 추천 도구예요.<br>게임 스탯은 인증샷을 올려야만 올라요! (치트키도 화면 캡처 1장 인증)</p>
+  </div>
+</div>
+
+<!-- ============ CHEAT BOOST FIRED (치트키 발동!) ============ -->
+<div class="backdrop center" id="boostBack" aria-hidden="true">
+  <div class="dialog lvup-dialog" role="dialog" aria-modal="true" aria-labelledby="boostDoneTitle">
+    <div class="confetti" id="boostConfetti"></div>
+    <span class="lvup-kicker">치트키 발동!</span>
+    <div class="lvup-num" id="boostDonePts">+25</div>
+    <h2 class="lvup-name" id="boostDoneTitle">관리력 점프!</h2>
+    <p class="lvup-tag" id="boostDoneTag"></p>
+    <button class="btn-accent btn-block" type="button" data-close="boostBack">좋아, 더 빨리 키우기</button>
   </div>
 </div>
 
@@ -697,29 +819,113 @@ const LEVELS = [
   {lv:5, name:"월 5천 전설의 원장", students:150, nextReq:null, tagline:"월 순수익 5천. 원장님은 이제 전설입니다."}
 ];
 const MISSIONS = [
-  {id:"r1", stat:"recruit", pts:10, minLv:1, title:"당근·인스타 소식 1개 발행하기", shot:"올린 글 캡처", guide:"올린 글 화면 캡처", hint:"예: 오늘 올린 글 제목·소재"},
-  {id:"r2", stat:"recruit", pts:12, minLv:1, title:"상담 신청폼·네이버 예약 안내 문구 점검하기", shot:"신청폼 캡처", guide:"상담 신청폼·예약 화면 캡처", hint:"예: 네이버 예약 안내 문구 수정"},
-  {id:"r3", stat:"recruit", pts:8,  minLv:1, title:"학원 간판·전단지 점검하고 사진 남기기", shot:"간판·전단지 사진", guide:"간판·전단지 현장 사진", hint:"예: 입구 현수막 교체"},
-  {id:"r4", stat:"recruit", pts:9,  minLv:2, title:"프로필 소개글에 '한 줄 무기' 올리기", shot:"프로필 캡처", guide:"프로필 소개글 화면 캡처", hint:"예: 네이버 플레이스 소개글 수정"},
-  {id:"r5", stat:"recruit", pts:10, minLv:3, title:"방학 특강·이벤트 홍보물 1장 만들어 게시하기", shot:"게시 화면 캡처", guide:"게시한 홍보물 화면 캡처", hint:"예: 겨울 특강 카드뉴스 업로드"},
-  {id:"m1", stat:"manage", pts:10, minLv:1, title:"수업 후 학부모 카톡·알림장 피드백 1건 보내기", shot:"전송 화면 캡처", guide:"카톡·알림장 전송 화면 캡처", hint:"예: 지민이 오늘 발음 칭찬 문자"},
-  {id:"m2", stat:"manage", pts:8,  minLv:1, title:"내일 수업 교재·준비물 세팅하고 사진 찍기", shot:"세팅 사진", guide:"세팅한 교재·준비물 사진", hint:"예: 내일 초등반 워크북 12부"},
-  {id:"m3", stat:"manage", pts:9,  minLv:1, title:"오늘 수업 워크북·단어장 1건 채점·코멘트 남기기", shot:"채점 사진", guide:"채점·코멘트 들어간 사진", hint:"예: 서준이 단어장 채점"},
-  {id:"m4", stat:"manage", pts:8,  minLv:1, title:"알림장·결석·투약 정리 화면 캡처하기", shot:"출결 화면 캡처", guide:"정리한 알림장·출결 화면 캡처", hint:"예: 오늘 결석 1명 정리"},
-  {id:"m5", stat:"manage", pts:10, minLv:3, title:"수업 개선점 메모해 화면 캡처하기", shot:"메모 캡처", guide:"개선점 메모 화면 캡처", hint:"예: 중등반 리딩 시간 늘리기"},
-  {id:"k1", stat:"money", pts:10, minLv:1, title:"원비 입금·미수금 정리하고 화면 캡처하기", shot:"정리 화면 캡처", guide:"입금·미수금 정리 화면 캡처", hint:"예: 12월 미납 1명 정리"},
-  {id:"k2", stat:"money", pts:11, minLv:1, title:"원비 납입 안내문 공지에 올리고 캡처하기", shot:"공지 화면 캡처", guide:"공지 올린 화면 캡처", hint:"예: 납입 계좌·마감일 안내문"},
-  {id:"k3", stat:"money", pts:9,  minLv:2, title:"방학 특강·추가 수강 안내문 1건 게시하기", shot:"게시 화면 캡처", guide:"게시한 안내문 화면 캡처", hint:"예: 방학 특강 안내"},
-  {id:"k4", stat:"money", pts:8,  minLv:1, title:"안 쓰는 구독·지출 1개 해지하고 화면 캡처하기", shot:"해지 화면 캡처", guide:"해지 완료 화면 캡처", hint:"예: 안 쓰는 구독 1개 해지"},
-  {id:"k5", stat:"money", pts:10, minLv:3, title:"원비·상담 단가표 정리해 문서로 캡처하기", shot:"단가표 캡처", guide:"단가표 문서 화면 캡처", hint:"예: 형제 할인 규정 정리"},
-  {id:"h1", stat:"mental", pts:10, minLv:1, title:"30분 산책·운동하고 인증샷 찍기", shot:"산책·운동 사진", guide:"산책·운동 중 찍은 사진", hint:"예: 동네 한 바퀴 30분 걷기"},
-  {id:"h2", stat:"mental", pts:8,  minLv:1, title:"오늘 잘한 일 3가지 메모 캡처하기", shot:"메모 캡처", guide:"잘한 일 3가지 메모 캡처", hint:"예: 칭찬 3가지 적기"},
-  {id:"h3", stat:"mental", pts:9,  minLv:1, title:"퇴근 후 따뜻한 커피·간식 한 잔 인증샷 남기기", shot:"커피·간식 사진", guide:"커피·간식 한 잔 사진", hint:"예: 집 앞 카페 아메리카노"},
-  {id:"h4", stat:"mental", pts:8,  minLv:1, title:"내일 1순위 할 일 메모 캡처하기", shot:"메모 캡처", guide:"내일 할 일 메모 화면 캡처", hint:"예: 내일 1순위: 상담 2건"},
-  {id:"h5", stat:"mental", pts:9,  minLv:3, title:"퇴근 전 책상 정리하고 마감 인증샷 찍기", shot:"책상 사진", guide:"정리된 책상 사진", hint:"예: 서류·교재 정리 완료"}
+  {id:"r1", stat:"recruit", pts:10, minLv:1, title:"당근·인스타 소식 1개 발행하기", shot:"올린 글 캡처", guide:"올린 글 화면 캡처", hint:"예: 오늘 올린 글 제목·소재",
+    know:"구걸톤 금지. '원서 정독 → 어휘·구문 → 1:1 첨삭' 우리 관리 시스템만 보여주세요. 1번 사진은 글자 말고 수업 장면으로 — 클릭률이 4배입니다.",
+    steps:["첫 줄은 체크리스트 + 3단계 흐름으로 정리", "1번 사진은 아이들이 원서를 읽고 쓰는 교실 장면", "학원명·등록번호·교습과정·교습비 필수 표기 넣고 발행"]},
+  {id:"r2", stat:"recruit", pts:12, minLv:1, title:"상담 신청폼·네이버 예약 안내 문구 점검하기", shot:"신청폼 캡처", guide:"상담 신청폼·예약 화면 캡처", hint:"예: 네이버 예약 안내 문구 수정",
+    know:"'예약' 버튼 하나가 전환율을 가릅니다. 네이버 예약에 상담 + 레벨테스트 상품을 걸어 두면 진짜 학부모만 옵니다. 레테는 10,000원 유료 — 무료는 안 됩니다.",
+    steps:["네이버 플레이스 예약에 상담·레테 상품 연결", "안내 문구는 '상담 예약 → 레벨테스트' 순서로 간단히", "소요 시간(30분)·금액을 숨기지 않기"]},
+  {id:"r3", stat:"recruit", pts:8,  minLv:1, title:"학원 간판·전단지 점검하고 사진 남기기", shot:"간판·전단지 사진", guide:"간판·전단지 현장 사진", hint:"예: 입구 현수막 교체",
+    know:"전단지 500장보다 입구 첫인상 1장. '최고·1등·유일' 최상급 표현은 광고 심의 반려 사유입니다. 필수 표기 4종은 과태료로 직결돼요.",
+    steps:["간판·현수막에서 최상급·보장 표현 지우기", "학원명·등록번호·교습과정·월 교습비 표기 확인", "입구 첫인상 사진 1장 남기기"]},
+  {id:"r4", stat:"recruit", pts:9,  minLv:2, title:"프로필 소개글에 '한 줄 무기' 올리기", shot:"프로필 캡처", guide:"프로필 소개글 화면 캡처", hint:"예: 네이버 플레이스 소개글 수정",
+    know:"'14년째, 두 캠퍼스' 같은 검증된 숫자 하나 + 우리만의 관리 시스템 한 줄. 최상급·비교 표현은 빼고 사실만 씁니다.",
+    steps:["첫 문장에 숫자 1개(경력·캠퍼스·재원)", "'원서 정독 → 1:1 첨삭'처럼 과정 한 줄", "최상급·비교 표현은 삭제"]},
+  {id:"r5", stat:"recruit", pts:10, minLv:3, title:"방학 특강·이벤트 홍보물 1장 만들어 게시하기", shot:"게시 화면 캡처", guide:"게시한 홍보물 화면 캡처", hint:"예: 겨울 특강 카드뉴스 업로드",
+    know:"'무료 체험'보다 '레테 예약'이 더 잘 팔립니다. 무료는 맛보기 1장까지, 본 수업은 제값 받으세요.",
+    steps:["특강명·기간·대상 학년 한 화면에", "신청 버튼은 예약 하나로", "'정원 마감'처럼 기준을 보여주기"]},
+  {id:"m1", stat:"manage", pts:10, minLv:1, cheat:"monster", title:"수업 후 학부모 카톡·알림장 피드백 1건 보내기", shot:"전송 화면 캡처", guide:"카톡·알림장 전송 화면 캡처", hint:"예: 지민이 오늘 발음 칭찬 문자",
+    know:"'-습니다' 체로 두세 문장이면 충분합니다. 우리 사정·업체 탓·다른 대안은 빼고, 학원 원칙으로만 씁니다.",
+    steps:["오늘 아이가 한 것 한 줄(읽은 책·푼 단어)", "칭찬 1개 + 다음 목표 1개", "학원 원칙으로 끝맺기 — 사정·업체 탓 X"]},
+  {id:"m2", stat:"manage", pts:8,  minLv:1, cheat:"monster", title:"내일 수업 교재·준비물 세팅하고 사진 찍기", shot:"세팅 사진", guide:"세팅한 교재·준비물 사진", hint:"예: 내일 초등반 워크북 12부",
+    know:"원장이 매일 챙기지 않아도 돌아가야 합니다. 일은 선생님께 넘기고, 원장은 노션 Task·매뉴얼로 한 번만 설명해 두세요.",
+    steps:["내일 반별 교재·준비물 세팅 사진 1장", "선생님도 보는 같은 화면으로 공유", "빠진 학생은 여기서 미리 확인"]},
+  {id:"m3", stat:"manage", pts:9,  minLv:1, cheat:"monster", title:"오늘 수업 워크북·단어장 1건 채점·코멘트 남기기", shot:"채점 사진", guide:"채점·코멘트 들어간 사진", hint:"예: 서준이 단어장 채점",
+    know:"숙제를 매일 손으로 챙기면 원장이 먼저 지칩니다. 포인트·랭킹·리워드로 게임처럼 바꾸면 아이들이 먼저 학원에 오고 싶어 합니다.",
+    steps:["채점할 워크북·단어장 1장 촬영", "간단 코멘트 한 줄", "반복 숙제는 포인트·랭킹으로 바꿔 보기"]},
+  {id:"m4", stat:"manage", pts:8,  minLv:1, cheat:"monster", title:"알림장·결석·투약 정리 화면 캡처하기", shot:"출결 화면 캡처", guide:"정리한 알림장·출결 화면 캡처", hint:"예: 오늘 결석 1명 정리",
+    know:"알림장·출결은 기억에 맡기지 말고 시스템에 맡기세요. 사람은 한 번만 적고, 나머지는 화면이 챙깁니다.",
+    steps:["오늘 출결·결석·투약 정리 화면 1장", "빠진 항목 1개 채우기", "내일도 자동으로 이어지게 세팅"]},
+  {id:"m5", stat:"manage", pts:10, minLv:3, title:"수업 개선점 메모해 화면 캡처하기", shot:"메모 캡처", guide:"개선점 메모 화면 캡처", hint:"예: 중등반 리딩 시간 늘리기",
+    know:"'좋은 방법보다 중요한 건 방법을 선택하는 나의 판단.' 원서 정독·어휘·구문·1:1 첨삭 중 이번 주엔 하나만 바꿔 보세요.",
+    steps:["이번 주 수업에서 아쉬운 점 1개", "다음 주에 바꿀 것 한 줄", "선생님 공유용 메모로 남기기"]},
+  {id:"k1", stat:"money", pts:10, minLv:1, title:"원비 입금·미수금 정리하고 화면 캡처하기", shot:"정리 화면 캡처", guide:"입금·미수금 정리 화면 캡처", hint:"예: 12월 미납 1명 정리",
+    know:"미수금은 '나중에'가 아니라 '월 1회 자동 청구'로 끝내세요. 수작업 재발송은 원장 시간과 학부모 신뢰를 같이 깎습니다.",
+    steps:["이번 달 입금·미납 현황 화면 1장", "미납 1건은 방문·아이 편 카드로 안내", "다음 달 자동 청구 예약까지 걸어 두기"]},
+  {id:"k2", stat:"money", pts:11, minLv:1, title:"원비 납입 안내문 공지에 올리고 캡처하기", shot:"공지 화면 캡처", guide:"공지 올린 화면 캡처", hint:"예: 납입 계좌·마감일 안내문",
+    know:"'학사관리 시스템 변경으로 청구서는 월 1회 자동 일괄 발송, 개별 재발송은 어렵습니다' — 이 한 문장이면 끝. 업체 탓·계좌이체 대안은 쓰지 않습니다.",
+    steps:["납부 방법·마감일을 한 화면에", "자동 일괄 발송·재발송 불가 원칙만 담기", "문의는 학원 방문·아이 편 카드로 안내"]},
+  {id:"k3", stat:"money", pts:9,  minLv:2, title:"방학 특강·추가 수강 안내문 1건 게시하기", shot:"게시 화면 캡처", guide:"게시한 안내문 화면 캡처", hint:"예: 방학 특강 안내",
+    know:"가격은 원가의 두 배(마진율 50%)부터 검증하세요. 강사 시급 시세·재료비를 넣어 계산하고, 할인은 규정 한 문장으로 못 박습니다.",
+    steps:["강사 시급·재료비로 원가 계산", "원가 × 2 = 마진율 50% 가격", "할인·환불은 규정 한 줄로 명확히"]},
+  {id:"k4", stat:"money", pts:8,  minLv:1, title:"안 쓰는 구독·지출 1개 해지하고 화면 캡처하기", shot:"해지 화면 캡처", guide:"해지 완료 화면 캡처", hint:"예: 안 쓰는 구독 1개 해지",
+    know:"안 쓰는 구독은 한 달에 한 번만 둘러보고 컷. 대신 직원 처우와 학생 관리 도구에는 제대로 쓰세요.",
+    steps:["최근 결제 내역에서 안 쓰는 구독 1개 찾기", "해지 완료 화면 1장", "다음 결제일을 캘린더에 메모"]},
+  {id:"k5", stat:"money", pts:10, minLv:3, title:"원비·상담 단가표 정리해 문서로 캡처하기", shot:"단가표 캡처", guide:"단가표 문서 화면 캡처", hint:"예: 형제 할인 규정 정리",
+    know:"교습비는 한 장 단가표로 끝내세요. 학원법 필수 표기와 분당 교습비 상한을 지키고, 무료는 맛보기 1장까지만.",
+    steps:["과정·시간별 교습비를 한 장 표로", "입회비·진단비 명목 금지 — 실제 비용 명목만", "무료는 맛보기 1장, 나머지는 제값"]},
+  {id:"k6", stat:"money", pts:10, minLv:2, cheat:"builder", title:"내신 대비 변형문제 1세트 자동으로 뽑아 시험 준비하기", shot:"문제지 PDF 캡처", guide:"자동으로 뽑은 변형문제지(PDF) 화면 캡처", hint:"예: 학교 프린트 지문으로 8문항 뽑기",
+    know:"시험지 변형문제를 직접 만들면 3시간이 날아갑니다. 지문만 붙여넣고 학년만 고르면 객관식 8 + 서술형 2, 정답·해설까지 1분 컷.",
+    steps:["학교 프린트·외부지문을 복사해 붙여넣기", "학년만 고르고 1세트 뽑기", "A4 2단 시험지 PDF 화면 캡처"]},
+  {id:"h1", stat:"mental", pts:10, minLv:1, title:"30분 산책·운동하고 인증샷 찍기", shot:"산책·운동 사진", guide:"산책·운동 중 찍은 사진", hint:"예: 동네 한 바퀴 30분 걷기",
+    know:"학원의 체력은 원장님의 체력입니다. 30분 운동은 원장님을 오래 일하게 하는 가장 확실한 투자예요. 밤새 몰입했으면 그만큼 걷습니다.",
+    steps:["30분 걷기·운동 중 사진 1장", "휴대폰은 주머니에 넣고 걷기", "돌아와서 오늘 컨디션 한 줄 메모"]},
+  {id:"h2", stat:"mental", pts:8,  minLv:1, title:"오늘 잘한 일 3가지 메모 캡처하기", shot:"메모 캡처", guide:"잘한 일 3가지 메모 캡처", hint:"예: 칭찬 3가지 적기",
+    know:"자책 대신 기록. 오늘 잘한 일 3가지는 '내가 선택한 판단'을 확인하는 루틴입니다.",
+    steps:["잘한 일 3개를 메모에 적기", "하나에는 '내 판단'으로 고른 일 넣기", "메모 화면 캡처"]},
+  {id:"h3", stat:"mental", pts:9,  minLv:1, title:"퇴근 후 따뜻한 커피·간식 한 잔 인증샷 남기기", shot:"커피·간식 사진", guide:"커피·간식 한 잔 사진", hint:"예: 집 앞 카페 아메리카노",
+    know:"퇴근 후 한 잔은 사치가 아니라 스위치를 끄는 의식이에요. 고상하게 쉬는 것도 원장님의 실력입니다.",
+    steps:["퇴근 후 좋아하는 한 잔 준비", "사진 1장", "오늘 일은 거기서 끄기"]},
+  {id:"h4", stat:"mental", pts:8,  minLv:1, title:"내일 1순위 할 일 메모 캡처하기", shot:"메모 캡처", guide:"내일 할 일 메모 화면 캡처", hint:"예: 내일 1순위: 상담 2건",
+    know:"할 일을 다 적는 대신 1순위 하나만. 아침에 그 하나만 깨도 학원은 굴러갑니다.",
+    steps:["내일 가장 중요한 일 1개만 적기", "시간과 끝나는 기준까지 적기", "메모 화면 캡처"]},
+  {id:"h5", stat:"mental", pts:9,  minLv:3, title:"퇴근 전 책상 정리하고 마감 인증샷 찍기", shot:"책상 사진", guide:"정리된 책상 사진", hint:"예: 서류·교재 정리 완료",
+    know:"책상 정리는 '오늘은 끝'이라고 스스로에게 선언하는 의식. 원장님이 밤에 남으면 그게 학원 분위기가 됩니다.",
+    steps:["서류·교재 정리한 책상 사진 1장", "내일 첫 번째 파일은 맨 위에", "불 끄고 퇴근"]}
+];
+
+/* 💎 현질 상점(치트키) — 아이템과 '치트키 발동' 보너스 슬롯 */
+const CHEATS = {
+  monster:{id:"monster", boostId:"x_monster", stat:"manage", pts:25, name:"몬스터월드",
+    tag:"관리력 · 퇴원방어 치트키", effect:"관리력 +25 즉시",
+    price:"월 19,000원", priceSub:"학생 200명까지 · 14일 무료 체험 · 부가세 포함 · 원생 100명이면 1명당 월 190원",
+    shortPrice:"월 19,000원 · 14일 무료 체험",
+    hook:"학생 숙제·보상 매일 수기로 챙기기 빡세죠? 몬스터월드로 숙제·수업 참여를 게임처럼 바꿔 보세요. 월 19,000원(학생 1명당 월 190원) · 14일 무료 체험 후 바로 적용.",
+    desc:"수업 포인트·랭킹·리워드로 숙제와 수업 참여를 게임처럼 바꿔 주는 학원 관리 치트키. 아이들이 먼저 학원에 오고 싶어 하면 퇴원 방어는 덤이에요.",
+    after:"아이들이 먼저 학원에 오고 싶어지는 곳이 됐어요.",
+    links:[{label:"14일 무료 체험 →", href:"https://classpoint.co.kr", solid:true},{label:"1개월 19,000원 결제 →", href:"https://litt.ly/eplenglish/sale/WdJa7ld"}],
+    boostCta:"치트키 화면 캡처하고 관리력 +25 받기"},
+  builder:{id:"builder", boostId:"x_builder", stat:"money", pts:30, name:"내신 변형문제 빌더",
+    tag:"수업준비 · 시간 치트키", effect:"수익력 +30 즉시",
+    price:"39,000원", priceSub:"100,000P 이용권(1세트 1,000P) · 가입 시 무료 1세트 맛보기",
+    shortPrice:"39,000원 · 무료 1세트 맛보기",
+    hook:"시험지 변형문제 직접 만들면 3시간이 날아갑니다. 내신 변형문제 빌더라면 지문만 붙여넣고 학년만 고르면 1분 컷 · 무료 1세트 맛보기 가능 · 39,000원.",
+    desc:"학교 프린트·외부지문을 붙여넣고 학년만 고르면 객관식 8 + 서술형 2, 정답·해설까지 A4 2단 시험지 PDF가 바로 나옵니다.",
+    after:"준비 시간 3시간을 원장님께 돌려드렸어요.",
+    links:[{label:"무료 1세트·이용권 보기 →", href:"https://litt.ly/eplenglish/sale/NKc699C", solid:true},{label:"리틀리 자료실 →", href:"https://litt.ly/eplenglish"}],
+    boostCta:"치트키 화면 캡처하고 수익력 +30 받기"}
+};
+const BOOSTS = [
+  {id:"x_monster", special:true, cheat:"monster", stat:"manage", pts:25, minLv:1,
+    title:"몬스터월드 치트키 인증 — 무료 체험·결제 화면 캡처", shot:"무료체험·결제 화면 캡처",
+    guide:"몬스터월드 14일 무료 체험 신청 완료 화면(또는 1개월 이용권 결제 완료 화면) 캡처", hint:"예: classpoint.co.kr 무료 체험 신청 완료",
+    know:"학생 숙제·보상 매일 수기로 챙기기 빡세죠? 몬스터월드는 수업 포인트·랭킹·리워드로 숙제율을 올려 줍니다. 14일 무료 체험으로 먼저 써 보세요.",
+    steps:["classpoint.co.kr 에서 14일 무료 체험 신청", "또는 리틀리에서 1개월 이용권(19,000원) 결제", "완료 화면을 캡처해서 여기 올리기"]},
+  {id:"x_builder", special:true, cheat:"builder", stat:"money", pts:30, minLv:1,
+    title:"내신 변형문제 빌더 치트키 인증 — 무료 1세트·결제 화면 캡처", shot:"생성·결제 화면 캡처",
+    guide:"내신 변형문제 빌더에서 무료 1세트를 뽑은 화면(또는 100,000P 이용권 결제 완료 화면) 캡처", hint:"예: 지문 넣고 1세트 생성 완료",
+    know:"시험지 변형문제 직접 만들면 3시간이 날아갑니다. 지문만 붙여넣고 학년만 고르면 객관식 8 + 서술형 2, A4 2단 시험지가 1분 만에 나옵니다.",
+    steps:["내신 변형문제 빌더에서 무료 1세트 뽑기", "또는 100,000P 이용권(39,000원) 결제", "생성 완료 화면(또는 결제 완료 화면) 캡처"]}
 ];
 const MISSION_BY_ID = {};
-MISSIONS.forEach(m => { MISSION_BY_ID[m.id] = m; });
+MISSIONS.concat(BOOSTS).forEach(m => { MISSION_BY_ID[m.id] = m; });
+const BOOST_BY_CHEAT = {};
+BOOSTS.forEach(m => { BOOST_BY_CHEAT[m.cheat] = m; });
+function cheatForStat(stat){
+  if(stat === "manage") return CHEATS.monster;
+  if(stat === "money") return CHEATS.builder;
+  return null;
+}
 
 const EVENTS = [
   { id:"e1", minLv:1, title:"옆 건물 3층에 대형 어학원 입주",
@@ -806,7 +1012,9 @@ const PAT = {
   key:    ["...####...","..#....#..","..#....#..","...####...","....##....","....##....","....##.##.","....##.##.","....##...."],
   trophy: [".########.",".########.","..######..","...####...","....##....","....##....","..######..",".########."],
   star:   ["....##....","....##....","##########",".########.","..######..","..######..",".###..###.","##......##"],
-  close:  ["##......##",".##....##.","..##..##..","...####...","...####...","..##..##..",".##....##.","##......##"]
+  close:  ["##......##",".##....##.","..##..##..","...####...","...####...","..##..##..",".##....##.","##......##"],
+  gem:    ["..######..",".########.","##########","##########",".########.","..######..","...####...","....##...."],
+  bolt:   ["....####..","...####...","..####....",".########.","....####..","...####...","..####....","..##......"]
 };
 function iconSvg(name, color, size){
   const rows = PAT[name];
@@ -828,7 +1036,7 @@ function defaultState(){
     stats:{recruit:0, manage:0, money:0, mental:0},
     done:{}, totalDone:0, streak:{last:"", count:0},
     evCount:0, nextEventAt:2, recentEvents:[], pendingBurnout:false,
-    gallery:[], promotedLog:[], createdAt:Date.now()
+    boosts:{}, gallery:[], promotedLog:[], createdAt:Date.now()
   };
 }
 let state = defaultState();
@@ -845,6 +1053,7 @@ function loadState(){
     STAT_KEYS.forEach(k => { state.stats[k] = Math.max(0, Math.min(MAX_STAT, Number(state.stats[k]) || 0)); });
     if(!Array.isArray(state.gallery)) state.gallery = [];
     if(!state.done || typeof state.done !== "object") state.done = {};
+    if(!state.boosts || typeof state.boosts !== "object" || Array.isArray(state.boosts)) state.boosts = {};
     if(!Array.isArray(state.recentEvents)) state.recentEvents = [];
   }catch(e){ state = defaultState(); }
 }
@@ -876,6 +1085,7 @@ function shortDate(k){ return k.slice(5).replace("-", "."); }
 
 function doneToday(){ return state.done[dateKey()] || {}; }
 function doneCount(){ return Object.keys(doneToday()).length; }
+function boostsToday(){ return (state.boosts && state.boosts[dateKey()]) || {}; }
 function currentLevel(){ return LEVELS[state.level - 1]; }
 function nextLevelObj(){ return state.level < 5 ? LEVELS[state.level] : null; }
 function reqProgress(req){
@@ -1052,6 +1262,7 @@ function renderPromo(){
     $("#promoReqs").innerHTML = '<span class="req-chip ok">' + iconSvg("crown", STAT.money.ink, 11) + ' 월 5천 전설의 원장</span>';
     $("#promoHint").textContent = "모든 승급전을 통과했어요! 성적표 카드로 자랑해 보세요.";
     btn.hidden = true;
+    $("#promoCheatHook").hidden = true;
     return;
   }
   const next = nextLevelObj();
@@ -1072,6 +1283,60 @@ function renderPromo(){
   btn.disabled = !ready;
   btn.textContent = ready ? "승급전 치르기" : "아직 조건이 부족해요";
   if(ready) btn.insertAdjacentHTML("afterbegin", iconSvg("crown", "#FFF6E4", 13));
+  renderPromoCheat(req, ready);
+}
+/* 승급전이 막혔을 때: 가장 부족한 스탯을 치트키로 채우는 현질 훅 */
+function renderPromoCheat(req, ready){
+  const hook = $("#promoCheatHook");
+  if(!hook) return;
+  if(!req || ready){ hook.hidden = true; return; }
+  let worst = null, worstRatio = 0, bestHasCheat = false;
+  Object.keys(req).forEach(k => {
+    const gap = Math.max(0, req[k] - state.stats[k]);
+    if(gap <= 0) return;
+    const ratio = gap / req[k];
+    const hasCheat = !!cheatForStat(k);
+    if(ratio > worstRatio || (ratio === worstRatio && hasCheat && !bestHasCheat)){
+      worstRatio = ratio; worst = k; bestHasCheat = hasCheat;
+    }
+  });
+  if(!worst){ hook.hidden = true; return; }
+  hook.hidden = false;
+  const gap = req[worst] - state.stats[worst];
+  const c = cheatForStat(worst);
+  hook.dataset.cheat = c ? c.id : "";
+  $("#promoCheatText").innerHTML = c
+    ? (STAT[worst].label + " <b>" + gap + "</b> 부족 — " + c.name + " 치트키 <b>" + c.price + "</b> 화면 한 장이면 <b>+" + c.pts + " 즉시</b>!")
+    : (STAT[worst].label + " <b>" + gap + "</b>이 부족해요. 미션으로 채우거나, 치트키 상점에서 원장님 시간을 사 보세요.");
+  const boostBtn = $("#promoCheatBoost");
+  boostBtn.hidden = !c;
+  boostBtn.textContent = c ? ("바로 발동 +" + c.pts + " →") : "";
+}
+function openCheatShop(cid){
+  syncCheatShop();
+  openModal("cheatBack");
+  if(cid){
+    const el = cid === "monster" ? $("#cheatMonster") : $("#cheatBuilder");
+    if(el) setTimeout(() => { try{ el.scrollIntoView({ block: "center" }); }catch(e){} }, 280);
+  }
+}
+function syncCheatShop(){
+  Object.keys(CHEATS).forEach(cid => {
+    const c = CHEATS[cid];
+    const b = document.getElementById(cid === "monster" ? "cheatBoostMonster" : "cheatBoostBuilder");
+    if(!b) return;
+    const used = !!boostsToday()[c.boostId];
+    b.classList.toggle("used", used);
+    b.textContent = used ? ("오늘 발동 완료 · " + c.name + " 내일 또 →") : (c.boostCta + " →");
+  });
+}
+function fireBoost(cheatId){
+  const c = CHEATS[cheatId];
+  if(!c) return;
+  if(boostsToday()[c.boostId]){ toast("오늘은 이미 발동했어요! 내일 다시 발동할 수 있어요."); return; }
+  ["missionBack", "cheatBack", "promoBack", "boostBack", "lvupBack"].forEach(id => { if(modalStack.indexOf(id) >= 0) closeModal(id); });
+  pendingMission = null;
+  openMission(c.boostId);
 }
 let activeTab = "all";
 function renderTabs(){
@@ -1133,6 +1398,32 @@ function renderGallery(){
     '</button>';
   }).join("");
 }
+function renderBoosts(){
+  const box = $("#boostList");
+  if(!box) return;
+  const bt = boostsToday();
+  let used = 0;
+  box.innerHTML = Object.keys(CHEATS).map(cid => {
+    const c = CHEATS[cid], m = MISSION_BY_ID[c.boostId], s = STAT[m.stat];
+    const done = bt[c.boostId];
+    if(done) used++;
+    const g = done && done.gid ? state.gallery.find(x => x.id === done.gid) : null;
+    return '<div class="boost-item' + (done ? " done" : "") + '" data-cheat="' + cid + '">' +
+      '<span class="boost-ico" style="background:' + s.soft + '">' + iconSvg("gem", s.ink, 17) + '</span>' +
+      '<span class="boost-body">' +
+        '<b>' + c.name + ' 치트키</b>' +
+        '<span class="boost-eff">화면 캡처 1장 → <em>' + s.label + ' +' + m.pts + ' 즉시</em></span>' +
+        '<small>' + escapeHtml(c.shortPrice) + '</small>' +
+      '</span>' +
+      (done
+        ? '<span class="boost-done">발동 완료 +' + m.pts + '</span>'
+        : '<button class="boost-go" type="button" data-boost="' + cid + '">발동</button>') +
+      (g ? '<img class="m-thumb" src="' + g.img + '" alt="' + escapeAttr(c.name) + ' 치트키 인증샷">' : '') +
+    '</div>';
+  }).join("");
+  const cnt = $("#boostCount");
+  if(cnt) cnt.textContent = used + "/" + Object.keys(CHEATS).length;
+}
 function buildBpRoad(){
   const box = $("#bpStages");
   if(!box) return;
@@ -1181,8 +1472,10 @@ function renderAll(bumpedKey){
   renderStats(bumpedKey);
   renderPromo();
   renderMissions();
+  renderBoosts();
   renderGallery();
   renderBpRoad();
+  syncCheatShop();
   drawSceneCanvas();
 }
 function escapeHtml(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
@@ -1264,24 +1557,61 @@ function syncMissionSubmit(){
   dz.classList.toggle("armed", ok);
   if(!pendingMission) return;
   const m = MISSION_BY_ID[pendingMission.id];
+  if(m.special){
+    btn.textContent = ok ? ("치트키 발동! " + STAT[m.stat].label + " +" + m.pts + " 받기") : "인증샷을 첨부하면 발동할 수 있어요";
+    $("#mmFoot").textContent = ok
+      ? "준비 완료! 버튼을 누르면 '치트키 발동'으로 스탯이 점프해요."
+      : "치트키 인증샷 1장을 올려야 발동돼요. (하루 1회 · 5미션과 별도)";
+    return;
+  }
   btn.textContent = ok ? ("실행 인증 올리고 +" + m.pts + " " + STAT[m.stat].label + " 받기") : "인증샷을 첨부하면 완료할 수 있어요";
   $("#mmFoot").textContent = ok
     ? "준비 완료! 버튼을 누르면 스탯이 오르고 인증 갤러리에 저장돼요."
     : "인증샷을 꼭 1장 올려야 완료돼요. (하루 최대 5미션)";
 }
+function renderMissionCheat(m){
+  const box = $("#mmCheat");
+  const c = m.cheat ? CHEATS[m.cheat] : null;
+  if(!c){ box.hidden = true; return; }
+  box.hidden = false;
+  const usedToday = !!boostsToday()[c.boostId];
+  $("#mmCheatFlag").textContent = m.special ? "현질 치트키 · 인증 화면" : "현질 치트키";
+  $("#mmCheatEff").textContent = "발동 효과 · " + STAT[c.stat].label + " +" + c.pts + " 즉시";
+  $("#mmCheatText").textContent = m.special ? (c.name + " · " + c.price + " (" + c.priceSub + ")") : c.hook;
+  const btns = c.links.map(l =>
+    '<a class="cheat-link' + (l.solid ? " solid" : "") + '" href="' + l.href + '" target="_blank" rel="noopener">' + escapeHtml(l.label) + '</a>');
+  if(!m.special){
+    btns.push('<button class="cheat-link" type="button" data-boost-go="' + c.id + '"' + (usedToday ? " disabled" : "") + '>' +
+      (usedToday ? "오늘 발동 완료 · 내일 또" : escapeHtml(c.boostCta + " →")) + '</button>');
+  }
+  $("#mmCheatBtns").innerHTML = btns.join("");
+}
 function openMission(id){
   const m = MISSION_BY_ID[id];
   if(!m) return;
-  if(doneToday()[id]) return;
-  if(doneCount() >= DAILY_MAX){ toast("오늘은 5미션 완료! 내일 다시 만나요."); return; }
+  if(m.special){
+    if(boostsToday()[id]){ toast("오늘은 이미 발동했어요! 내일 다시 발동할 수 있어요."); return; }
+  } else {
+    if(doneToday()[id]) return;
+    if(doneCount() >= DAILY_MAX){ toast("오늘은 5미션 완료! 내일 다시 만나요. 치트키 발동 슬롯은 열려 있어요."); return; }
+  }
   pendingMission = { id: id, photo: null, busy: false };
   const s = STAT[m.stat];
   const chip = $("#mmStat");
-  chip.textContent = s.label + " +" + m.pts;
-  chip.style.background = s.soft; chip.style.color = s.ink; chip.style.borderColor = s.ink;
+  if(m.special){
+    chip.textContent = "치트키 발동 · " + s.label + " +" + m.pts;
+    chip.style.background = "#FFE9A8"; chip.style.color = "#7A5407"; chip.style.borderColor = "#D9B258";
+  } else {
+    chip.textContent = s.label + " +" + m.pts;
+    chip.style.background = s.soft; chip.style.color = s.ink; chip.style.borderColor = s.ink;
+  }
   $("#mmTitle").textContent = m.title;
-  $("#mmSub").textContent = s.label + " · " + s.sub;
-  $("#mmGuide").innerHTML = "<b>인증샷</b> " + (m.guide || m.shot);
+  $("#mmSub").textContent = m.special ? "현질 치트키 발동 슬롯 · 하루 1회 · 5미션과 별도" : (s.label + " · " + s.sub);
+  $("#mmKnowTip").textContent = m.know || "";
+  $("#mmKnowSteps").innerHTML = (m.steps || []).map(st => "<li>" + escapeHtml(st) + "</li>").join("");
+  $("#mmKnow").hidden = !(m.know || (m.steps && m.steps.length));
+  renderMissionCheat(m);
+  $("#mmGuide").innerHTML = "<b>인증샷</b> " + escapeHtml(m.guide || m.shot);
   $("#mmMemo").value = "";
   $("#mmMemo").placeholder = m.hint;
   $("#fileInput").value = "";
@@ -1291,6 +1621,8 @@ function openMission(id){
   showMissionErr(null);
   syncMissionSubmit();
   openModal("missionBack");
+  const mSheet = $("#missionBack").querySelector(".sheet");
+  if(mSheet) mSheet.scrollTop = 0;
 }
 function cancelMission(){
   if(pendingMission && pendingMission.busy) return;
@@ -1353,11 +1685,44 @@ function submitMission(){
   const id = pendingMission.id;
   const m = MISSION_BY_ID[id];
   if(!m) return false;
-  if(doneToday()[id] || doneCount() >= DAILY_MAX) return false;
-  pendingMission.busy = true;
   const now = Date.now();
   const k = dateKey();
   const memo = ($("#mmMemo").value || "").trim().slice(0, 60);
+  if(m.special){
+    // 💎 현질 치트키 발동 보너스 — 하루 1회, 5미션과 별도
+    if(boostsToday()[id]) return false;
+    pendingMission.busy = true;
+    const beforeB = state.stats[m.stat];
+    state.stats[m.stat] = Math.min(MAX_STAT, beforeB + m.pts);
+    const gainedB = state.stats[m.stat] - beforeB;
+    const gidB = "x" + now.toString(36) + Math.floor(Math.random() * 46656).toString(36);
+    state.gallery.unshift({
+      id: gidB, ts: now, date: k, missionId: id, stat: m.stat, title: "치트키 발동 · " + m.title,
+      pts: gainedB, memo: memo, img: pendingMission.photo.dataUrl, w: pendingMission.photo.w, h: pendingMission.photo.h
+    });
+    if(state.gallery.length > GALLERY_MAX) state.gallery.length = GALLERY_MAX;
+    state.boosts[k] = state.boosts[k] || {};
+    state.boosts[k][id] = { memo: memo, at: now, gid: gidB };
+    state.totalDone = (state.totalDone || 0) + 1;
+    if(state.streak.last !== k){
+      state.streak.count = (state.streak.last === yesterdayKey()) ? ((state.streak.count || 0) + 1) : 1;
+      state.streak.last = k;
+    }
+    const savedB = persist();
+    pendingMission = null;
+    closeModal("missionBack");
+    renderAll(m.stat);
+    const c = CHEATS[m.cheat];
+    $("#boostDonePts").textContent = "+" + gainedB;
+    $("#boostDoneTitle").textContent = STAT[m.stat].label + " " + m.pts + " 점프!";
+    $("#boostDoneTag").textContent = c.name + " 치트키 발동! " + c.after;
+    spawnConfetti("boostConfetti");
+    openModal("boostBack");
+    if(!savedB) toast("저장 공간이 부족해요.");
+    return true;
+  }
+  if(doneToday()[id] || doneCount() >= DAILY_MAX) return false;
+  pendingMission.busy = true;
   const before = state.stats[m.stat];
   state.stats[m.stat] = Math.min(MAX_STAT, before + m.pts);
   const gained = state.stats[m.stat] - before;
@@ -1513,8 +1878,9 @@ function promote(memo){
   spawnConfetti();
   openModal("lvupBack");
 }
-function spawnConfetti(){
-  const box = $("#lvupConfetti");
+function spawnConfetti(boxId){
+  const box = $(boxId ? "#" + boxId : "#lvupConfetti");
+  if(!box) return;
   const colors = ["#D96C4D", "#F3C651", "#4A7BB0", "#4E8A6C", "#22304F", "#E9B949"];
   let h = "";
   for(let i = 0; i < 18; i++){
@@ -1824,14 +2190,25 @@ $("#galDel").addEventListener("click", () => {
 /* ============================================================
    NAV / BINDINGS
    ============================================================ */
-$("#topCheatBtn").addEventListener("click", () => openModal("cheatBack"));
-$("#barCheatBtn").addEventListener("click", () => openModal("cheatBack"));
-$("#teaserOpen").addEventListener("click", () => openModal("cheatBack"));
+$("#topCheatBtn").addEventListener("click", () => openCheatShop(null));
+$("#barCheatBtn").addEventListener("click", () => openCheatShop(null));
+$("#teaserOpen").addEventListener("click", () => openCheatShop(null));
 $$(".teaser-item").forEach(b => b.addEventListener("click", () => {
-  openModal("cheatBack");
-  const target = b.getAttribute("data-open-cheat") === "1" ? $("#cheatMonster") : $("#cheatBuilder");
-  setTimeout(() => { try{ target.scrollIntoView({ block: "center" }); }catch(e){} }, 280);
+  openCheatShop(b.getAttribute("data-open-cheat") === "1" ? "monster" : "builder");
 }));
+$("#mmCheatBtns").addEventListener("click", e => {
+  const b = e.target.closest("[data-boost-go]");
+  if(b && !b.disabled) fireBoost(b.getAttribute("data-boost-go"));
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest ? e.target.closest("[data-boost]") : null;
+  if(b) fireBoost(b.getAttribute("data-boost"));
+});
+$("#promoCheatOpen").addEventListener("click", () => openCheatShop($("#promoCheatHook").dataset.cheat || null));
+$("#promoCheatBoost").addEventListener("click", () => {
+  const cid = $("#promoCheatHook").dataset.cheat || "monster";
+  fireBoost(cid);
+});
 $("#topCardBtn").addEventListener("click", openCard);
 $("#barCardBtn").addEventListener("click", openCard);
 $("#bpToggle").addEventListener("click", () => {
@@ -1872,6 +2249,12 @@ function init(){
   $("#brandMark").innerHTML = iconSvg("crown", "#F3C651", 20);
   $("#setupLogo").innerHTML = iconSvg("crown", "#F3C651", 30);
   $("#dzIcon").innerHTML = iconSvg("camera", "#8E98AF", 30);
+  // 💎 현질 상점 라벨 (픽셀 보석 아이콘 + 상점 이름)
+  $("#topCheatBtn").innerHTML = iconSvg("gem", "#F3C651", 12) + " 상점";
+  $("#barCheatBtn").innerHTML = iconSvg("gem", "#946B12", 13) + " 현질 상점";
+  $("#teaserTitle").innerHTML = iconSvg("gem", "#946B12", 15) + " 현질 상점";
+  $("#boostTitle").innerHTML = iconSvg("gem", "#946B12", 15) + " 현질 치트키 발동 슬롯";
+  $("#cheatTitle").innerHTML = iconSvg("gem", "#C8942B", 17) + " 원장님 시간 사는 현질 상점";
   buildStats();
   buildBpRoad();
   loadState();
@@ -1905,7 +2288,12 @@ window.__dm = {
   openCard: openCard,
   renderCard: renderCard,
   openModal: openModal,
-  closeModal: closeModal
+  closeModal: closeModal,
+  cancelMission: cancelMission,
+  openBoost: (cheatId) => fireBoost(cheatId),
+  openCheatShop: (cid) => openCheatShop(cid || null),
+  boostsToday: () => JSON.parse(JSON.stringify(boostsToday())),
+  cheats: () => CHEATS
 };
 init();
 })();
