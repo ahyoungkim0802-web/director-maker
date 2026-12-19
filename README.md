@@ -203,6 +203,7 @@ deliverables/director-maker/
 | 🆕 `mobile-21-boost-slots.png` | 현질 치트키 발동 슬롯 2종 (하루 1회 · 오늘 0/2 · 5미션 별도) |
 | 🆕 `mobile-22-boost-modal.png` / `mobile-23-boost-fired.png` | 치트키 발동 모달(몬스터월드 · 무료체험/결제 화면 캡처) / **치트키 발동! +25 관리력 25 점프 모달** |
 | 🆕 `mobile-24-boost-builder-modal.png` | 내신 변형문제 빌더 치트키 발동 모달 (수익력 +30 · 무료 1세트·이용권 보기 39,000원) |
+| 🆕 `live-mobile-v5-main.png` / `live-mobile-v5-mission-knowhow.png` / `live-mobile-v5-shop.png` | 라이브(v5) 실제 확인 — 메인(상점 버튼·현질 훅) · m1 모달 노하우+치트키 훅 · 현질 상점 시트 (SW 캐시 `director-maker-v5` · 콘솔 에러 0) |
 
 ---
 
