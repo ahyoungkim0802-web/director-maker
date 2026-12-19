@@ -200,6 +200,7 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
 .m-title{font-size:13.5px;line-height:1.38;word-break:keep-all;font-weight:700;color:var(--ink)}
 .m-meta{font-size:10.5px;color:var(--ink-2);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .m-meta .pts{font-family:var(--font-pixel);color:#A9482C}
+.m-meta .m-shot{color:#4E5A78}
 .m-memo{font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m-go{flex:none;font-family:var(--font-pixel);font-size:9.5px;background:var(--ink);color:#FFF6E4;border-radius:99px;padding:6px 8px;white-space:nowrap;line-height:1}
 .m-earned{flex:none;font-family:var(--font-pixel);font-size:10px;color:#2F6147;background:#E1EFE6;border-radius:99px;padding:5px 8px;white-space:nowrap;line-height:1}
@@ -253,7 +254,9 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
 /* mission modal */
 .mm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .mm-title{font-family:var(--font-pixel);font-weight:400;font-size:16px;line-height:1.42;margin:0 0 4px;word-break:keep-all}
-.mm-sub{margin:0 0 12px;font-size:12px;color:var(--ink-2)}
+.mm-sub{margin:0 0 8px;font-size:12px;color:var(--ink-2)}
+.mm-guide{margin:0 0 12px;font-size:12.5px;line-height:1.5;background:#FBF5E8;border:1.5px dashed rgba(34,48,79,.32);border-radius:12px;padding:9px 11px;color:var(--ink);word-break:keep-all}
+.mm-guide b{font-family:var(--font-pixel);font-weight:400;font-size:10px;background:var(--ink);color:#FFF6E4;border-radius:99px;padding:3px 8px;margin-right:7px;line-height:1.2;white-space:nowrap}
 .mm-step{margin-bottom:12px}
 .step-label{display:flex;align-items:center;gap:6px;font-size:12.5px;margin-bottom:6px;font-weight:700}
 .step-label small{font-family:var(--font-pixel);font-size:9px;font-weight:400;color:#8E3F24;background:#FBE3D8;border-radius:99px;padding:3px 7px;line-height:1.2}
@@ -532,6 +535,7 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
     </div>
     <h2 class="mm-title" id="mmTitle">미션 제목</h2>
     <p class="mm-sub" id="mmSub">모집력 · 홍보·상담</p>
+    <p class="mm-guide" id="mmGuide"><b>인증샷</b> 올린 글 화면 캡처</p>
 
     <div class="mm-step">
       <div class="step-label"><span class="step-num">1</span> 실행 인증샷 <small>필수 · 1장</small></div>
@@ -693,26 +697,26 @@ const LEVELS = [
   {lv:5, name:"월 5천 전설의 원장", students:150, nextReq:null, tagline:"월 순수익 5천. 원장님은 이제 전설입니다."}
 ];
 const MISSIONS = [
-  {id:"r1", stat:"recruit", pts:10, minLv:1, title:"당근·인스타 소식 1개 발행하기", hint:"예: 오늘 올린 글 제목·소재"},
-  {id:"r2", stat:"recruit", pts:12, minLv:1, title:"신규 상담 학부모 1명에게 연락하기", hint:"예: 홍길동 어머님께 체험수업 안내"},
-  {id:"r3", stat:"recruit", pts:8,  minLv:1, title:"학원 간판·전단지 점검하고 사진 남기기", hint:"예: 입구 현수막 교체"},
-  {id:"r4", stat:"recruit", pts:9,  minLv:2, title:"우리 학원 '한 줄 무기' 정리해 프로필에 올리기", hint:"예: 프로필 소개글 수정"},
-  {id:"r5", stat:"recruit", pts:10, minLv:3, title:"지인 원장 1명에게 공동 이벤트 제안하기", hint:"예: 옆 학원과 방학 특강 공동 홍보"},
-  {id:"m1", stat:"manage", pts:10, minLv:1, title:"오늘 수업 후 학부모 피드백 1건 보내기", hint:"예: 지민이 오늘 발음 칭찬 문자"},
-  {id:"m2", stat:"manage", pts:8,  minLv:1, title:"내일 수업 교재·준비물 미리 세팅하기", hint:"예: 내일 초등반 워크북 복사"},
-  {id:"m3", stat:"manage", pts:9,  minLv:1, title:"숙제 미제출 학생 1명 챙겨주기", hint:"예: 서준이 숙제 안내 문자 발송"},
-  {id:"m4", stat:"manage", pts:8,  minLv:1, title:"알림장·결석·투약 한 번에 정리하기", hint:"예: 오늘 결석 1명 정리"},
-  {id:"m5", stat:"manage", pts:10, minLv:3, title:"최근 수업 하나 복기해 개선점 적기", hint:"예: 중등반 리딩 시간 늘리기"},
-  {id:"k1", stat:"money", pts:10, minLv:1, title:"원비 입금·미수금 확인하고 1건 정리하기", hint:"예: 12월 원비 미납 1명 정리"},
-  {id:"k2", stat:"money", pts:11, minLv:1, title:"퇴원 방어: 학부모님께 안부 연락 1건", hint:"예: 하준이 어머님께 안부 문자"},
-  {id:"k3", stat:"money", pts:9,  minLv:2, title:"재원 원생에게 추가 수강·특강 제안 1건", hint:"예: 방학 특강 안내"},
-  {id:"k4", stat:"money", pts:8,  minLv:1, title:"지난달 지출 중 줄일 항목 1개 찾기", hint:"예: 안 쓰는 구독 1개 정리"},
-  {id:"k5", stat:"money", pts:10, minLv:3, title:"원비·상담 단가 구조 점검하고 개선안 적기", hint:"예: 형제 할인 규정 정리"},
-  {id:"h1", stat:"mental", pts:10, minLv:1, title:"30분 산책·운동으로 머리 식히기", hint:"예: 동네 한 바퀴 30분 걷기"},
-  {id:"h2", stat:"mental", pts:8,  minLv:1, title:"오늘 잘한 일 3가지 적기", hint:"예: 칭찬 3가지 메모"},
-  {id:"h3", stat:"mental", pts:9,  minLv:1, title:"퇴근 후 업무 알림 끄고 1시간 쉬기", hint:"예: 알림 끄고 영화 한 편"},
-  {id:"h4", stat:"mental", pts:8,  minLv:1, title:"내일 가장 중요한 일 1개만 정하기", hint:"예: 내일 1순위: 상담 2건"},
-  {id:"h5", stat:"mental", pts:9,  minLv:3, title:"다음 달 '안 해도 되는 일' 하나 버리기", hint:"예: 안 해도 되는 정기 업무 중단"}
+  {id:"r1", stat:"recruit", pts:10, minLv:1, title:"당근·인스타 소식 1개 발행하기", shot:"올린 글 캡처", guide:"올린 글 화면 캡처", hint:"예: 오늘 올린 글 제목·소재"},
+  {id:"r2", stat:"recruit", pts:12, minLv:1, title:"상담 신청폼·네이버 예약 안내 문구 점검하기", shot:"신청폼 캡처", guide:"상담 신청폼·예약 화면 캡처", hint:"예: 네이버 예약 안내 문구 수정"},
+  {id:"r3", stat:"recruit", pts:8,  minLv:1, title:"학원 간판·전단지 점검하고 사진 남기기", shot:"간판·전단지 사진", guide:"간판·전단지 현장 사진", hint:"예: 입구 현수막 교체"},
+  {id:"r4", stat:"recruit", pts:9,  minLv:2, title:"프로필 소개글에 '한 줄 무기' 올리기", shot:"프로필 캡처", guide:"프로필 소개글 화면 캡처", hint:"예: 네이버 플레이스 소개글 수정"},
+  {id:"r5", stat:"recruit", pts:10, minLv:3, title:"방학 특강·이벤트 홍보물 1장 만들어 게시하기", shot:"게시 화면 캡처", guide:"게시한 홍보물 화면 캡처", hint:"예: 겨울 특강 카드뉴스 업로드"},
+  {id:"m1", stat:"manage", pts:10, minLv:1, title:"수업 후 학부모 카톡·알림장 피드백 1건 보내기", shot:"전송 화면 캡처", guide:"카톡·알림장 전송 화면 캡처", hint:"예: 지민이 오늘 발음 칭찬 문자"},
+  {id:"m2", stat:"manage", pts:8,  minLv:1, title:"내일 수업 교재·준비물 세팅하고 사진 찍기", shot:"세팅 사진", guide:"세팅한 교재·준비물 사진", hint:"예: 내일 초등반 워크북 12부"},
+  {id:"m3", stat:"manage", pts:9,  minLv:1, title:"오늘 수업 워크북·단어장 1건 채점·코멘트 남기기", shot:"채점 사진", guide:"채점·코멘트 들어간 사진", hint:"예: 서준이 단어장 채점"},
+  {id:"m4", stat:"manage", pts:8,  minLv:1, title:"알림장·결석·투약 정리 화면 캡처하기", shot:"출결 화면 캡처", guide:"정리한 알림장·출결 화면 캡처", hint:"예: 오늘 결석 1명 정리"},
+  {id:"m5", stat:"manage", pts:10, minLv:3, title:"수업 개선점 메모해 화면 캡처하기", shot:"메모 캡처", guide:"개선점 메모 화면 캡처", hint:"예: 중등반 리딩 시간 늘리기"},
+  {id:"k1", stat:"money", pts:10, minLv:1, title:"원비 입금·미수금 정리하고 화면 캡처하기", shot:"정리 화면 캡처", guide:"입금·미수금 정리 화면 캡처", hint:"예: 12월 미납 1명 정리"},
+  {id:"k2", stat:"money", pts:11, minLv:1, title:"원비 납입 안내문 공지에 올리고 캡처하기", shot:"공지 화면 캡처", guide:"공지 올린 화면 캡처", hint:"예: 납입 계좌·마감일 안내문"},
+  {id:"k3", stat:"money", pts:9,  minLv:2, title:"방학 특강·추가 수강 안내문 1건 게시하기", shot:"게시 화면 캡처", guide:"게시한 안내문 화면 캡처", hint:"예: 방학 특강 안내"},
+  {id:"k4", stat:"money", pts:8,  minLv:1, title:"안 쓰는 구독·지출 1개 해지하고 화면 캡처하기", shot:"해지 화면 캡처", guide:"해지 완료 화면 캡처", hint:"예: 안 쓰는 구독 1개 해지"},
+  {id:"k5", stat:"money", pts:10, minLv:3, title:"원비·상담 단가표 정리해 문서로 캡처하기", shot:"단가표 캡처", guide:"단가표 문서 화면 캡처", hint:"예: 형제 할인 규정 정리"},
+  {id:"h1", stat:"mental", pts:10, minLv:1, title:"30분 산책·운동하고 인증샷 찍기", shot:"산책·운동 사진", guide:"산책·운동 중 찍은 사진", hint:"예: 동네 한 바퀴 30분 걷기"},
+  {id:"h2", stat:"mental", pts:8,  minLv:1, title:"오늘 잘한 일 3가지 메모 캡처하기", shot:"메모 캡처", guide:"잘한 일 3가지 메모 캡처", hint:"예: 칭찬 3가지 적기"},
+  {id:"h3", stat:"mental", pts:9,  minLv:1, title:"퇴근 후 따뜻한 커피·간식 한 잔 인증샷 남기기", shot:"커피·간식 사진", guide:"커피·간식 한 잔 사진", hint:"예: 집 앞 카페 아메리카노"},
+  {id:"h4", stat:"mental", pts:8,  minLv:1, title:"내일 1순위 할 일 메모 캡처하기", shot:"메모 캡처", guide:"내일 할 일 메모 화면 캡처", hint:"예: 내일 1순위: 상담 2건"},
+  {id:"h5", stat:"mental", pts:9,  minLv:3, title:"퇴근 전 책상 정리하고 마감 인증샷 찍기", shot:"책상 사진", guide:"정리된 책상 사진", hint:"예: 서류·교재 정리 완료"}
 ];
 const MISSION_BY_ID = {};
 MISSIONS.forEach(m => { MISSION_BY_ID[m.id] = m; });
@@ -1106,7 +1110,7 @@ function renderMissions(){
       '<span class="m-icon" style="background:' + s.soft + '">' + iconSvg(m.stat, s.ink, 17) + '</span>' +
       '<span class="m-body">' +
         '<span class="m-title">' + m.title + '</span>' +
-        '<span class="m-meta">' + s.label + ' <span class="pts">+' + m.pts + '</span> · 인증샷 1장 필요</span>' +
+        '<span class="m-meta"><span>' + s.label + ' <span class="pts">+' + m.pts + '</span></span><span class="m-shot">인증샷: ' + m.shot + '</span></span>' +
       '</span>' +
       '<span class="m-go">' + (capReached ? '내일' : '인증하기') + '</span>' +
     '</button>';
@@ -1277,6 +1281,7 @@ function openMission(id){
   chip.style.background = s.soft; chip.style.color = s.ink; chip.style.borderColor = s.ink;
   $("#mmTitle").textContent = m.title;
   $("#mmSub").textContent = s.label + " · " + s.sub;
+  $("#mmGuide").innerHTML = "<b>인증샷</b> " + (m.guide || m.shot);
   $("#mmMemo").value = "";
   $("#mmMemo").placeholder = m.hint;
   $("#fileInput").value = "";
