@@ -1,0 +1,18 @@
+{
+  "name": "원장 메이커 · 학원 키우는 도트 육성 게임",
+  "short_name": "원장 메이커",
+  "description": "실전 미션을 실행하고 인증샷을 남기면 학원이 자란다. Lv.1 1인 공부방 → Lv.5 월 5천 전설의 원장! 가입 없이 1초.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3EAD8",
+  "theme_color": "#F3EAD8",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
