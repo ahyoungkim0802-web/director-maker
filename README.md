@@ -55,7 +55,7 @@
 - 👥 **모집력** (홍보·상담) · 📚 **관리력** (수업·숙제·알림장) · 💰 **수익력** (단가·재원율·추가수익) · 🧠 **멘탈** (체력·루틴·번아웃 방어) — 스탯별 픽셀 SVG 아이콘·컬러.
 - 스탯은 0~100. 승급 조건을 모두 채우면 **승급전 카드**가 금테로 빛나고 `승급전 치르기` 버튼이 열립니다.
 - 승급전 모달에서 **승급 각오 한 줄(5자 이상)** 을 적어야 `승급하기` 활성화 → 레벨업.
-- 스탯별 오늘의 미션 (Lv.1 14개 → Lv.2 15개 → Lv.3 20개):
+- 스탯별 오늘의 미션 (Lv.1 14개 → Lv.2 16개 → Lv.3 20개 · 전부 화면 캡처/사진으로 인증):
 
 | 스탯 | 미션 (보상) |
 |---|---|
@@ -148,7 +148,7 @@ deliverables/director-maker/
 ├── screenshots/               검수 스크린샷 + 샘플 성적표 카드 2장 + 하늘섬 스테이지/오버뷰 원본 컷 (아래 목록)
 └── tests/
     ├── e2e_test.py            Playwright E2E (모바일 390×844 + 데스크톱 1440×900)
-    ├── e2e-report.json        최종 실행 결과 92/92 PASS
+    ├── e2e-report.json        최종 실행 결과 93/93 PASS
     ├── build_og.py            og-image.png 재생성 스크립트 (Lv.4 하늘섬)
     ├── make_blueprint_shots.py  Lv.1~Lv.5 스테이지 · 오버뷰 원본 컷 생성
     ├── subset_font.py         Galmuri11 서브셋 재생성
@@ -161,7 +161,7 @@ deliverables/director-maker/
 |---|---|
 | `mobile-01-onboarding.png` | 첫 방문 — 학원명/원장 호칭 입력 |
 | `mobile-02-main-lv1.png` / `mobile-02b-main-lv1-full.png` | 메인 Lv.1 (뷰포트 / 전체 스크롤) |
-| `mobile-03-missions.png` | 오늘의 실전 미션 목록·탭 |
+| `mobile-03-missions.png` | 오늘의 실전 미션 목록·탭 (v4: 인증샷 가이드 포함) |
 | `mobile-04-mission-modal-empty.png` | **미션 모달 — 인증샷 없음: 버튼 비활성** |
 | `mobile-05-mission-modal-photo.png` | **미션 모달 — 인증샷 첨부 후 버튼 활성화** |
 | `mobile-06-mission-done.png` | 첫 미션 완료 — 스탯 +10·썸네일·갤러리 반영 |
@@ -179,10 +179,11 @@ deliverables/director-maker/
 | `desktop-06-blueprint-overview.png` | 데스크톱 Lv.5 5단계 성장 로드맵 오버뷰 |
 | `blueprint-lv1.png` ~ `blueprint-lv5.png` | 하늘섬 스테이지 원본 1080×660 (레벨별 성장 비교) |
 | `blueprint-overview-lv1.png` / `blueprint-overview-lv5.png` | 5단계 성장 로드맵 오버뷰 원본 1080×660 |
+| `live-mobile-missions-v4.png` / `live-mobile-mission-modal-v4.png` | 🆕 라이브(v4) 실제 확인 — 교체된 미션 목록(인증샷: …) · 미션 모달 인증샷 가이드(상담 신청폼) |
 
 ---
 
-## ✅ 검증 결과 (Playwright E2E · 92/92 PASS, 콘솔 에러 0)
+## ✅ 검증 결과 (Playwright E2E · 93/93 PASS, 콘솔 에러 0)
 
 실행: `LD_LIBRARY_PATH=/workspace/.libs/chromium-libs:$LD_LIBRARY_PATH python3 tests/e2e_test.py`
 
