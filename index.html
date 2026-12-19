@@ -82,15 +82,15 @@ main{max-width:1060px;margin:0 auto;padding:14px 14px 124px}
 }
 
 /* ---------- hero ---------- */
-.scene-wrap{position:relative;background:#0B1A34;border-bottom:2px solid var(--ink);padding-top:10px}
+.scene-wrap{position:relative;background:linear-gradient(180deg,#CDEBF7 0%,#F7EEDB 100%);border-bottom:2px solid var(--ink);padding-top:10px}
 #sceneCanvas{display:block;width:100%;height:auto;aspect-ratio:180/110}
 .scene-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:0 12px 8px}
-.scene-wrap .chip{background:rgba(234,244,255,.08);border-color:rgba(90,209,255,.6);color:#EAF4FF}
-.scene-wrap .chip.navy{background:#FFD24D;color:#0F1E36;border-color:#FFD24D}
-.scene-wrap .chip.streak{background:rgba(255,210,77,.14);color:#FFD24D;border-color:rgba(255,210,77,.85)}
-.chip-bp{margin-left:auto;background:rgba(90,209,255,.14) !important;border-color:rgba(143,228,255,.75) !important;color:#CBEEFF !important;cursor:pointer;transition:transform .08s}
+.scene-wrap .chip{background:rgba(255,253,247,.94);border-color:var(--ink);color:var(--ink)}
+.scene-wrap .chip.navy{background:var(--ink);color:#FFF6E4;border-color:var(--ink)}
+.scene-wrap .chip.streak{background:#FBE3D8;color:#8E3F24;border-color:#E3A08C}
+.chip-bp{margin-left:auto;background:#FFFDF7 !important;border-color:var(--ink) !important;color:var(--ink) !important;cursor:pointer;transition:transform .08s}
 .chip-bp:active{transform:translateY(1px)}
-.chip-bp[aria-pressed="true"]{background:#FFD24D !important;color:#0F1E36 !important;border-color:#FFD24D !important}
+.chip-bp[aria-pressed="true"]{background:var(--gold-bright) !important;color:var(--ink) !important;border-color:var(--ink) !important}
 .bp-ico{display:inline-block;flex:none;vertical-align:-1px}
 /* 성장 청사진 5단계 로드맵 */
 .bp-road{border-top:2px solid var(--ink);padding:10px 12px 12px;background:linear-gradient(180deg,#FFFDF7,#F5EEDD)}
@@ -99,19 +99,19 @@ main{max-width:1060px;margin:0 auto;padding:14px 14px 124px}
 .bp-road-title small{font-family:var(--font-body);font-size:10px;color:var(--ink-2)}
 .bp-road-now{font-family:var(--font-pixel);font-size:9.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bp-stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.bp-stage{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:3px 3px 5px;border:1.8px solid rgba(34,48,79,.35);border-radius:11px;background:#0F1E36;min-width:0;cursor:pointer;text-align:center;transition:transform .08s, border-color .15s}
+.bp-stage{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:3px 3px 5px;border:1.8px solid rgba(34,48,79,.35);border-radius:11px;background:#F3FAFD;min-width:0;cursor:pointer;text-align:center;transition:transform .08s, border-color .15s}
 .bp-stage:active{transform:translateY(1px)}
-.bp-stage canvas{display:block;width:100%;height:auto;aspect-ratio:180/110;border-radius:6px;background:#0B1A34}
-.bp-stage b{font-family:var(--font-pixel);font-weight:400;font-size:9px;line-height:1.1;color:#EAF4FF;margin-top:2px}
-.bp-stage span{font-size:8.5px;line-height:1.15;color:#9FC4E8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em}
-.bp-stage.done{border-color:rgba(90,209,255,.65)}
-.bp-stage.future canvas{opacity:.86}
-.bp-stage.cur{border-color:#C8942B;box-shadow:0 0 0 2px #F3C651}
-.bp-stage.cur b{color:#FFD24D}
-.bp-stage.cur span{color:#FFE9A8}
+.bp-stage img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:6px;background:#D5EEF8}
+.bp-stage b{font-family:var(--font-pixel);font-weight:400;font-size:9px;line-height:1.1;color:var(--ink);margin-top:2px}
+.bp-stage span{font-size:8.5px;line-height:1.15;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em}
+.bp-stage.done{border-color:#5A9BD4}
+.bp-stage.future img{opacity:.88}
+.bp-stage.cur{border-color:#C8942B;box-shadow:0 0 0 2px #F3C651;background:#FFFDF7}
+.bp-stage.cur b{color:#8A5A00}
+.bp-stage.cur span{color:#6B4A10}
 .bp-stage.preview{outline:3px solid #4A7BB0;outline-offset:1px}
 .bp-tag{position:absolute;left:5px;top:5px;font-style:normal;font-family:var(--font-pixel);font-size:7.5px;line-height:1;padding:2px 4px;border-radius:99px;background:#FFD24D;color:#0F1E36;pointer-events:none}
-.bp-stage.done .bp-tag{background:#5AD1FF;color:#0F1E36}
+.bp-stage.done .bp-tag{background:#BFE3F7;color:#0F1E36}
 .bp-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:7px 10px;border:1.6px dashed var(--blue);border-radius:12px;background:#EAF2FA}
 .bp-preview-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .bp-preview-txt b{font-family:var(--font-pixel);font-weight:400;font-size:10.5px;color:#2B5280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -388,7 +388,7 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
           <span class="chip streak" id="streakChip" hidden>연속 1일</span>
           <button class="chip chip-bp" type="button" id="bpToggle" aria-pressed="false" title="Lv.1→Lv.5 학원이 커지는 청사진 보기"><svg class="bp-ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2.6 13.4V2.6l10.8 10.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.4 10.6V8l2.6 2.6z" fill="currentColor"/></svg><span id="bpToggleTxt">성장 청사진</span></button>
         </div>
-        <canvas id="sceneCanvas" width="1080" height="660" role="img" aria-label="내 학원과 원장님 캐릭터가 레벨에 따라 성장하는 도트 그림"></canvas>
+        <canvas id="sceneCanvas" width="1080" height="660" role="img" aria-label="내 학원 하늘섬이 레벨에 따라 커지는 도트 픽셀 아트 그림"></canvas>
       </div>
       <div class="hero-foot">
         <div class="name-row">
@@ -1133,9 +1133,9 @@ function buildBpRoad(){
   const box = $("#bpStages");
   if(!box) return;
   box.innerHTML = LEVELS.map(L =>
-    '<button class="bp-stage" type="button" data-lv="' + L.lv + '" aria-label="Lv.' + L.lv + ' ' + L.name + ' 청사진 미리보기" aria-pressed="false">' +
+    '<button class="bp-stage" type="button" data-lv="' + L.lv + '" aria-label="Lv.' + L.lv + ' ' + L.name + ' 하늘섬 미리보기" aria-pressed="false">' +
       '<em class="bp-tag" hidden></em>' +
-      '<canvas width="360" height="220" aria-hidden="true"></canvas>' +
+      '<img src="./assets/lv' + L.lv + '.png" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
       '<b>Lv.' + L.lv + '</b>' +
       '<span>' + BP_SHORT[L.lv - 1] + '</span>' +
     '</button>'
@@ -1155,13 +1155,6 @@ function renderBpRoad(){
       const tag = btn.querySelector(".bp-tag");
       tag.textContent = cur ? "지금" : (done ? "완료" : "");
       tag.hidden = !tag.textContent;
-      const cv = btn.querySelector("canvas");
-      if(cv && window.DMBlueprint){
-        const c = cv.getContext("2d");
-        c.setTransform(1, 0, 0, 1, 0, 0);
-        c.clearRect(0, 0, cv.width, cv.height);
-        window.DMBlueprint.drawScene(c, cv.width, cv.height, { level: lv, academy: state.academy || "나의 첫 학원", t: 0, mini: true });
-      }
     });
   }
   const now = $("#bpRoadNow");
@@ -1576,6 +1569,7 @@ function starPath(ctx, cx, cy, r){
 async function renderCard(){
   try{ await document.fonts.load("40px Galmuri11"); }catch(e){}
   try{ await document.fonts.ready; }catch(e){}
+  if(window.DMBlueprint && window.DMBlueprint.ready){ try{ await window.DMBlueprint.ready; }catch(e){} }
   const cv = $("#cardCanvas");
   const ctx = cv.getContext("2d");
   const W = CARD_W, H = CARD_H;
@@ -1630,7 +1624,7 @@ async function renderCard(){
   const sx = 52, sy = 250, sw = W - 104, sh = 560;
   ctx.save(); rr(ctx, sx, sy, sw, sh, 26); ctx.clip();
   ctx.translate(sx, sy - 8);
-  drawScene(ctx, sw, Math.round(sw * 110 / 180), { level: L.lv, academy: state.academy || "나의 첫 학원", t: 1.4 });
+  drawScene(ctx, sw, Math.round(sw * 110 / 180), { level: L.lv, academy: state.academy || "나의 첫 학원", t: 1.4, still: true });
   ctx.restore();
   rr(ctx, sx, sy, sw, sh, 26); ctx.lineWidth = 7; ctx.strokeStyle = navy; ctx.stroke();
   // name plate
@@ -1884,6 +1878,9 @@ function init(){
   }
   if(document.fonts && document.fonts.ready){
     document.fonts.ready.then(() => drawSceneCanvas()).catch(() => {});
+  }
+  if(window.DMBlueprint && window.DMBlueprint.ready){
+    window.DMBlueprint.ready.then(() => drawSceneCanvas()).catch(() => {});
   }
 }
 window.__dm = {

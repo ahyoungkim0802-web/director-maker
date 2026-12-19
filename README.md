@@ -30,24 +30,24 @@
 
 ## 🎯 게임 구조
 
-### 1) 5단계 성장 (원장 캐릭터 + 학원 도트 씬)
+### 1) 5단계 성장 (도트 픽셀 아트 하늘섬)
 
 시작 시 **학원 이름 / 원장님 호칭** 입력 (기본값 `나의 첫 학원 · 김원장`).
 
-| 레벨 | 단계 | 재원 | 다음 승급 조건 | 청사진 씬 연출 (Canvas Blueprint) |
+| 레벨 | 단계 | 재원 | 다음 승급 조건 | 하늘섬 도트 픽셀 아트 (`assets/lvN.png`) |
 |---|---|---|---|---|
-| Lv.1 | 1인 공부방 | 5명 | 모집력 20 · 관리력 20 | 작은 공부방 + 책상·스탠드·화분, 앞치마 원장님 |
-| Lv.2 | 동네 소수정예 | 30명 | 모집력 45 · 관리력 40 · 수익력 30 | 어닝 달린 학원, 꽃상자·나무·배너·학생 3명, 안경+포인터 |
-| Lv.3 | 대기자 생기는 학원 | 60명 | 모집력 65 · 관리력 65 · 수익력 55 · 멘탈 50 | 2층 건물 + 깃발 + "대기" 안내판 + 줄 선 대기자 4명, 블레이저+클립보드 |
-| Lv.4 | 2관 확장 원장 | 100명 | 모집력 85 · 관리력 85 · 수익력 85 · 멘탈 80 | 본관 + `2관` 별관 + 건물 사이 깃발, 망토·열쇠 두 개 |
-| Lv.5 | 월 5천 전설의 원장 | 150명 | — (최종) | 탑·`월 5천` 금패·트로피·코인·색종이, 왕관·트로피 든 원장님 |
+| Lv.1 | 1인 공부방 | 5명 | 모집력 20 · 관리력 20 | 하늘에 떠 있는 작은 잔디 섬 위의 아담한 1인 공부방 오두막 — 책상·스탠드 불빛·화분·앞치마 원장님 |
+| Lv.2 | 동네 소수정예 | 30명 | 모집력 45 · 관리력 40 · 수익력 30 | 넓어진 하늘섬 위 어닝(차양) 달린 동네 학원, 큰 나무·미니 꽃밭·학생 3명 |
+| Lv.3 | 대기자 생기는 학원 | 60명 | 모집력 65 · 관리력 65 · 수익력 55 · 멘탈 50 | 2층 벽돌 영어학원, 종탑·깃발·불 켜진 창문, 입구에서 기다리는 학생들 |
+| Lv.4 | 2관 확장 원장 | 100명 | 모집력 85 · 관리력 85 · 수익력 85 · 멘탈 80 | 3층 본관 + 별관을 하늘 복도 다리로 연결한 확장 캠퍼스, 분수대·정원·많은 학생들 |
+| Lv.5 | 월 5천 전설의 원장 | 150명 | — (최종) | 금빛 돔 본사 타워 + 트로피·분수·폭포·꽃길·색종이와 축하 반짝임의 거대한 하늘섬 |
 
-- **성장 청사진(Blueprint) 그래픽** — 딥 네이비(`#0F1E36`~`#173C6C`) 도면 배경 + 잔/굵은 그리드 + 지면선·대각 해칭 + 화이트/시안/골드 라인. 렌더 엔진은 `blueprint.js`(`window.DMBlueprint`) 하나로 메인 스테이지(1080×660)·성적표 카드·로드맵 썸네일·광고 소재가 공용으로 씁니다.
-  - 레벨마다 **건물 폭·층수·창문·간판·학생 수·소품**이 확실히 커집니다: Lv.1 책상 하나 + 1층 공부방(폭 46) → Lv.2 어닝 학원(76) → Lv.3 2층 + `대기` 줄(86) → Lv.4 3층 본관 + 2층 `2관` 별관(총 141) → Lv.5 4층 본사 + 중앙 탑 `월 5천` 금패(128, 높이 86).
-  - 도면 HUD: 좌상단 5단계 진행 핍 · 우측 **성장 높이 눈금자**(레벨별 지붕 높이, 현재 레벨 골드) · 우하단 타이틀 블록(`성장 청사진 · Lv.N`, 단계명·재원 수, `DIRECTOR MAKER · @ahyoung.notes`).
-  - 스테이지 상단 `📐 성장 청사진` 토글(`#bpToggle`): 캔버스가 **Lv.1→Lv.5 5단계 오버뷰**(`DMBlueprint.drawOverview`)로 전환 — 건물만 사다리처럼 커지는 높이 비교 + 성장 곡선 + 현재 레벨 골드 프레임.
-  - 히어로 카드 하단 **5단계 로드맵 바**(`#bpStages`): 레벨별 미니 청사진 썸네일 5장(지금/완료 배지). 썸네일을 누르면 그 레벨을 메인 스테이지에 **미리보기**(`#bpPreviewBar` → `내 학원 보기`), 내 레벨 칩·스탯은 실제 상태 그대로 유지.
-  - 반짝임·색종이는 천천히 움직입니다(`prefers-reduced-motion` 존중).
+- **성장 청사진(도트 픽셀 아트 하늘섬)** — 코드로 건물/사람을 그리지 않고, `images` 명령으로 만든 **고퀄리티 아기자기 도트 픽셀 아트 5장**(`assets/lv1.png` ~ `lv5.png`, 1280×800, 파스텔 하늘+구름+하늘섬, 글자·워터마크 없음)을 그대로 씁니다. 렌더 엔진은 `blueprint.js`(`window.DMBlueprint`) 하나로 메인 스테이지(1080×660)·5단계 오버뷰·성적표 카드·광고 소재가 공용으로 씁니다.
+  - 레벨마다 **섬의 크기·건물 층수·학생 수·소품·분위기**가 확실히 커집니다: Lv.1 작은 오두막 섬 → Lv.2 1층 동네 학원 → Lv.3 2층 벽돌 학원 → Lv.4 3층 본관+별관 다리 캠퍼스 → Lv.5 금빛 돔 본사 타워와 축하 분위기의 거대한 섬.
+  - 메인 스테이지는 하늘섬이 **천천히 둥둥 떠오르고**(cover-fit + 살짝 줌 1.045로 가장자리 노출 방지), 반짝 가루·Lv.5 색종이가 천천히 움직입니다(`prefers-reduced-motion` 존중).
+  - 스테이지 상단 `📐 성장 청사진` 토글(`#bpToggle`): 캔버스가 **Lv.1→Lv.5 5단계 성장 로드맵**(`DMBlueprint.drawOverview`)으로 전환 — 하늘섬 5장이 그대로 한 화면에 갈수록 커지며 오른쪽 위로 계단처럼 나열(파스텔 하늘 배경 + 점선 성장 길 + 현재 레벨 골드 프레임·`지금` 태그 + Lv 배지·단계명·재원 수).
+  - 히어로 카드 하단 **5단계 로드맵 바**(`#bpStages`): 레벨별 `assets/lvN.png` 썸네일 5장(지금/완료 배지). 썸네일을 누르면 그 레벨을 메인 스테이지에 **미리보기**(`#bpPreviewBar` → `내 학원 보기`), 내 레벨 칩·스탯은 실제 상태 그대로 유지.
+  - 성적표 카드(`renderCard()`, 1080×1350)의 씬 영역에도 해당 레벨의 하늘섬 이미지를 `ctx.drawImage`(cover-fit, 라운드 크롭)로 합성합니다.
 - 레벨업 시 `Lv.N` 레벨업 모달 + 색종이, 새로 해금된 미션 안내.
 
 ### 2) 4대 핵심 스탯 & 승급전
@@ -95,9 +95,9 @@
 
 ### 6) PWA · 디자인
 
-- `manifest.webmanifest` + `sw.js`(**캐시 `director-maker-v2`**, `blueprint.js` 포함 · 문서는 네트워크 우선·에셋은 캐시 우선) → 홈 화면 추가·오프라인 동작. 아이콘 5종(192/512/maskable/180/32)은 크라운 픽셀 아트.
-- **Galmuri11** 픽셀 폰트를 이 앱에 쓰인 글자만 남겨 서브셋(18KB, `fonts/Galmuri11-subset.woff`, OFL), 본문은 **Gowun Dodum**(Google Fonts, 실패 시 시스템 폰트 폴백).
-- 팔레트: 아이보리/크림 바탕 + 짙은 네이비(`#22304F`) + 포인트 4색(코랄 `#D96C4D` · 블루 `#4A7BB0` · 골드 `#C8942B` · 그린 `#4E8A6C`)의 앱 UI 위에, 스테이지·썸네일·성적표 카드 속 도면은 **딥 네이비(`#0F1E36`) + 화이트(`#EAF4FF`) / 시안(`#5AD1FF`) / 골드(`#FFD24D`)** 청사진 팔레트. 도트점 배경, 2px 네이비 테두리 카드.
+- `manifest.webmanifest` + `sw.js`(**캐시 `director-maker-v3`**, `blueprint.js` · `assets/lv1.png~lv5.png` 포함 · 문서는 네트워크 우선·에셋은 캐시 우선) → 홈 화면 추가·오프라인 동작. 아이콘 5종(192/512/maskable/180/32)은 크라운 픽셀 아트.
+- **Galmuri11** 픽셀 폰트를 이 앱에 쓰인 글자만 남겨 서브셋(약 19KB, `fonts/Galmuri11-subset.woff`, OFL), 본문은 **Gowun Dodum**(Google Fonts, 실패 시 시스템 폰트 폴백).
+- 팔레트: 아이보리/크림 바탕 + 짙은 네이비(`#22304F`) + 포인트 4색(코랄 `#D96C4D` · 블루 `#4A7BB0` · 골드 `#C8942B` · 그린 `#4E8A6C`)의 앱 UI 위에, 스테이지·썸네일·성적표 카드 속 하늘섬은 **파스텔 하늘(`#CDEBF7`)·크림 + 초록 잔디·붉은 벽돌·금빛 돔**의 아기자기 도트 픽셀 아트. 도트점 배경, 2px 네이비 테두리 카드.
 - 픽셀 폰트 **Galmuri11** 서브셋(약 19KB)은 `tests/subset_font.py`로 index.html·blueprint.js·ad-assets 글자를 모아 재생성합니다.
 - 모바일 390px 단일 컬럼(하단 고정 바: `치트키` / `성적표 카드 굽기`), 960px 이상 2단 그리드(좌: 히어로·스탯·승급전 / 우: 미션·갤러리·치트키).
 
@@ -132,24 +132,25 @@
 ```
 deliverables/director-maker/
 ├── index.html                 앱 전체 (HTML+CSS+JS 인라인, 서버 불필요)
-├── blueprint.js               🆕 성장 청사진(Blueprint) 렌더 엔진 (5단계 도면 · 오버뷰 · HUD)
+├── blueprint.js               🆕 성장 청사진(도트 픽셀 아트 하늘섬) 렌더 엔진 (스테이지 · 5단계 로드맵 오버뷰)
+├── assets/lv1.png ~ lv5.png   🆕 하늘섬 도트 픽셀 아트 5장 (1280×800 · images 생성 · 글자/워터마크 없음)
 ├── manifest.webmanifest       PWA 매니페스트
-├── sw.js                      서비스 워커 (캐시 director-maker-v2)
-├── ad-assets/                 🆕 광고 소재
-│   ├── ad-blueprint-growth.png   피드/스토리용 성장 청사진 포스터 1080×1350
+├── sw.js                      서비스 워커 (캐시 director-maker-v3 · 하늘섬 5장 포함)
+├── ad-assets/                 🆕 광고 소재 (핀터 감성 + 도트 픽셀 톤)
+│   ├── ad-blueprint-growth.png   피드/스토리용 세로 5단계 성장 포스터 1080×1350
 │   ├── ad-blueprint-reels.mp4    릴스용 10초 루프 영상 1080×1920 (30fps · H.264)
 │   ├── poster.html / render_poster.py
 │   └── reels.html  / render_reels.py   (renderFrame(ms) → 300프레임 → ffmpeg)
-├── fonts/Galmuri11-subset.woff  Galmuri11 픽셀 폰트 서브셋 (18KB · OFL)
+├── fonts/Galmuri11-subset.woff  Galmuri11 픽셀 폰트 서브셋 (약 19KB · OFL)
 ├── icon-192.png / icon-512.png / icon-maskable-512.png / apple-touch-icon.png / icon-32.png
-├── og-image.png               링크 공유 썸네일 1200×630 (별빛 영어학원 Lv.4 씬)
+├── og-image.png               링크 공유 썸네일 1200×630 (별빛 영어학원 Lv.4 하늘섬)
 ├── README.md
-├── screenshots/               검수 스크린샷 + 샘플 성적표 카드 2장 + 성장 청사진 원본 컷 (아래 목록)
+├── screenshots/               검수 스크린샷 + 샘플 성적표 카드 2장 + 하늘섬 스테이지/오버뷰 원본 컷 (아래 목록)
 └── tests/
     ├── e2e_test.py            Playwright E2E (모바일 390×844 + 데스크톱 1440×900)
-    ├── e2e-report.json        최종 실행 결과 90/90 PASS
-    ├── build_og.py            og-image.png 재생성 스크립트 (Lv.4 청사진 씬)
-    ├── make_blueprint_shots.py  성장 청사진 Lv.1~Lv.5 · 오버뷰 원본 컷 생성
+    ├── e2e-report.json        최종 실행 결과 92/92 PASS
+    ├── build_og.py            og-image.png 재생성 스크립트 (Lv.4 하늘섬)
+    ├── make_blueprint_shots.py  Lv.1~Lv.5 스테이지 · 오버뷰 원본 컷 생성
     ├── subset_font.py         Galmuri11 서브셋 재생성
     └── fixtures/              더미 인증샷 6종 (인스타 소식·상담·피드백·교재·숙제·산책)
 ```
@@ -173,15 +174,15 @@ deliverables/director-maker/
 | `mobile-14-cheatsheet.png` | 원장 치트키 시트 (몬스터월드·내신 변형문제 빌더) |
 | `mobile-15-gallery.png` / `mobile-16-gallery-lightbox.png` | 실행 인증 갤러리 / 라이트박스 |
 | `desktop-01-main.png` / `desktop-02-mission-modal.png` / `desktop-03-card.png` / `desktop-04-cheatsheet.png` / `desktop-05-legend.png` | 데스크톱 1440×900 (2단, 미션 모달, 카드, 치트키, Lv.5 전설) |
-| `sample-card-lv2.png` / `sample-card-lv5.png` | 1080×1350 성적표 카드 원본 PNG (청사진 씬 포함) |
-| `mobile-17-blueprint-overview.png` / `mobile-18-blueprint-preview-lv5.png` | 성장 청사진 오버뷰 토글 / 로드맵 Lv.5 미리보기 |
-| `desktop-06-blueprint-overview.png` | 데스크톱 Lv.5 성장 청사진 오버뷰 |
-| `blueprint-lv1.png` ~ `blueprint-lv5.png` | 청사진 스테이지 원본 1080×660 (레벨별 성장 비교) |
-| `blueprint-overview-lv1.png` / `blueprint-overview-lv5.png` | 성장 청사진 오버뷰 원본 1080×660 |
+| `sample-card-lv2.png` / `sample-card-lv5.png` | 1080×1350 성적표 카드 원본 PNG (하늘섬 도트 픽셀 아트 포함) |
+| `mobile-17-blueprint-overview.png` / `mobile-18-blueprint-preview-lv5.png` | 5단계 성장 로드맵 오버뷰 토글 / 로드맵 Lv.5 미리보기 |
+| `desktop-06-blueprint-overview.png` | 데스크톱 Lv.5 5단계 성장 로드맵 오버뷰 |
+| `blueprint-lv1.png` ~ `blueprint-lv5.png` | 하늘섬 스테이지 원본 1080×660 (레벨별 성장 비교) |
+| `blueprint-overview-lv1.png` / `blueprint-overview-lv5.png` | 5단계 성장 로드맵 오버뷰 원본 1080×660 |
 
 ---
 
-## ✅ 검증 결과 (Playwright E2E · 90/90 PASS, 콘솔 에러 0)
+## ✅ 검증 결과 (Playwright E2E · 92/92 PASS, 콘솔 에러 0)
 
 실행: `LD_LIBRARY_PATH=/workspace/.libs/chromium-libs:$LD_LIBRARY_PATH python3 tests/e2e_test.py`
 
@@ -200,12 +201,13 @@ deliverables/director-maker/
 - **데스크톱 1440×900**: 2단 그리드(좌 430 / 우 568), 하단 바 숨김, 미션 모달·완료(+10), 카드, 치트키, 가로 스크롤 0
   - ✔ Lv.4 시드 → 승급전 → **Lv.5 월 5천 전설의 원장** → 칭호 `월 5천 전설 올라운더 원장`
   - ✔ 스탯 트리거: 멘탈 8에서 `전단지 500장`(멘탈 −5) 선택 → 멘탈 3 → `pendingBurnout` → **번아웃 경고 이벤트 자동 등장**
-- **성장 청사진(Blueprint) 검증**
-  - ✔ 스테이지 캔버스 픽셀: 딥 네이비 배경 50%↑ · 골드/화이트 라인 존재
-  - ✔ 로드맵 5단계 썸네일 5장 모두 렌더 · 현재 레벨(Lv.2) 표시
-  - ✔ `성장 청사진` 토글 → 오버뷰 캔버스로 전환(캔버스 dataURL 변경) → 다시 끄기
+- **성장 청사진(도트 픽셀 아트 하늘섬) 검증**
+  - ✔ 스테이지 캔버스 픽셀: 밝은 파스텔 하늘 배경(밝은 픽셀 40%↑ · 네이비 30%↓) · 초록 잔디 하늘섬 5%↑
+  - ✔ 로드맵 5단계 썸네일 5장 모두 `./assets/lv1~lv5.png` 이미지 로드 · 현재 레벨(Lv.2) 표시
+  - ✔ `성장 청사진` 토글 → 5단계 성장 로드맵 오버뷰로 전환(캔버스 dataURL 변경) → 다시 끄기
   - ✔ 로드맵 Lv.5 클릭 → 미리보기 상태(`preview=5`) · 안내 바 표시 · 내 레벨 칩(Lv.2) 유지 → `내 학원 보기`로 복귀
-  - ✔ 서비스 워커 캐시 `director-maker-v2` · `blueprint.js` 포함
+  - ✔ 성적표 카드(1080×1350)에 Lv.5 하늘섬 합성 확인
+  - ✔ 서비스 워커 캐시 `director-maker-v3` · `blueprint.js` · `assets/lv1.png~lv5.png` 포함
 - **콘솔 에러 0 · pageerror 0** (모바일·데스크톱 전체)
 
 > 참고: 원 브리프의 "한 줄 메모 5자 이상 필수"는 사용자 피드백("캡처해서 올려야 포인트 쌓이고 진짜 실행하게")에 따라 **인증샷 필수 + 메모 선택**으로 바뀌었습니다. 승급전 각오 한 줄(5자↑)은 그대로 필수입니다.
@@ -225,8 +227,8 @@ deliverables/director-maker/
 | 칭호 규칙 | `getTitle()` |
 | 성적표 카드 레이아웃·문구 | `renderCard()` |
 | 치트키 링크 | `#cheatBack` 섹션의 `<a href>` |
-| 청사진 씬(레벨별 그림) | `blueprint.js` 의 `lv1() ~ lv5()` · HUD는 `drawHud()`, 오버뷰는 `drawOverview()` |
-| 청사진 색 | `blueprint.js` 상단 `const C = {...}` |
+| 하늘섬 그림(레벨별) | `assets/lv1.png ~ lv5.png` (1280×800) — 교체 시 같은 파일명으로 덮어쓰고 `sw.js` 캐시 버전을 올리세요 |
+| 스테이지 연출(둥둥·반짝임·색종이)·오버뷰 레이아웃 | `blueprint.js` 의 `drawScene()` · `drawMotes()` · `drawConfetti()` · `drawOverview()` · `STAGE_TILES` |
 | 로드맵 짧은 이름 | `index.html` 의 `const BP_SHORT = [...]` |
 | 색·폰트 | `:root` CSS 변수 |
 
@@ -236,6 +238,6 @@ deliverables/director-maker/
 
 - **배포**: `sh /workspace/deploy/director-maker-push.sh` → `/workspace/deploy/director-maker`를 `main`·`gh-pages`에 함께 푸시하고 라이브 HTTP 200까지 대기. 라이브 검증은 `python3 /workspace/deploy/director-maker-verify.py`.
 - **포스터 다시 굽기**: `LD_LIBRARY_PATH=/workspace/.libs/chromium-libs:$LD_LIBRARY_PATH python3 ad-assets/render_poster.py` → `ad-assets/ad-blueprint-growth.png`
-- **릴스 다시 굽기**: `... python3 ad-assets/render_reels.py` (300프레임 → `ad-assets/ad-blueprint-reels.mp4`, 10초 루프 · 30fps · 1080×1920). 스틸 확인은 `--preview 500,2600,7400,8800`.
+- **릴스 다시 굽기**: `... python3 ad-assets/render_reels.py` (300프레임 → `ad-assets/ad-blueprint-reels.mp4`, 10초 루프 · 30fps · 1080×1920). 스틸 확인은 `--preview 700,1900,6400,7600,9200`.
 - **폰트 서브셋**: 광고·앱 문구를 바꾼 뒤 `python3 tests/subset_font.py`로 Galmuri11 서브셋을 다시 만듭니다.
 - (제안) 인스타 릴스용 15초 데모: 미션 클릭 → 캡처 첨부 → +10 → 돌발 이벤트 → 성적표 카드 저장.

@@ -1,11 +1,16 @@
 /* 원장 메이커 서비스 워커 — 홈 화면에서 열어도 바로 뜨고, 비행기 모드에서도 열립니다. */
-const CACHE = "director-maker-v2";
+const CACHE = "director-maker-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./blueprint.js",
   "./manifest.webmanifest",
   "./fonts/Galmuri11-subset.woff",
+  "./assets/lv1.png",
+  "./assets/lv2.png",
+  "./assets/lv3.png",
+  "./assets/lv4.png",
+  "./assets/lv5.png",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png"
