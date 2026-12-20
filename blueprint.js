@@ -18,10 +18,10 @@
 /* 레벨 메타 — 앱의 LEVELS 와 같은 이름/재원 수 */
 const LEVEL_INFO = [
   { lv: 1, name: "1인 공부방", short: "1인 공부방", students: 5 },
-  { lv: 2, name: "동네 소수정예", short: "동네 소수정예", students: 30 },
-  { lv: 3, name: "대기자 생기는 학원", short: "대기자 학원", students: 60 },
-  { lv: 4, name: "2관 확장 원장", short: "2관 확장", students: 100 },
-  { lv: 5, name: "월 5천 전설의 원장", short: "월 5천 전설", students: 150 }
+  { lv: 2, name: "동네 소수정예", short: "동네 소수정예", students: 10 },
+  { lv: 3, name: "대기자 생기는 학원", short: "대기자 학원", students: 30 },
+  { lv: 4, name: "2관 확장 원장", short: "2관 확장", students: 50 },
+  { lv: 5, name: "월 5천 전설의 원장", short: "월 5천 전설", students: 100 }
 ];
 
 const SRC = [1, 2, 3, 4, 5].map(function (n) { return "./assets/lv" + n + ".png"; });

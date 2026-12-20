@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>원장 메이커 · 학원 키우는 도트 육성 게임</title>
-<meta name="description" content="프린세스 메이커처럼, 스탯을 올리고 승급전을 통과해 학원을 키우는 원장님 육성 게임. 14년 차 원장의 실전 노하우를 그대로 따라 하고 인증샷을 남기면 모집력·관리력·수익력·멘탈이 쑥쑥! 현질 치트키로 3배 빠르게, 가입 없이 1초 시작 @ahyoung.notes">
+<title>원장 메이커 · 학원 키우는 도트 타이쿤</title>
+<meta name="description" content="책상 하나, 수강생 5명, 원장 혼자에서 시작해 100명·300명·프랜차이즈까지 키우는 학원 원장 타이쿤. 실시간으로 수강생이 늘고 매출이 쌓이며, 마일스톤마다 풀스크린 축하 팝업! 미니홈피가 아니라 성장 게임 @ahyoung.notes">
 <meta name="theme-color" content="#F3EAD8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="원장 메이커">
 <meta property="og:type" content="website">
-<meta property="og:title" content="원장 메이커 · 학원 키우는 도트 육성 게임">
-<meta property="og:description" content="실전 미션을 실행하고 인증샷을 남기면 학원이 자란다. Lv.1 1인 공부방 → Lv.5 월 5천 전설의 원장!">
+<meta property="og:title" content="원장 메이커 · 학원 키우는 도트 타이쿤">
+<meta property="og:description" content="수강생 10 → 30 → 50 → 100명! 달성할 때마다 축하 팝업. 100명을 위해서는 이 미션을 해 주세요. 책상 하나에서 프랜차이즈까지.">
 <meta property="og:image" content="./og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="원장 메이커 · 학원 키우는 도트 육성 게임">
-<meta name="twitter:description" content="실전 미션을 실행하고 인증샷을 남기면 학원이 자란다. Lv.1 1인 공부방 → Lv.5 월 5천 전설의 원장!">
+<meta name="twitter:title" content="원장 메이커 · 학원 키우는 도트 타이쿤">
+<meta name="twitter:description" content="수강생 10 → 30 → 50 → 100명! 달성할 때마다 축하 팝업. 100명을 위해서는 이 미션을 해 주세요. 책상 하나에서 프랜차이즈까지.">
 <meta name="twitter:image" content="./og-image.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-32.png" sizes="32x32">
@@ -418,6 +418,121 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
 .icon-btn .px-svg{display:inline-block}
 .sec-title .px-svg{display:inline-block}
 
+
+section.card{scroll-margin-top:66px}
+/* ---------- v6: 학원 원장 타이쿤 (성장 루프 · 넥스트 미션 게이트 · 확장) ---------- */
+.chip.live{background:#E1EFE6;border-color:#4E8A6C;color:#2F6147;display:inline-flex;align-items:center;gap:4px}
+.live-dot{width:6px;height:6px;border-radius:99px;background:#4E8A6C;display:inline-block;animation:pulseDot 1.2s infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.ticker{margin:0 12px 10px;padding:7px 10px;border:1.6px solid rgba(34,48,79,.35);border-radius:11px;background:rgba(255,253,247,.92);font-size:11.5px;line-height:1.45;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px;min-height:32px}
+.ticker b{font-family:var(--font-pixel);font-weight:400;font-size:9px;background:var(--ink);color:#FFF6E4;border-radius:99px;padding:3px 7px;line-height:1.2;flex:none}
+.ticker span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ticker.flash{animation:tickFlash .5s}
+@keyframes tickFlash{0%{background:#FFF2BF;border-color:var(--gold)}100%{background:rgba(255,253,247,.92);border-color:rgba(34,48,79,.35)}}
+
+/* 타이쿤 3스탯 */
+.tycoon-stats{display:grid;grid-template-columns:1.1fr 1.24fr 1fr;gap:7px}
+.tstat{position:relative;border:1.9px solid var(--ink);border-radius:15px;padding:8px 8px 8px;background:#FFFCF4;min-width:0;overflow:visible;display:flex;flex-direction:column;gap:2px}
+.tstat.kids{background:linear-gradient(180deg,#FFF6EC,#FDE9D8)}
+.tstat.cash{background:linear-gradient(180deg,#FFFBE8,#F8ECCB)}
+.tstat.rep{background:linear-gradient(180deg,#EEF7F0,#DCEEE0)}
+.tstat.bump{animation:tBump .42s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes tBump{0%{transform:scale(1)}38%{transform:scale(1.075)}100%{transform:scale(1)}}
+.tstat-top{display:flex;align-items:center;gap:4px}
+.tstat-ico{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;background:rgba(255,253,247,.8)}
+.tstat-label{font-family:var(--font-pixel);font-size:9.5px;color:var(--ink-2);line-height:1.1;white-space:nowrap}
+.tstat-val{display:flex;align-items:baseline;gap:2px;line-height:1;margin-top:2px;white-space:nowrap}
+.tstat-val b{font-family:var(--font-pixel);font-weight:400;font-size:21px;color:var(--ink);letter-spacing:-.02em}
+.tstat-val em{font-style:normal;font-family:var(--font-pixel);font-size:10px;color:var(--ink-2)}
+.tstat-sub{font-size:9.5px;line-height:1.3;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tstat.full{border-color:#D96C4D;box-shadow:0 0 0 2px #FBE3D8}
+.tstat.full .tstat-sub{color:#B24E32;font-weight:700}
+.tstat-float{position:absolute;right:6px;top:31px;font-family:var(--font-pixel);font-size:11px;font-weight:400;color:#2F6147;pointer-events:none;opacity:0;white-space:nowrap;text-shadow:0 1px 0 #fff;z-index:3}
+.tstat-float.go{animation:floatUp .95s ease-out}
+.tstat-float.cost{color:#B24E32}
+.tstat-float.rep{color:#335E8D}
+@keyframes floatUp{0%{opacity:0;transform:translateY(6px) scale(.9)}18%{opacity:1;transform:translateY(0) scale(1.06)}100%{opacity:0;transform:translateY(-14px) scale(1)}}
+
+/* NEXT MISSION 게이트 */
+.gate-card{padding:13px 13px 12px;background:linear-gradient(180deg,#FFFDF7,#FFF5DD);position:relative;overflow:hidden}
+.gate-card::before{content:"";position:absolute;right:-26px;top:-26px;width:92px;height:92px;border-radius:99px;background:radial-gradient(circle,#FFE9A8 0 55%,transparent 56%);opacity:.65;pointer-events:none}
+.gate-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;position:relative}
+.gate-kicker{display:inline-block;font-family:var(--font-pixel);font-size:9px;letter-spacing:.06em;color:#7A5407;background:#FFE9A8;border:1.4px solid #D9B258;border-radius:99px;padding:4px 8px;margin:0 0 6px;line-height:1.2}
+.gate-title{font-family:var(--font-pixel);font-weight:400;font-size:15px;line-height:1.38;margin:0;word-break:keep-all}
+.gate-num{flex:none;font-family:var(--font-pixel);font-size:10px;background:var(--ink);color:#FFE9A8;border-radius:99px;padding:5px 9px;line-height:1.1;white-space:nowrap}
+.gate-prog{margin:10px 0}
+.gate-prog-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--ink-2);margin-bottom:4px}
+.gate-prog-head b{font-family:var(--font-pixel);font-weight:400;font-size:11px;color:var(--ink)}
+.gate-bar{height:14px;border-radius:99px;background:#EBE1CC;border:1.7px solid var(--ink);overflow:hidden}
+.gate-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#4E8A6C 0 9px,#6FAE8C 9px 18px);transition:width .45s cubic-bezier(.2,.9,.3,1.1)}
+.gate-card.stud-ok .gate-bar i{animation:barGlow 1.2s infinite}
+@keyframes barGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+.gate-mission{border:1.9px solid var(--ink);border-radius:15px;background:#FFFCF4;padding:10px 11px 11px;box-shadow:0 3px 0 rgba(34,48,79,.14)}
+.gate-m-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.gate-m-flag{font-family:var(--font-pixel);font-size:9px;background:var(--coral);color:#fff;border-radius:99px;padding:4px 8px;line-height:1.1;white-space:nowrap}
+.gate-m-pts{font-family:var(--font-pixel);font-size:9.5px;color:#8E3F24;background:#FBE3D8;border:1.4px solid #E3A08C;border-radius:99px;padding:3px 8px;line-height:1.2;white-space:nowrap}
+.gate-m-title{display:block;font-size:14px;line-height:1.4;margin-bottom:3px;word-break:keep-all}
+.gate-m-guide{display:block;font-size:11px;color:var(--ink-2);line-height:1.45;margin-bottom:9px;word-break:keep-all}
+.gate-reward{margin:9px 0 0;font-size:11px;color:var(--ink-2);line-height:1.5}
+.gate-reward b{font-family:var(--font-pixel);font-weight:400;color:#8A5A00}
+.gate-card.gate-ready{box-shadow:0 0 0 4px #F3C651,var(--shadow)}
+.gate-card.gate-ready .gate-m-flag{background:#C9922E}
+.m-gate-tag{font-family:var(--font-pixel);font-size:8.5px;background:var(--coral);color:#fff;border-radius:99px;padding:2px 6px;margin-right:4px;vertical-align:1px;line-height:1.3;display:inline-block}
+.m-meta .m-tbonus{color:#335E8D}
+
+/* 확장(시설) */
+.exp{padding-bottom:12px}
+.exp-sub{margin:8px 14px 0;font-size:12px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.exp-sub b{color:#8E3F24}
+.fac-list{display:flex;flex-direction:column;gap:8px;padding:10px 14px 4px}
+.fac{display:flex;align-items:center;gap:9px;border:1.8px solid var(--ink);border-radius:15px;padding:9px 10px;background:linear-gradient(180deg,#FFFDF7,#FFF8E8);box-shadow:0 2px 0 rgba(34,48,79,.14);min-width:0;transition:transform .08s, background .15s}
+.fac.bought-flash{animation:facFlash .6s}
+@keyframes facFlash{0%{background:#FFF2BF;transform:scale(1.03)}100%{background:#FFF8E8;transform:scale(1)}}
+.fac.locked{background:#F3EEE2;border-style:dashed;border-color:rgba(34,48,79,.35);box-shadow:none}
+.fac.locked .fac-ico{filter:grayscale(.7);opacity:.7}
+.fac-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.fac-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.fac-name{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fac-own{font-family:var(--font-pixel);font-weight:400;font-size:9px;color:#FFF6E4;background:var(--ink);border-radius:99px;padding:2px 6px;line-height:1.1;flex:none}
+.fac-eff{font-size:11px;color:var(--ink-2);line-height:1.4;word-break:keep-all}
+.fac-req{font-size:10.5px;color:#8E3F24;line-height:1.4}
+.fac-buy{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--font-pixel);font-size:10px;background:var(--gold-bright);color:var(--ink);border:1.8px solid var(--ink);border-radius:12px;padding:7px 10px;line-height:1.15;box-shadow:0 2px 0 #C9922E;white-space:nowrap;min-width:78px}
+.fac-buy:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 0 #C9922E}
+.fac-buy small{font-family:var(--font-body);font-size:9px;color:#7A5407}
+.fac-buy:disabled{background:#E9E1CE;color:#7C879C;border-color:#B8BCC8;box-shadow:none;cursor:not-allowed}
+.fac-buy.afford{animation:buyPulse 1.1s infinite}
+@keyframes buyPulse{0%,100%{box-shadow:0 2px 0 #C9922E,0 0 0 0 rgba(243,198,81,.65)}50%{box-shadow:0 2px 0 #C9922E,0 0 0 5px rgba(243,198,81,0)}}
+.fac-buy.done{background:#E1EFE6;color:#2F6147;border-color:#4E8A6C;box-shadow:none}
+.fac-more{margin:8px 14px 0;font-size:11px;color:var(--ink-2);line-height:1.5}
+
+/* 풀스크린 마일스톤 팝업 */
+.mile-dialog{text-align:center;overflow:hidden;background:linear-gradient(180deg,#FFFDF7 0%,#FFF3CF 100%) !important;border-width:3px !important;max-width:380px !important}
+.mile-dialog::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(243,198,81,.16) 0 14px,transparent 14px 28px);pointer-events:none}
+.mile-inner{position:relative;z-index:3}
+.mile-rays{position:absolute;left:50%;top:110px;width:300px;height:300px;margin-left:-150px;margin-top:-150px;border-radius:99px;background:radial-gradient(circle,rgba(243,198,81,.55) 0 30%,rgba(243,198,81,.2) 31% 52%,transparent 53%);animation:raySpin 9s linear infinite;pointer-events:none}
+@keyframes raySpin{to{transform:rotate(360deg)}}
+.mile-kicker{display:inline-block;font-family:var(--font-pixel);font-size:10px;letter-spacing:.08em;color:#7A5407;background:#FFE9A8;border:1.6px solid #D9B258;border-radius:99px;padding:5px 11px;margin-bottom:8px;line-height:1.2;position:relative}
+.mile-num{font-family:var(--font-pixel);font-size:50px;line-height:1;color:var(--ink);margin:8px 0 6px;letter-spacing:-.02em;text-shadow:3px 3px 0 #F3C651;position:relative}
+.mile-num.small{font-size:30px}
+.mile-num.bump{animation:milePop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes milePop{0%{transform:scale(.3);opacity:0}55%{transform:scale(1.16);opacity:1}100%{transform:scale(1)}}
+.mile-title{font-family:var(--font-pixel);font-weight:400;font-size:18px;margin:0 0 6px;line-height:1.32;word-break:keep-all;position:relative}
+.mile-tag{font-size:12.5px;line-height:1.55;color:var(--ink-2);margin:0 0 11px;word-break:keep-all;position:relative}
+.mile-rew{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 12px;position:relative}
+.mile-chip{font-family:var(--font-pixel);font-size:10px;background:#FFFDF7;border:1.7px solid var(--ink);border-radius:99px;padding:6px 10px;line-height:1.2;box-shadow:0 2px 0 rgba(34,48,79,.18)}
+.mile-chip.cash{background:#F8ECCB}
+.mile-chip.rep{background:#E1EFE6}
+.mile-chip.stage{background:#FBE3D8}
+.mile-unlock{font-size:11.5px;line-height:1.5;background:#FFFDF7;border:1.5px dashed #C9922E;border-radius:12px;padding:8px 10px;margin:0 0 12px;color:#7A5407;position:relative;word-break:keep-all}
+.mile-dialog .btn-block{margin-top:6px;position:relative}
+.mile-stars{font-size:18px;letter-spacing:4px;color:#E9B949;line-height:1;margin:0 0 6px;position:relative}
+/* 오프라인 보상 */
+.off-dialog{text-align:center}
+.off-dialog .mile-kicker{margin-bottom:4px}
+.off-rows{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px}
+.off-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1.6px solid rgba(34,48,79,.35);background:#FFFAF0;border-radius:12px;padding:8px 11px;font-size:12.5px;text-align:left}
+.off-row b{font-family:var(--font-pixel);font-weight:400;font-size:13px}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
@@ -443,23 +558,46 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
 
 <main>
   <div class="col-l">
-    <!-- HERO -->
+    <!-- TYCOON HERO -->
     <section class="card hero" aria-label="내 학원">
       <div class="scene-wrap">
         <div class="scene-chips">
           <span class="chip navy" id="lvChip">Lv.1 · 1인 공부방</span>
-          <span class="chip" id="studentChip">원생 5명</span>
           <span class="chip streak" id="streakChip" hidden>연속 1일</span>
+          <span class="chip live" id="liveChip"><i class="live-dot"></i><span id="liveTxt">영업 중</span></span>
           <button class="chip chip-bp" type="button" id="bpToggle" aria-pressed="false" title="Lv.1→Lv.5 학원이 커지는 청사진 보기"><svg class="bp-ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2.6 13.4V2.6l10.8 10.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.4 10.6V8l2.6 2.6z" fill="currentColor"/></svg><span id="bpToggleTxt">성장 청사진</span></button>
         </div>
-        <canvas id="sceneCanvas" width="1080" height="660" role="img" aria-label="내 학원 하늘섬이 레벨에 따라 커지는 도트 픽셀 아트 그림"></canvas>
+        <canvas id="sceneCanvas" width="1080" height="660" role="img" aria-label="내 학원 하늘섬이 성장 단계에 따라 커지는 도트 픽셀 아트 그림"></canvas>
+        <div class="ticker" id="ticker"><b>학원 소식</b><span id="tickerTxt">개원! 책상 하나, 수강생 5명, 원장 혼자 시작합니다.</span></div>
       </div>
       <div class="hero-foot">
         <div class="name-row">
           <span class="name-plate" id="namePlate"><span id="academyName">나의 첫 학원</span> · <span id="directorName">김원장</span></span>
           <button class="name-edit" type="button" id="btnEditName" aria-label="학원 이름과 원장 호칭 수정">수정</button>
         </div>
-        <p class="hero-tag" id="heroTag"></p>
+        <div class="tycoon-stats" id="tycoonStats" aria-label="학원 성장 스탯">
+          <div class="tstat kids" data-t="students" id="tstatStudents" role="button" tabindex="0" title="만석이면 눌러서 확장하세요">
+            <span class="tstat-ico" id="icoStudents"></span>
+            <span class="tstat-label">수강생</span>
+            <span class="tstat-val"><b id="valStudents">5</b><em>명</em></span>
+            <span class="tstat-sub" id="subStudents">자리 5 / 6</span>
+            <span class="tstat-float" id="floatStudents"></span>
+          </div>
+          <div class="tstat cash" data-t="cash" id="tstatCash">
+            <span class="tstat-ico" id="icoCash"></span>
+            <span class="tstat-label">보유 자금</span>
+            <span class="tstat-val"><em>₩</em><b id="valCash">0</b></span>
+            <span class="tstat-sub" id="subCash">누적 매출 ₩0</span>
+            <span class="tstat-float cost" id="floatCash"></span>
+          </div>
+          <div class="tstat rep" data-t="rep" id="tstatRep">
+            <span class="tstat-ico" id="icoRep"></span>
+            <span class="tstat-label">평판</span>
+            <span class="tstat-val"><b id="valRep">0</b><em>점</em></span>
+            <span class="tstat-sub" id="subRep">입소문 0</span>
+            <span class="tstat-float rep" id="floatRep"></span>
+          </div>
+        </div>
         <div class="next-row" aria-live="polite">
           <span class="next-text" id="nextText">다음 · Lv.2 동네 소수정예</span>
           <span class="bar"><i id="nextBar"></i></span>
@@ -469,7 +607,7 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
       <div class="bp-road" aria-label="성장 청사진 5단계 로드맵">
         <div class="bp-road-head">
           <span class="bp-road-title"><svg class="bp-ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2.6 13.4V2.6l10.8 10.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.4 10.6V8l2.6 2.6z" fill="currentColor"/></svg> 성장 청사진 <small>5단계 로드맵</small></span>
-          <span class="bp-road-now" id="bpRoadNow">Lv.1 / 5 · 1인 공부방</span>
+          <span class="bp-road-now" id="bpRoadNow">Lv.1 / 10 · 1인 공부방</span>
         </div>
         <div class="bp-stages" id="bpStages" role="group" aria-label="레벨별 청사진 미리보기"></div>
         <div class="bp-preview-bar" id="bpPreviewBar" hidden>
@@ -479,37 +617,49 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
       </div>
     </section>
 
-    <!-- STATS -->
-    <section class="card" aria-labelledby="statsTitle">
-      <div class="sec-head">
-        <h2 class="sec-title" id="statsTitle">4대 핵심 스탯</h2>
-        <span class="sec-sub">인증샷을 올려야 올라요</span>
+    <!-- NEXT MISSION GATE -->
+    <section class="card gate-card" id="gateCard" aria-labelledby="gateTitle">
+      <div class="gate-top">
+        <div>
+          <p class="gate-kicker" id="gateKicker">NEXT MISSION</p>
+          <h2 class="gate-title" id="gateTitle">수강생 10명을 위해서는 이 미션을 해 주세요</h2>
+        </div>
+        <span class="gate-num" id="gateNum">목표 1/21</span>
       </div>
-      <div class="stats-grid" id="statsGrid"></div>
+      <div class="gate-prog">
+        <div class="gate-prog-head"><span>수강생 목표</span><b id="gateProgTxt">5 / 10명</b></div>
+        <div class="gate-bar"><i id="gateBar"></i></div>
+      </div>
+      <div class="gate-mission" id="gateMission">
+        <div class="gate-m-top">
+          <span class="gate-m-flag" id="gateMFlag">이 미션을 해 주세요</span>
+          <span class="gate-m-pts" id="gateMPts"></span>
+        </div>
+        <b class="gate-m-title" id="gateMTitle"></b>
+        <span class="gate-m-guide" id="gateMGuide"></span>
+        <button class="btn-accent btn-block" type="button" id="gateGo" data-mode="mission">미션 하러 가기 →</button>
+      </div>
+      <p class="gate-reward" id="gateReward"></p>
     </section>
 
-    <!-- PROMOTION -->
-    <section class="card promo-card" id="promoCard" aria-labelledby="promoTitle">
-      <div class="promo-top">
-        <div>
-          <p class="kicker">승급전</p>
-          <h2 class="promo-title" id="promoTitle">Lv.2 동네 소수정예 승급전</h2>
-        </div>
-        <span class="promo-prog" id="promoProg">0%</span>
+    <!-- EXPANSION -->
+    <section class="card exp" id="expCard" aria-labelledby="expTitle">
+      <div class="sec-head">
+        <h2 class="sec-title" id="expTitle">학원 확장</h2>
+        <span class="sec-sub">자금으로 짓고 <b>정원</b>을 늘려요</span>
       </div>
-      <div class="req-list" id="promoReqs"></div>
-      <p class="promo-hint" id="promoHint"></p>
-      <div class="promo-cheat-hook" id="promoCheatHook" hidden>
-        <div class="pch-top">
-          <span class="pch-badge">현질 치트키</span>
-          <span class="pch-text" id="promoCheatText"></span>
-        </div>
-        <div class="pch-btns">
-          <button class="btn-ghost" type="button" id="promoCheatOpen">치트키 상점 보기</button>
-          <button class="btn-accent" type="button" id="promoCheatBoost">바로 발동 →</button>
-        </div>
+      <p class="exp-sub">자리가 꽉 차면 수강생이 더 안 늘어요. <b>책상 → 교실 → 강사 → 2관 → 브랜드 → 3관 → 프랜차이즈</b> 순으로 키워 보세요.</p>
+      <div class="fac-list" id="facList"></div>
+      <p class="fac-more" id="facMore"></p>
+    </section>
+
+    <!-- CAPABILITY STATS -->
+    <section class="card" aria-labelledby="statsTitle">
+      <div class="sec-head">
+        <h2 class="sec-title" id="statsTitle">원장님 능력치</h2>
+        <span class="sec-sub">미션 인증으로 올려요</span>
       </div>
-      <button class="btn-primary btn-block" type="button" id="btnPromote" disabled>승급전 치르기</button>
+      <div class="stats-grid" id="statsGrid"></div>
     </section>
   </div>
 
@@ -519,12 +669,12 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
       <div class="m-head">
         <div>
           <h2 class="sec-title" id="misTitle">오늘의 실전 미션</h2>
-          <p class="sec-sub" style="margin:3px 0 0">실행 인증샷 1장 + 한 줄 메모(선택) → 스탯 상승</p>
+          <p class="sec-sub" style="margin:3px 0 0">실행 인증샷 1장 → 능력치 + 평판·자금·수강생 보너스</p>
         </div>
         <span class="m-count" id="missionCount">0/5</span>
       </div>
       <div class="m-progress"><i id="missionBar"></i></div>
-      <div class="tabs" id="tabs" role="tablist" aria-label="스탯별 미션 필터">
+      <div class="tabs" id="tabs" role="tablist" aria-label="능력치별 미션 필터">
         <button class="tab on" type="button" data-stat="all" role="tab" aria-selected="true">전체</button>
         <button class="tab" type="button" data-stat="recruit" role="tab" aria-selected="false">모집력</button>
         <button class="tab" type="button" data-stat="manage" role="tab" aria-selected="false">관리력</button>
@@ -541,7 +691,7 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
         <h2 class="sec-title" id="boostTitle">현질 치트키 발동 슬롯</h2>
         <span class="sec-sub">하루 1회 · 오늘 <b id="boostCount">0/2</b></span>
       </div>
-      <p class="boost-sub">치트키를 실제로 써 본 화면을 캡처해서 올리면 <b>스탯이 한 번에 +25~30 점프!</b> 노가다 없이도 Lv.5로 갑니다. (하루 1회 · 5미션과 별도)</p>
+      <p class="boost-sub">치트키를 실제로 써 본 화면을 캡처해서 올리면 <b>스탯이 한 번에 +25~30 점프!</b> 노가다 없이도 성장 가속! (하루 1회 · 5미션과 별도)</p>
       <div class="boost-list" id="boostList"></div>
     </section>
 
@@ -576,7 +726,7 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
       </div>
     </section>
 
-    <p class="foot-note">원장 메이커 v1 프로토타입 · 가입 없이 이 기기에만 저장 · <b style="font-family:var(--font-pixel);font-weight:400">@ahyoung.notes</b></p>
+    <p class="foot-note">원장 메이커 v6 · 학원 원장 타이쿤 · 가입 없이 이 기기에만 저장 · <b style="font-family:var(--font-pixel);font-weight:400">@ahyoung.notes</b></p>
   </div>
 </main>
 
@@ -679,31 +829,32 @@ button.mission:disabled{opacity:.55;box-shadow:none;cursor:default}
   </div>
 </div>
 
-<!-- ============ PROMOTION MODAL ============ -->
-<div class="backdrop center" id="promoBack" aria-hidden="true">
-  <div class="dialog promo-dialog" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle">
-    <div class="ev-kicker"><span class="ev-mark" style="background:#C8942B">★</span> 승급전</div>
-    <h2 id="promoModalTitle">Lv.2 동네 소수정예</h2>
-    <div class="req-list" id="promoModalReqs"></div>
-    <p>조건을 모두 채웠어요! 승급 각오 한 줄을 적고 승급하세요.</p>
-    <label class="step-label" for="promoMemo" style="margin-bottom:6px"><span class="step-num">✎</span> 승급 각오 한 줄 <small>5자 이상</small></label>
-    <input class="text-input" id="promoMemo" type="text" maxlength="50" placeholder="예: 이번 달 30명 채운다!" autocomplete="off">
-    <button class="btn-primary btn-block" type="button" id="promoSubmit" disabled>한 줄 각오를 적으면 열려요 (5자 이상)</button>
-    <button class="btn-ghost btn-block" type="button" data-close="promoBack" style="margin-top:8px">조금 더 키우고 올게요</button>
+<!-- ============ MILESTONE / MISSION CLEAR (풀스크린 축하) ============ -->
+<div class="backdrop center" id="mileBack" aria-hidden="true">
+  <div class="dialog mile-dialog" role="dialog" aria-modal="true" aria-labelledby="mileTitle">
+    <div class="confetti" id="mileConfetti"></div>
+    <div class="mile-rays" aria-hidden="true"></div>
+    <div class="mile-inner">
+      <span class="mile-kicker" id="mileKicker">MILESTONE!</span>
+      <div class="mile-num" id="mileNum">50명</div>
+      <h2 class="mile-title" id="mileTitle">드디어 수강생 50명 달성!</h2>
+      <p class="mile-tag" id="mileTag"></p>
+      <div class="mile-rew" id="mileRew"></div>
+      <p class="mile-unlock" id="mileUnlock" hidden></p>
+      <div class="mile-stars" id="mileStars" aria-hidden="true">★ ★ ★</div>
+      <button class="btn-accent btn-block" type="button" id="mileClose">계속 키우기 →</button>
+    </div>
   </div>
 </div>
 
-<!-- ============ LEVEL UP ============ -->
-<div class="backdrop center" id="lvupBack" aria-hidden="true">
-  <div class="dialog lvup-dialog" id="lvupDialog" role="dialog" aria-modal="true" aria-labelledby="lvupName">
-    <div class="confetti" id="lvupConfetti"></div>
-    <span class="lvup-kicker">LEVEL UP!</span>
-    <div class="lvup-num" id="lvupNum">Lv.2</div>
-    <h2 class="lvup-name" id="lvupName">동네 소수정예</h2>
-    <p class="lvup-tag" id="lvupTag"></p>
-    <p class="lvup-unlock" id="lvupUnlock"></p>
-    <button class="btn-accent btn-block" type="button" id="lvupCard">성적표 카드로 자랑하기</button>
-    <button class="btn-ghost btn-block" type="button" id="lvupClose">계속 키우기</button>
+<!-- ============ OFFLINE REWARD ============ -->
+<div class="backdrop center" id="offBack" aria-hidden="true">
+  <div class="dialog off-dialog" role="dialog" aria-modal="true" aria-labelledby="offTitle">
+    <span class="mile-kicker">WELCOME BACK</span>
+    <h2 id="offTitle" style="font-family:var(--font-pixel);font-weight:400;font-size:18px;margin:4px 0 4px;line-height:1.35">자리 비운 사이 학원이 자랐어요</h2>
+    <p class="mile-tag" id="offTag"></p>
+    <div class="off-rows" id="offRows"></div>
+    <button class="btn-primary btn-block" type="button" id="offClose">확인!</button>
   </div>
 </div>
 
@@ -811,13 +962,94 @@ const STAT = {
   money:{label:"수익력", sub:"단가·재원율·추가수익", subShort:"단가·재원율", main:"#C8942B", ink:"#946B12", soft:"#F8ECCB", word:"수익 장인"},
   mental:{label:"멘탈", sub:"체력·루틴·번아웃 방어", subShort:"체력·번아웃 방어", main:"#4E8A6C", ink:"#2F6147", soft:"#E1EFE6", word:"멘탈갑"}
 };
-const LEVELS = [
-  {lv:1, name:"1인 공부방", students:5,  nextReq:{recruit:20, manage:20}, tagline:"책상 하나, 원장님 하나. 그래도 시작은 여기서부터."},
-  {lv:2, name:"동네 소수정예", students:30, nextReq:{recruit:45, manage:40, money:30}, tagline:"입소문이 시작됐어요. 동네 엄마들 사이에 이름이 오릅니다."},
-  {lv:3, name:"대기자 생기는 학원", students:60, nextReq:{recruit:65, manage:65, money:55, mental:50}, tagline:"대기 번호를 적어 두는 학원이 됐어요. 다음은 두 번째 관!"},
-  {lv:4, name:"2관 확장 원장", students:100, nextReq:{recruit:85, manage:85, money:85, mental:80}, tagline:"원장님, 이제 관이 두 개입니다. 열쇠도 두 개."},
-  {lv:5, name:"월 5천 전설의 원장", students:150, nextReq:null, tagline:"월 순수익 5천. 원장님은 이제 전설입니다."}
+/* ============================================================
+   TYCOON DATA — 성장 단계 · 넥스트 미션 게이트 · 마일스톤 · 확장 시설
+   ============================================================ */
+const STAGES = [
+  {lv:1,  name:"1인 공부방",         min:0,    img:1, tagline:"책상 하나, 수강생 5명, 원장님 혼자. 여기서부터 시작!"},
+  {lv:2,  name:"동네 소수정예",      min:10,   img:2, tagline:"입소문이 시작됐어요. 동네 엄마들 사이에 이름이 오릅니다."},
+  {lv:3,  name:"대기자 생기는 학원", min:30,   img:3, tagline:"대기 번호를 적어 두는 학원이 됐어요. 다음은 두 번째 관!"},
+  {lv:4,  name:"2관 확장 원장",      min:50,   img:4, tagline:"원장님, 이제 관이 두 개입니다. 열쇠도 두 개."},
+  {lv:5,  name:"월 5천 전설의 원장", min:100,  img:5, tagline:"월 순수익 5천. 원장님은 이제 전설입니다."},
+  {lv:6,  name:"브랜드 원장",        min:150,  img:5, tagline:"간판만 봐도 부모들이 알아보는 브랜드가 됐어요."},
+  {lv:7,  name:"3관 제국의 원장",    min:200,  img:5, tagline:"세 개의 관, 세 배의 함성. 동네가 좁아졌어요."},
+  {lv:8,  name:"프랜차이즈 대표",    min:300,  img:5, tagline:"원장님의 시스템을 다른 원장님들이 배우러 옵니다."},
+  {lv:9,  name:"교육그룹 회장",      min:500,  img:5, tagline:"학원을 넘어 교육그룹. 상장 한 장이 교실 벽에 걸립니다."},
+  {lv:10, name:"전설 그 이상",       min:1000, img:5, tagline:"여기부터는 기록입니다. 원장님 이름이 교재에 실려요."}
 ];
+const BP_SHORT = ["1인 공부방", "동네 소수정예", "대기자 학원", "2관 확장", "월 5천 전설"];
+
+/* 넥스트 미션 게이트 — 'N명을 위해서는 이 미션을 해 주세요' */
+const GATES = [
+  {students:10,   mission:"r3", cash:100000,   rep:5,  unlock:"첫 번째 마일스톤! 동네에 이름이 알려지기 시작해요."},
+  {students:20,   mission:"r1", cash:150000,   rep:5,  unlock:"「교실 추가」가 기다리고 있어요."},
+  {students:30,   mission:"m1", cash:300000,   rep:8,  unlock:"「강사 채용」 문이 열렸어요."},
+  {students:50,   mission:"r2", cash:700000,   rep:12, unlock:"「2관 분원」 건설 자금이 보입니다."},
+  {students:70,   mission:"m2", cash:900000,   rep:10, unlock:"2관 확장 탄력이 붙었어요."},
+  {students:100,  mission:"h1", cash:1500000,  rep:15, unlock:"「브랜드화」 문이 열렸어요."},
+  {students:130,  mission:"k1", cash:1800000,  rep:12, unlock:"미수금 없이 굴러가는 학원!"},
+  {students:150,  mission:"m3", cash:2000000,  rep:12, unlock:"브랜드 원장의 반열에 올랐어요."},
+  {students:200,  mission:"r4", cash:3000000,  rep:18, unlock:"「3관 확장」 문이 열렸어요."},
+  {students:250,  mission:"k2", cash:3500000,  rep:15, unlock:"원비 납입이 자동으로 돌아가요."},
+  {students:300,  mission:"m4", cash:4500000,  rep:18, unlock:"「프랜차이즈 본사」 문이 열렸어요."},
+  {students:350,  mission:"h2", cash:5000000,  rep:15, unlock:"원장님 루틴이 학원을 지탱합니다."},
+  {students:400,  mission:"k4", cash:6000000,  rep:15, unlock:"새는 돈을 막았어요."},
+  {students:500,  mission:"r5", cash:8000000,  rep:22, unlock:"교육그룹 회장이 보입니다."},
+  {students:600,  mission:"m5", cash:9000000,  rep:18, unlock:"수업이 계속 좋아지고 있어요."},
+  {students:700,  mission:"k3", cash:10000000, rep:18, unlock:"방학 특강이 고정 수입이 됐어요."},
+  {students:800,  mission:"h3", cash:11000000, rep:18, unlock:"원장님도 고상하게 쉽니다."},
+  {students:900,  mission:"k5", cash:12000000, rep:18, unlock:"단가표 한 장으로 끝내는 가격 정책."},
+  {students:1000, mission:"h4", cash:15000000, rep:25, unlock:"천 명의 원장! 전설 그 이상."},
+  {students:1200, mission:"k6", cash:18000000, rep:25, unlock:"시험지 3시간을 1분으로."},
+  {students:1500, mission:"h5", cash:25000000, rep:30, unlock:"여기부터는 무한 확장! 갈 데까지 가 봐요."}
+];
+
+/* 수강생 마일스톤 — 풀스크린 축하 팝업 */
+const MILESTONES = [
+  {n:10,   cash:50000,   rep:3},
+  {n:30,   cash:150000,  rep:5},
+  {n:50,   cash:400000,  rep:10},
+  {n:100,  cash:1000000, rep:15},
+  {n:150,  cash:1500000, rep:15},
+  {n:200,  cash:2000000, rep:20},
+  {n:300,  cash:3000000, rep:25},
+  {n:500,  cash:5000000, rep:30},
+  {n:1000, cash:8000000, rep:40}
+];
+const MILE_AFTER_STEP = 500;   // 1000명 이후 500명마다 계속
+function milestoneAt(n){
+  for(let i = 0; i < MILESTONES.length; i++) if(MILESTONES[i].n === n) return MILESTONES[i];
+  const k = Math.max(1, Math.ceil((n - 1000) / MILE_AFTER_STEP));
+  return {n: n, cash: 8000000 + k * 4000000, rep: 40 + k * 5, dynamic: true};
+}
+function nextMilestoneAfter(cur){
+  for(let i = 0; i < MILESTONES.length; i++) if(MILESTONES[i].n > cur) return MILESTONES[i].n;
+  const base = Math.max(1000, Math.floor(cur / MILE_AFTER_STEP) * MILE_AFTER_STEP);
+  return base + MILE_AFTER_STEP;
+}
+
+/* 확장 시설 — 자금으로 짓는 성장 단계 */
+const FACILITIES = [
+  {id:"desk", name:"책상 추가", ico:"desk", effText:"정원 +4명", base:60000, growth:1.55, cap:4,
+    req:null, reqTxt:""},
+  {id:"room", name:"교실 추가", ico:"room", effText:"정원 +14명 · 수강생 유입 +8%", base:400000, growth:1.75, cap:14,
+    req:function(s){ return s.students >= 15; }, reqTxt:"수강생 15명 달성 시"},
+  {id:"teacher", name:"강사 채용", ico:"teacher", effText:"정원 +6명 · 유입 +18% · 수익 +5%", base:700000, growth:1.70, cap:6,
+    req:function(s){ return s.students >= 25 && (s.fac.room || 0) >= 1; }, reqTxt:"수강생 25명 + 교실 1개"},
+  {id:"campus2", name:"2관 분원", ico:"campus", effText:"정원 +120명 · 유입 ×1.6 · 수익 ×1.5", base:6000000, growth:1, cap:120, max:1,
+    req:function(s){ return s.students >= 50 && (s.fac.teacher || 0) >= 1; }, reqTxt:"수강생 50명 + 강사 1명"},
+  {id:"brand", name:"브랜드화", ico:"brand", effText:"정원 +50명 · 유입 ×1.5 · 수익 ×1.5", base:25000000, growth:1, cap:50, max:1,
+    req:function(s){ return s.students >= 100 && (s.fac.campus2 || 0) >= 1; }, reqTxt:"수강생 100명 + 2관 분원"},
+  {id:"campus3", name:"3관 확장", ico:"campus", effText:"정원 +400명 · 유입 ×1.5 · 수익 ×1.5", base:80000000, growth:1, cap:400, max:1,
+    req:function(s){ return s.students >= 200 && (s.fac.brand || 0) >= 1; }, reqTxt:"수강생 200명 + 브랜드화"},
+  {id:"franchise", name:"프랜차이즈 본사", ico:"flag", effText:"정원 +1,200명 · 유입 ×2 · 수익 ×2", base:250000000, growth:1, cap:1200, max:1,
+    req:function(s){ return s.students >= 300 && (s.fac.campus3 || 0) >= 1; }, reqTxt:"수강생 300명 + 3관 확장"}
+];
+const FAC_BY_ID = {};
+FACILITIES.forEach(function(f){ FAC_BY_ID[f.id] = f; });
+const BASE_CAP = 2, BASE_INCOME = 1600, BASE_INFLOW = 0.10, REP_INFLOW = 0.012;
+const TICK_MS = 1000, OFFLINE_MAX_TICKS = 4 * 3600;
+
 const MISSIONS = [
   {id:"r1", stat:"recruit", pts:10, minLv:1, title:"당근·인스타 소식 1개 발행하기", shot:"올린 글 캡처", guide:"올린 글 화면 캡처", hint:"예: 오늘 올린 글 제목·소재",
     know:"구걸톤 금지. '원서 정독 → 어휘·구문 → 1:1 첨삭' 우리 관리 시스템만 보여주세요. 1번 사진은 글자 말고 수업 장면으로 — 클릭률이 4배입니다.",
@@ -1008,6 +1240,13 @@ const PAT = {
   money:  ["...####...","..#....#..",".#..##..#.","#..####..#","#..####..#","#..####..#",".#..##..#.","..#....#..","...####..."],
   mental: [".##....##.","####..####","##########","##########","##########",".########.","..######..","...####...","....##...."],
   camera: ["...##.....","..####....","##########","#...##...#","#..#..#..#","#..#..#..#","#...##...#","##########"],
+  students:["..##...##.",".####.####",".####.####","..##...##.","..........",".####.####","##########","##########","##########"],
+  cash:   ["##########","#........#","#.##..#..#","#.##..#..#","#.##..#..#","#........#","##########"],
+  desk:   ["..........","##########","##########","#........#","#...##...#","#........#","#.#....#.#","#.#....#.#","#.#....#.#"],
+  room:   ["##########","#........#","#.######.#","#.#....#.#","#.#..#.#.#","#.######.#","#........#","#........#","##########"],
+  teacher:["...##.....","..####....","..####....","...##.....","..####....",".######...",".######...","..####....","..#..#...."],
+  building:["...####...","..#....#..","..#.##.#..","..#.##.#..","..#....#..","..#.##.#..","..#....#..","..#.##.#..","##########"],
+  flag:   ["..#######.","..#....#..","..#######.","..#.......","..#.......","..#.......","..#.......","..#.......","..#......."],
   check:  ["........##",".......###","##....###.","###..###..",".######...","..####....","...##....."],
   key:    ["...####...","..#....#..","..#....#..","...####...","....##....","....##....","....##.##.","....##.##.","....##...."],
   trophy: [".########.",".########.","..######..","...####...","....##....","....##....","..######..",".########."],
@@ -1032,11 +1271,16 @@ function iconSvg(name, color, size){
    ============================================================ */
 function defaultState(){
   return {
-    v:1, academy:"", director:"", onboarded:false, level:1,
+    v:2, academy:"", director:"", onboarded:false,
+    students:5, cash:0, lifetime:0, rep:0, inflowAcc:0,
+    fac:{desk:1, room:0, teacher:0, campus2:0, brand:0, campus3:0, franchise:0},
+    milestones:{}, gatesDone:0, gateMissionDone:-1, stage:1,
     stats:{recruit:0, manage:0, money:0, mental:0},
     done:{}, totalDone:0, streak:{last:"", count:0},
     evCount:0, nextEventAt:2, recentEvents:[], pendingBurnout:false,
-    boosts:{}, gallery:[], promotedLog:[], createdAt:Date.now()
+    boosts:{}, gallery:[], promotedLog:[], createdAt:Date.now(),
+    lastTick:Date.now(), lastSeen:Date.now(),
+    ticker:"개원! 책상 하나, 수강생 5명, 원장 혼자 시작합니다."
   };
 }
 let state = defaultState();
@@ -1047,14 +1291,29 @@ function loadState(){
     if(!raw) return;
     const s = JSON.parse(raw);
     state = Object.assign(defaultState(), s);
+    // v5 이하(레벨 기반) 세이브 마이그레이션
+    if(typeof s.students !== "number"){
+      const legacy = [5, 30, 60, 100, 150][Math.max(0, Math.min(4, (parseInt(s.level, 10) || 1) - 1))];
+      state.students = legacy;
+    }
+    state.fac = Object.assign({desk:1, room:0, teacher:0, campus2:0, brand:0, campus3:0, franchise:0}, s.fac || {});
     state.stats = Object.assign({recruit:0, manage:0, money:0, mental:0}, s.stats || {});
     state.streak = Object.assign({last:"", count:0}, s.streak || {});
-    state.level = Math.max(1, Math.min(5, parseInt(state.level, 10) || 1));
+    state.students = Math.max(5, Math.floor(Number(state.students) || 5));
+    state.cash = Math.max(0, Number(state.cash) || 0);
+    state.lifetime = Math.max(state.cash, Number(state.lifetime) || 0);
+    state.rep = Math.max(0, Number(state.rep) || 0);
+    state.inflowAcc = Math.max(0, Math.min(0.99, Number(state.inflowAcc) || 0));
+    state.gatesDone = Math.max(0, parseInt(state.gatesDone, 10) || 0);
+    state.gateMissionDone = (typeof s.gateMissionDone === "number") ? s.gateMissionDone : -1;
     STAT_KEYS.forEach(k => { state.stats[k] = Math.max(0, Math.min(MAX_STAT, Number(state.stats[k]) || 0)); });
     if(!Array.isArray(state.gallery)) state.gallery = [];
     if(!state.done || typeof state.done !== "object") state.done = {};
     if(!state.boosts || typeof state.boosts !== "object" || Array.isArray(state.boosts)) state.boosts = {};
     if(!Array.isArray(state.recentEvents)) state.recentEvents = [];
+    if(!state.milestones || typeof state.milestones !== "object") state.milestones = {};
+    state.lastTick = Number(state.lastTick) || Date.now();
+    state.stage = Math.max(1, parseInt(state.stage, 10) || 1);
   }catch(e){ state = defaultState(); }
 }
 function persist(){
@@ -1072,6 +1331,7 @@ function persist(){
 }
 
 /* ============================================================
+   DATE HELPERS/* ============================================================
    DATE HELPERS
    ============================================================ */
 function pad2(n){ return (n < 10 ? "0" : "") + n; }
@@ -1086,34 +1346,78 @@ function shortDate(k){ return k.slice(5).replace("-", "."); }
 function doneToday(){ return state.done[dateKey()] || {}; }
 function doneCount(){ return Object.keys(doneToday()).length; }
 function boostsToday(){ return (state.boosts && state.boosts[dateKey()]) || {}; }
-function currentLevel(){ return LEVELS[state.level - 1]; }
-function nextLevelObj(){ return state.level < 5 ? LEVELS[state.level] : null; }
-function reqProgress(req){
-  if(!req) return 1;
-  let sum = 0, n = 0;
-  Object.keys(req).forEach(k => { sum += Math.min(1, state.stats[k] / req[k]); n++; });
-  return n ? sum / n : 1;
+function curStage(){
+  let s = STAGES[0];
+  for(let i = 0; i < STAGES.length; i++){ if(state.students >= STAGES[i].min) s = STAGES[i]; }
+  return s;
 }
-function canPromote(){
-  const req = currentLevel().nextReq;
-  return !!req && Object.keys(req).every(k => state.stats[k] >= req[k]);
+function stageLv(){ return curStage().lv; }
+function sceneLv(){ return Math.min(5, curStage().lv); }
+function nextStage(){ const lv = curStage().lv; return STAGES[lv] || null; }
+function capacity(){
+  const f = state.fac || {};
+  return BASE_CAP + (f.desk || 0) * 4 + (f.room || 0) * 14 + (f.teacher || 0) * 6 +
+    (f.campus2 ? 120 : 0) + (f.brand ? 50 : 0) + (f.campus3 ? 400 : 0) + (f.franchise ? 1200 : 0);
 }
+function incomeMult(){
+  const f = state.fac || {};
+  let m = (1 + state.stats.money * 0.01) * (1 + (f.teacher || 0) * 0.05);
+  if(f.campus2) m *= 1.5;
+  if(f.brand) m *= 1.5;
+  if(f.campus3) m *= 1.5;
+  if(f.franchise) m *= 2;
+  return m;
+}
+function inflowMult(){
+  const f = state.fac || {};
+  let m = (1 + state.stats.recruit * 0.012) * (1 + (f.room || 0) * 0.08) * (1 + (f.teacher || 0) * 0.18);
+  if(f.campus2) m *= 1.6;
+  if(f.brand) m *= 1.5;
+  if(f.campus3) m *= 1.5;
+  if(f.franchise) m *= 2;
+  return m;
+}
+function incomePerTick(){ return state.students * BASE_INCOME * incomeMult(); }
+function inflowPerTick(){ return (BASE_INFLOW + state.rep * REP_INFLOW) * inflowMult(); }
+function facOwned(id){ return (state.fac && state.fac[id]) || 0; }
+function facMaxed(f){ return !!f.max && facOwned(f.id) >= f.max; }
+function facReqOk(f){ return !f.req || !!f.req(state); }
+function facCost(f){
+  const n = facOwned(f.id) - (f.id === "desk" ? 1 : 0);
+  return Math.round(f.base * Math.pow(f.growth, Math.max(0, n)));
+}
+function gateObj(){ return state.gatesDone < GATES.length ? GATES[state.gatesDone] : null; }
+function gateMissionDoneNow(){
+  const g = gateObj();
+  if(!g) return false;
+  if(state.gateMissionDone === state.gatesDone) return true;
+  return !!doneToday()[g.mission];   // 오늘 이미 실행 인증했으면 인정
+}
+function missionUnlocked(m){ return (m.minLv || 1) <= Math.min(5, stageLv()); }
 function getTitle(){
-  const st = state.stats, L = currentLevel();
+  const st = state.stats;
   const vals = STAT_KEYS.map(k => st[k]);
   const max = Math.max.apply(null, vals), min = Math.min.apply(null, vals);
   if(max < 12) return "새싹 원장";
-  const prefix = ["", "새싹", "동네 1티어", "대기줄 세우는", "2관을 거느린", "월 5천 전설"][L.lv];
+  const prefix = ["", "새싹", "동네 1티어", "대기줄 세우는", "2관을 거느린", "월 5천 전설"][Math.min(5, stageLv())];
   if(max - min <= 6) return prefix + " 올라운더 원장";
   let top = "recruit";
   STAT_KEYS.forEach(k => { if(st[k] > st[top]) top = k; });
   return prefix + " " + STAT[top].word + " 원장";
 }
 function missionsVisible(stat){
-  return MISSIONS.filter(m => m.minLv <= state.level && (stat === "all" || m.stat === stat));
+  return MISSIONS.filter(m => missionUnlocked(m) && (stat === "all" || m.stat === stat));
+}
+function tycoonBonus(m){
+  const pts = m.pts || 10;
+  if(m.stat === "recruit") return { rep: Math.max(2, Math.round(pts / 3)), cash: pts * 3000, kids: Math.max(1, Math.ceil(pts / 3)) };
+  if(m.stat === "manage")  return { rep: Math.max(2, Math.round(pts / 3)), cash: pts * 2500, kids: Math.max(1, Math.ceil(pts / 5)) };
+  if(m.stat === "money")   return { rep: Math.max(2, Math.round(pts / 4)), cash: pts * 6000, kids: Math.max(1, Math.ceil(pts / 6)) };
+  return { rep: Math.max(3, Math.round(pts / 2)), cash: pts * 1500, kids: 0 };
 }
 
 /* ============================================================
+   MODALS/* ============================================================
    MODALS
    ============================================================ */
 const modalStack = [];
@@ -1133,7 +1437,10 @@ function closeModal(id){
   el.setAttribute("aria-hidden", "true");
   const i = modalStack.indexOf(id);
   if(i >= 0) modalStack.splice(i, 1);
-  if(!modalStack.length) document.body.classList.remove("modal-open");
+  if(!modalStack.length){
+    document.body.classList.remove("modal-open");
+    setTimeout(drainPopups, 260);
+  }
 }
 document.addEventListener("keydown", e => {
   if(e.key !== "Escape") return;
@@ -1174,7 +1481,6 @@ function drawScene(ctx, W, H, opt){
 }
 let bpOverview = false;   // 메인 스테이지에 5단계 '성장 청사진' 오버뷰 표시
 let bpPreview = null;     // 로드맵에서 미리 보는 레벨 (null = 내 학원)
-const BP_SHORT = ["1인 공부방", "동네 소수정예", "대기자 학원", "2관 확장", "월 5천 전설"];
 
 let sceneT0 = performance.now();
 const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1191,23 +1497,24 @@ function drawSceneCanvas(){
   if(bpPreview != null){
     B.drawScene(ctx, cv.width, cv.height, { level: bpPreview, academy: academy, t: t });
   } else if(bpOverview){
-    B.drawOverview(ctx, cv.width, cv.height, { level: state.level, t: t });
+    B.drawOverview(ctx, cv.width, cv.height, { level: Math.min(5, stageLv()), t: t });
   } else {
-    B.drawScene(ctx, cv.width, cv.height, { level: state.level, academy: academy, t: t });
+    B.drawScene(ctx, cv.width, cv.height, { level: sceneLv(), academy: academy, t: t });
   }
 }
 setInterval(() => { if(!document.hidden && !reducedMotion) drawSceneCanvas(); }, 120);
 
 /* ============================================================
-   RENDER
+   RENDER — 타이쿤 HUD · 넥스트 미션 게이트 · 확장 시설 · 미션
    ============================================================ */
 function buildStats(){
   $("#statsGrid").innerHTML = STAT_KEYS.map(k => {
     const s = STAT[k];
+    const eff = { recruit:"수강생 유입 +1.2%/p", manage:"평판·운영 안정", money:"원비 수입 +1%/p", mental:"번아웃 방어" }[k];
     return '<div class="stat" data-stat="' + k + '">' +
       '<div class="stat-top">' +
         '<span class="stat-ico" style="background:' + s.soft + '">' + iconSvg(k, s.ink, 17) + '</span>' +
-        '<span class="stat-names"><span class="stat-name">' + s.label + '</span><span class="stat-sub">' + s.subShort + '</span></span>' +
+        '<span class="stat-names"><span class="stat-name">' + s.label + '</span><span class="stat-sub">' + eff + '</span></span>' +
         '<span class="stat-val" id="statVal-' + k + '">0</span>' +
       '</div>' +
       '<div class="stat-bar"><i id="statBar-' + k + '" style="background:' + s.main + '"></i></div>' +
@@ -1225,14 +1532,60 @@ function renderStats(bumpedKey){
     if(bar) bar.style.width = Math.min(100, v) + "%";
   });
 }
+
+/* 숫자 카운트업 · 떠오르는 보너스 */
+function fmtNum(n){ return Math.round(n).toLocaleString("ko-KR"); }
+function fmtWon(n){
+  n = Math.round(n);
+  if(n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, "") + "억";
+  if(n >= 1000000) return Math.round(n / 10000).toLocaleString("ko-KR") + "만";
+  return fmtNum(n);
+}
+const numShown = {};
+function tweenNum(el, key, to, fmt){
+  if(!el) return;
+  const from = (numShown[key] == null) ? to : numShown[key];
+  numShown[key] = to;
+  if(from === to || reducedMotion){ el.textContent = fmt(to); return; }
+  const t0 = performance.now(), dur = 380;
+  function frame(now){
+    const k = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(from + (to - from) * e);
+    if(k < 1 && numShown[key] === to) requestAnimationFrame(frame);
+    else if(k >= 1) el.textContent = fmt(to);
+  }
+  requestAnimationFrame(frame);
+}
+function bumpEl(el){ if(!el) return; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+function floatText(id, txt, cls){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.textContent = txt;
+  if(cls) el.classList.toggle("cost", cls === "cost");
+  el.classList.remove("go"); void el.offsetWidth; el.classList.add("go");
+}
+function setTicker(msg, flash){
+  state.ticker = msg;
+  const t = $("#tickerTxt"), box = $("#ticker");
+  if(t) t.textContent = msg;
+  if(box && flash && !reducedMotion){ box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash"); }
+}
+
 function renderHero(){
-  const L = currentLevel();
-  const next = nextLevelObj();
+  const L = curStage(), next = nextStage();
+  const cap = capacity();
   $("#lvChip").textContent = "Lv." + L.lv + " · " + L.name;
-  $("#studentChip").textContent = "원생 " + L.students + "명";
   $("#academyName").textContent = state.academy || "나의 첫 학원";
   $("#directorName").textContent = state.director || "김원장";
-  $("#heroTag").textContent = L.tagline;
+  tweenNum($("#valStudents"), "students", state.students, v => fmtNum(Math.round(v)));
+  tweenNum($("#valCash"), "cash", state.cash, v => (v >= 1000000 ? fmtWon(v) : fmtNum(v)));
+  tweenNum($("#valRep"), "rep", state.rep, v => fmtNum(Math.round(v)));
+  const full = state.students >= cap;
+  $("#subStudents").textContent = full ? "만석! 책상·교실 추가" : "자리 " + state.students + " / " + cap + "명";
+  $("#tstatStudents").classList.toggle("full", full);
+  $("#subCash").textContent = "누적 매출 ₩" + fmtWon(state.lifetime);
+  $("#subRep").textContent = "원생 유입 ×" + ((BASE_INFLOW + state.rep * REP_INFLOW) / BASE_INFLOW).toFixed(1);
   const streakChip = $("#streakChip");
   if(state.streak.count > 0 && state.streak.last === dateKey()){
     streakChip.hidden = false;
@@ -1240,78 +1593,148 @@ function renderHero(){
   } else {
     streakChip.hidden = true;
   }
-  if(next && L.nextReq){
-    const p = Math.round(reqProgress(L.nextReq) * 100);
+  if(next){
+    const span = Math.max(1, next.min - L.min);
+    const p = Math.max(0, Math.min(100, Math.round((state.students - L.min) / span * 100)));
     $("#nextText").textContent = "다음 · Lv." + next.lv + " " + next.name;
     $("#nextPct").textContent = p + "%";
     $("#nextBar").style.width = p + "%";
   } else {
-    $("#nextText").textContent = "최고 단계 달성 · 전설의 원장";
+    $("#nextText").textContent = "최종 단계 달성 · 전설 그 이상";
     $("#nextPct").textContent = "MAX";
     $("#nextBar").style.width = "100%";
   }
 }
-function renderPromo(){
-  const L = currentLevel();
-  const req = L.nextReq;
-  const card = $("#promoCard"), btn = $("#btnPromote");
-  if(!req){
-    card.classList.add("legend"); card.classList.remove("ready");
-    $("#promoTitle").textContent = "전설 달성 · Lv.5";
-    $("#promoProg").textContent = "MAX";
-    $("#promoReqs").innerHTML = '<span class="req-chip ok">' + iconSvg("crown", STAT.money.ink, 11) + ' 월 5천 전설의 원장</span>';
-    $("#promoHint").textContent = "모든 승급전을 통과했어요! 성적표 카드로 자랑해 보세요.";
-    btn.hidden = true;
-    $("#promoCheatHook").hidden = true;
+
+/* ---------- NEXT MISSION 게이트 ---------- */
+function renderGate(){
+  const card = $("#gateCard");
+  if(!card) return;
+  const g = gateObj();
+  if(!g){
+    card.classList.remove("gate-ready", "stud-ok");
+    $("#gateKicker").textContent = "ALL CLEAR";
+    $("#gateTitle").textContent = "모든 성장 미션 완료! 무한 확장 모드";
+    $("#gateNum").textContent = "∞";
+    $("#gateProgTxt").textContent = state.students + "명";
+    $("#gateBar").style.width = "100%";
+    $("#gateMission").hidden = true;
+    $("#gateReward").innerHTML = "이제부터는 <b>수강생 500명마다</b> 새 마일스톤이 열려요. 책상·교실·강사로 계속 키워 보세요!";
     return;
   }
-  const next = nextLevelObj();
-  card.classList.remove("legend");
-  $("#promoTitle").textContent = "Lv." + next.lv + " " + next.name + " 승급전";
-  $("#promoProg").textContent = Math.round(reqProgress(req) * 100) + "%";
-  $("#promoReqs").innerHTML = Object.keys(req).map(k => {
-    const ok = state.stats[k] >= req[k];
-    return '<span class="req-chip ' + (ok ? "ok" : "") + '">' + (ok ? iconSvg("check", STAT[k].ink, 10) : "") +
-      STAT[k].label + ' <b>' + state.stats[k] + '</b>/' + req[k] + '</span>';
-  }).join("");
-  const ready = canPromote();
-  card.classList.toggle("ready", ready);
-  $("#promoHint").textContent = ready
-    ? "조건 달성! 승급전을 치르고 다음 단계로 올라가세요."
-    : "필요 스탯을 채우면 승급전이 열려요. (승급하면 Lv." + next.lv + " " + next.name + ")";
-  btn.hidden = false;
-  btn.disabled = !ready;
-  btn.textContent = ready ? "승급전 치르기" : "아직 조건이 부족해요";
-  if(ready) btn.insertAdjacentHTML("afterbegin", iconSvg("crown", "#FFF6E4", 13));
-  renderPromoCheat(req, ready);
+  const m = MISSION_BY_ID[g.mission];
+  const target = g.students;
+  const done = gateMissionDoneNow();
+  const studOk = state.students >= target;
+  const ready = done && studOk;
+  card.classList.toggle("gate-ready", ready);
+  card.classList.toggle("stud-ok", studOk && !done);
+  $("#gateKicker").textContent = ready ? "MISSION CLEAR!" : (studOk ? "한 미션만 남았어요" : "NEXT MISSION");
+  $("#gateTitle").textContent = target + "명을 위해서는" + (done ? "" : " 이 미션을 해 주세요");
+  $("#gateNum").textContent = "목표 " + (state.gatesDone + 1) + "/" + GATES.length;
+  $("#gateProgTxt").textContent = studOk ? ("달성 ✓ · 현재 " + state.students + "명") : (state.students + " / " + target + "명");
+  $("#gateBar").style.width = Math.min(100, state.students / target * 100) + "%";
+  $("#gateMission").hidden = false;
+  const s = STAT[m.stat], tb = tycoonBonus(m);
+  $("#gateMFlag").textContent = ready ? "목표 달성!" : (done ? "미션 완료 ✓" : (studOk ? "마지막 관문" : "이 미션을 해 주세요"));
+  $("#gateMPts").textContent = s.label + " +" + m.pts + " · 평판 +" + tb.rep + (tb.kids ? " · 수강생 +" + tb.kids + "명" : "");
+  $("#gateMTitle").textContent = m.title;
+  $("#gateMGuide").textContent = "인증샷: " + m.shot + " · 14년 차 원장 노하우 + 3단계 따라 하기 포함";
+  const go = $("#gateGo");
+  go.hidden = ready;
+  if(done && !studOk){
+    go.textContent = "미션 완료 ✓ — 수강생 " + (target - state.students) + "명 더 채우기 →";
+    go.dataset.mode = "grow";
+  } else {
+    go.textContent = "미션 하러 가기 →";
+    go.dataset.mode = "mission";
+  }
+  $("#gateReward").innerHTML = '목표 달성 보상 · <b>₩' + fmtNum(g.cash) + '</b> + <b>평판 +' + g.rep + '</b>' + (g.unlock ? ' · ' + escapeHtml(g.unlock) : "");
 }
-/* 승급전이 막혔을 때: 가장 부족한 스탯을 치트키로 채우는 현질 훅 */
-function renderPromoCheat(req, ready){
-  const hook = $("#promoCheatHook");
-  if(!hook) return;
-  if(!req || ready){ hook.hidden = true; return; }
-  let worst = null, worstRatio = 0, bestHasCheat = false;
-  Object.keys(req).forEach(k => {
-    const gap = Math.max(0, req[k] - state.stats[k]);
-    if(gap <= 0) return;
-    const ratio = gap / req[k];
-    const hasCheat = !!cheatForStat(k);
-    if(ratio > worstRatio || (ratio === worstRatio && hasCheat && !bestHasCheat)){
-      worstRatio = ratio; worst = k; bestHasCheat = hasCheat;
+
+/* ---------- 확장 시설 ---------- */
+function buildFacilities(){
+  const box = $("#facList");
+  if(!box) return;
+  const bg = { desk:"#F1E7D2", room:"#E1ECF7", teacher:"#E1EFE6", campus:"#F8ECCB", brand:"#F4E3F7", flag:"#FBE3D8" };
+  const ink = { desk:"#5A6786", room:"#335E8D", teacher:"#2F6147", campus:"#946B12", brand:"#7A3E8A", flag:"#B24E32" };
+  box.innerHTML = FACILITIES.map(f => {
+    const ic = f.ico === "campus" ? "building" : (f.id === "brand" ? "crown" : f.ico);
+    return '<div class="fac" data-fac="' + f.id + '">' +
+      '<span class="fac-ico" style="background:' + (bg[f.ico] || "#EEE7D8") + '">' + iconSvg(ic, ink[f.ico] || "#22304F", 18) + '</span>' +
+      '<span class="fac-body">' +
+        '<span class="fac-name">' + f.name + ' <span class="fac-own" id="facOwn-' + f.id + '" hidden></span></span>' +
+        '<span class="fac-eff">' + f.effText + '</span>' +
+        '<span class="fac-req" id="facReq-' + f.id + '" hidden></span>' +
+      '</span>' +
+      '<button class="fac-buy" type="button" data-buy="' + f.id + '" id="facBuy-' + f.id + '"><span id="facCt-' + f.id + '">₩0</span><small id="facSm-' + f.id + '">짓기</small></button>' +
+    '</div>';
+  }).join("");
+}
+function syncFacilities(){
+  FACILITIES.forEach(f => {
+    const row = document.querySelector('.fac[data-fac="' + f.id + '"]');
+    if(!row) return;
+    const owned = facOwned(f.id), maxed = facMaxed(f), reqOk = facReqOk(f);
+    const cost = facCost(f);
+    const ownEl = $("#facOwn-" + f.id), reqEl = $("#facReq-" + f.id);
+    const btn = $("#facBuy-" + f.id), ct = $("#facCt-" + f.id), sm = $("#facSm-" + f.id);
+    if(maxed){
+      row.classList.remove("locked"); row.classList.add("built");
+      if(ownEl) ownEl.hidden = true;
+      if(reqEl) reqEl.hidden = true;
+      if(btn){ btn.disabled = true; btn.className = "fac-buy done"; ct.textContent = "완공"; sm.textContent = "지어짐 ✓"; }
+      return;
+    }
+    if(!reqOk){
+      row.classList.add("locked");
+      if(ownEl) ownEl.hidden = !(owned > 0);
+      if(ownEl && owned > 0) ownEl.textContent = owned + "개";
+      if(reqEl){ reqEl.hidden = false; reqEl.textContent = "잠금 · " + f.reqTxt; }
+      if(btn){ btn.disabled = true; btn.className = "fac-buy"; ct.textContent = "잠금"; sm.textContent = "미해금"; }
+      return;
+    }
+    row.classList.remove("locked");
+    if(reqEl) reqEl.hidden = true;
+    const showOwn = owned > (f.id === "desk" ? 1 : 0);
+    if(ownEl){ ownEl.hidden = !showOwn; if(showOwn) ownEl.textContent = owned + "개"; }
+    const afford = state.cash >= cost;
+    if(btn){
+      btn.disabled = !afford;
+      btn.className = "fac-buy" + (afford ? " afford" : "");
+      ct.textContent = "₩" + fmtWon(cost);
+      sm.textContent = afford ? "짓기" : "₩" + fmtWon(cost - state.cash) + " 부족";
     }
   });
-  if(!worst){ hook.hidden = true; return; }
-  hook.hidden = false;
-  const gap = req[worst] - state.stats[worst];
-  const c = cheatForStat(worst);
-  hook.dataset.cheat = c ? c.id : "";
-  $("#promoCheatText").innerHTML = c
-    ? (STAT[worst].label + " <b>" + gap + "</b> 부족 — " + c.name + " 치트키 <b>" + c.price + "</b> 화면 한 장이면 <b>+" + c.pts + " 즉시</b>!")
-    : (STAT[worst].label + " <b>" + gap + "</b>이 부족해요. 미션으로 채우거나, 치트키 상점에서 원장님 시간을 사 보세요.");
-  const boostBtn = $("#promoCheatBoost");
-  boostBtn.hidden = !c;
-  boostBtn.textContent = c ? ("바로 발동 +" + c.pts + " →") : "";
+  const nxt = FACILITIES.find(f => !facMaxed(f) && !facReqOk(f));
+  const fm = $("#facMore");
+  if(fm) fm.innerHTML = nxt
+    ? "다음 잠금 해제 · <b>" + nxt.name + "</b> (" + nxt.reqTxt + ")"
+    : "모든 확장 완공! 책상·교실·강사를 무한히 늘려 프랜차이즈 제국을 키워 보세요.";
 }
+function buyFacility(id){
+  const f = FAC_BY_ID[id];
+  if(!f) return false;
+  if(facMaxed(f)){ toast(f.name + "은(는) 이미 완공했어요!"); return false; }
+  if(!facReqOk(f)){ toast("아직 잠겨 있어요 · " + f.reqTxt); return false; }
+  const cost = facCost(f);
+  if(state.cash < cost){ toast("자금이 부족해요 · ₩" + fmtNum(cost - state.cash) + " 더 필요"); return false; }
+  state.cash -= cost;
+  state.fac[id] = facOwned(id) + 1;
+  persist();
+  const row = document.querySelector('.fac[data-fac="' + id + '"]');
+  if(row){ row.classList.remove("bought-flash"); void row.offsetWidth; row.classList.add("bought-flash"); }
+  floatText("floatCash", "-₩" + fmtWon(cost), "cost");
+  bumpEl($("#tstatCash"));
+  setTicker(f.name + " 완공! " + f.effText + " (정원 " + capacity() + "명)", true);
+  toast(f.name + " 완공! " + f.effText);
+  renderAll();
+  checkProgress(false);
+  drainPopups();
+  return true;
+}
+
+/* ---------- 현질 상점(치트키) — v5 그대로 유지 ---------- */
 function openCheatShop(cid){
   syncCheatShop();
   openModal("cheatBack");
@@ -1334,10 +1757,11 @@ function fireBoost(cheatId){
   const c = CHEATS[cheatId];
   if(!c) return;
   if(boostsToday()[c.boostId]){ toast("오늘은 이미 발동했어요! 내일 다시 발동할 수 있어요."); return; }
-  ["missionBack", "cheatBack", "promoBack", "boostBack", "lvupBack"].forEach(id => { if(modalStack.indexOf(id) >= 0) closeModal(id); });
+  ["missionBack", "cheatBack", "boostBack"].forEach(id => { if(modalStack.indexOf(id) >= 0) closeModal(id); });
   pendingMission = null;
   openMission(c.boostId);
 }
+
 let activeTab = "all";
 function renderTabs(){
   $$("#tabs .tab").forEach(t => {
@@ -1355,27 +1779,32 @@ function renderMissions(){
   $("#dailyBanner").hidden = !capReached;
   renderTabs();
   const ms = missionsVisible(activeTab);
+  const g = gateObj();
   $("#missionList").innerHTML = ms.map(m => {
     const s = STAT[m.stat];
     const d = done[m.id];
+    const isGate = !!(g && g.mission === m.id);
+    const tb = tycoonBonus(m);
     if(d){
-      const g = d.gid ? state.gallery.find(x => x.id === d.gid) : null;
-      return '<div class="mission done" data-mid="' + m.id + '">' +
+      const gg = d.gid ? state.gallery.find(x => x.id === d.gid) : null;
+      return '<div class="mission done' + (isGate ? " is-gate" : "") + '" data-mid="' + m.id + '">' +
         '<span class="m-icon" style="background:' + s.soft + '">' + iconSvg(m.stat, s.ink, 17) + '</span>' +
         '<span class="m-body">' +
-          '<span class="m-title">' + m.title + '</span>' +
-          '<span class="m-meta">' + s.label + ' <span class="pts">+' + m.pts + '</span> · 완료 ' + timeHM(d.at) + '</span>' +
+          '<span class="m-title">' + (isGate ? '<span class="m-gate-tag">다음 목표</span>' : '') + m.title + '</span>' +
+          '<span class="m-meta">' + s.label + ' <span class="pts">+' + m.pts + '</span> · 평판 +' + tb.rep + ' · 완료 ' + timeHM(d.at) + '</span>' +
           (d.memo ? '<span class="m-memo">“' + escapeHtml(d.memo) + '”</span>' : '<span class="m-memo">메모 없이 인증 완료</span>') +
         '</span>' +
         '<span class="m-earned">+' + m.pts + '</span>' +
-        (g ? '<img class="m-thumb" src="' + g.img + '" alt="' + escapeAttr(m.title) + ' 인증샷">' : '') +
+        (gg ? '<img class="m-thumb" src="' + gg.img + '" alt="' + escapeAttr(m.title) + ' 인증샷">' : '') +
       '</div>';
     }
-    return '<button class="mission" type="button" data-mid="' + m.id + '"' + (capReached ? ' disabled' : '') + '>' +
+    return '<button class="mission' + (isGate ? " is-gate" : "") + '" type="button" data-mid="' + m.id + '"' + (capReached ? ' disabled' : '') + '>' +
       '<span class="m-icon" style="background:' + s.soft + '">' + iconSvg(m.stat, s.ink, 17) + '</span>' +
       '<span class="m-body">' +
-        '<span class="m-title">' + m.title + '</span>' +
-        '<span class="m-meta"><span>' + s.label + ' <span class="pts">+' + m.pts + '</span></span><span class="m-shot">인증샷: ' + m.shot + '</span></span>' +
+        '<span class="m-title">' + (isGate ? '<span class="m-gate-tag">다음 목표</span>' : '') + m.title + '</span>' +
+        '<span class="m-meta"><span>' + s.label + ' <span class="pts">+' + m.pts + '</span></span>' +
+          '<span class="m-tbonus">평판 +' + tb.rep + (tb.kids ? ' · 수강생 +' + tb.kids : '') + '</span>' +
+          '<span class="m-shot">인증샷: ' + m.shot + '</span></span>' +
       '</span>' +
       '<span class="m-go">' + (capReached ? '내일' : '인증하기') + '</span>' +
     '</button>';
@@ -1427,24 +1856,25 @@ function renderBoosts(){
 function buildBpRoad(){
   const box = $("#bpStages");
   if(!box) return;
-  box.innerHTML = LEVELS.map(L =>
-    '<button class="bp-stage" type="button" data-lv="' + L.lv + '" aria-label="Lv.' + L.lv + ' ' + L.name + ' 하늘섬 미리보기" aria-pressed="false">' +
+  box.innerHTML = BP_SHORT.map((nm, i) =>
+    '<button class="bp-stage" type="button" data-lv="' + (i + 1) + '" aria-label="Lv.' + (i + 1) + ' ' + STAGES[i].name + ' 하늘섬 미리보기" aria-pressed="false">' +
       '<em class="bp-tag" hidden></em>' +
-      '<img src="./assets/lv' + L.lv + '.png" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
-      '<b>Lv.' + L.lv + '</b>' +
-      '<span>' + BP_SHORT[L.lv - 1] + '</span>' +
+      '<img src="./assets/lv' + (i + 1) + '.png" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
+      '<b>Lv.' + (i + 1) + '</b>' +
+      '<span>' + nm + '</span>' +
     '</button>'
   ).join("");
 }
 function renderBpRoad(){
   const box = $("#bpStages");
+  const sl = stageLv(), scene = sceneLv();
   if(box){
     $$(".bp-stage", box).forEach(btn => {
       const lv = Number(btn.getAttribute("data-lv"));
-      const cur = lv === state.level, done = lv < state.level;
+      const cur = lv === scene, done = lv < scene;
       btn.classList.toggle("cur", cur);
       btn.classList.toggle("done", done);
-      btn.classList.toggle("future", lv > state.level);
+      btn.classList.toggle("future", lv > scene);
       btn.classList.toggle("preview", bpPreview === lv);
       btn.setAttribute("aria-pressed", ((bpPreview === lv) || (bpPreview == null && cur && !bpOverview)) ? "true" : "false");
       const tag = btn.querySelector(".bp-tag");
@@ -1453,14 +1883,14 @@ function renderBpRoad(){
     });
   }
   const now = $("#bpRoadNow");
-  if(now) now.textContent = "Lv." + state.level + " / 5 · " + LEVELS[state.level - 1].name;
+  if(now) now.textContent = "Lv." + sl + " / " + STAGES.length + " · " + curStage().name;
   const bar = $("#bpPreviewBar");
   if(bar){
-    const show = (bpPreview != null && bpPreview !== state.level);
+    const show = (bpPreview != null && bpPreview !== scene);
     bar.hidden = !show;
     if(show){
-      $("#bpPreviewTxt").textContent = "Lv." + bpPreview + " · " + LEVELS[bpPreview - 1].name + " 미리보기";
-      $("#bpPreviewNote").textContent = "지금 내 학원은 Lv." + state.level + " " + LEVELS[state.level - 1].name;
+      $("#bpPreviewTxt").textContent = "Lv." + bpPreview + " · " + STAGES[bpPreview - 1].name + " 미리보기";
+      $("#bpPreviewNote").textContent = "지금 내 학원은 Lv." + sl + " " + curStage().name;
     }
   }
   const tg = $("#bpToggle"), tgTxt = $("#bpToggleTxt");
@@ -1468,9 +1898,12 @@ function renderBpRoad(){
   if(tgTxt) tgTxt.textContent = bpOverview ? "내 학원 보기" : "성장 청사진";
 }
 function renderAll(bumpedKey){
+  const tickTxt = $("#tickerTxt");
+  if(tickTxt && state.ticker) tickTxt.textContent = state.ticker;
   renderHero();
   renderStats(bumpedKey);
-  renderPromo();
+  renderGate();
+  syncFacilities();
   renderMissions();
   renderBoosts();
   renderGallery();
@@ -1482,6 +1915,7 @@ function escapeHtml(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c 
 function escapeAttr(s){ return escapeHtml(s); }
 
 /* ============================================================
+   SETUP / NAME/* ============================================================
    SETUP / NAME
    ============================================================ */
 let onboardMode = false;
@@ -1704,6 +2138,8 @@ function submitMission(){
     state.boosts[k] = state.boosts[k] || {};
     state.boosts[k][id] = { memo: memo, at: now, gid: gidB };
     state.totalDone = (state.totalDone || 0) + 1;
+    state.rep += 4;
+    state.cash += 15000; state.lifetime += 15000;
     if(state.streak.last !== k){
       state.streak.count = (state.streak.last === yesterdayKey()) ? ((state.streak.count || 0) + 1) : 1;
       state.streak.last = k;
@@ -1715,9 +2151,12 @@ function submitMission(){
     const c = CHEATS[m.cheat];
     $("#boostDonePts").textContent = "+" + gainedB;
     $("#boostDoneTitle").textContent = STAT[m.stat].label + " " + m.pts + " 점프!";
-    $("#boostDoneTag").textContent = c.name + " 치트키 발동! " + c.after;
+    $("#boostDoneTag").textContent = c.name + " 치트키 발동! " + c.after + " (평판 +4 · 자금 +₩15,000)";
     spawnConfetti("boostConfetti");
+    bumpEl($("#tstatRep")); floatText("floatRep", "+4", "rep");
+    setTicker(c.name + " 치트키 발동! " + STAT[m.stat].label + " +" + gainedB + " · 평판 +4", true);
     openModal("boostBack");
+    checkProgress(false);
     if(!savedB) toast("저장 공간이 부족해요.");
     return true;
   }
@@ -1739,6 +2178,21 @@ function submitMission(){
     state.streak.count = (state.streak.last === yesterdayKey()) ? ((state.streak.count || 0) + 1) : 1;
     state.streak.last = k;
   }
+  // ---- 타이쿤 보너스: 평판 · 자금 · 수강생 유입 ----
+  const tb = tycoonBonus(m);
+  state.rep += tb.rep;
+  state.cash += tb.cash; state.lifetime += tb.cash;
+  let added = 0, overflow = 0;
+  if(tb.kids > 0){
+    const room = Math.max(0, capacity() - state.students);
+    added = Math.min(room, tb.kids);
+    state.students += added;
+    overflow = tb.kids - added;
+    if(overflow > 0){ const wb = overflow * 30000; state.cash += wb; state.lifetime += wb; }
+  }
+  // ---- 넥스트 미션 게이트: 이 미션이 지금 목표 미션이면 완료 표시 ----
+  const gg = gateObj();
+  if(gg && gg.mission === id) state.gateMissionDone = state.gatesDone;
   state.evCount = (state.evCount || 0) + 1;
   let fireEvent = false;
   if(state.evCount >= (state.nextEventAt || 2)){
@@ -1750,20 +2204,25 @@ function submitMission(){
   pendingMission = null;
   closeModal("missionBack");
   renderAll(m.stat === "mental" ? null : m.stat);
-  toast(STAT[m.stat].label + " +" + gained + "! 오늘 " + doneCount() + "/" + DAILY_MAX + " 미션 완료" + (saved ? "" : " (저장 공간 부족)"));
-  if(canPromote() && currentLevel().nextReq && typeof optShowPromoHint === "function") optShowPromoHint();
+  bumpEl($("#tstatRep")); floatText("floatRep", "+" + tb.rep, "rep");
+  if(added > 0){ bumpEl($("#tstatStudents")); floatText("floatStudents", "+" + added + "명"); }
+  toast(STAT[m.stat].label + " +" + gained + " · 평판 +" + tb.rep + (added ? " · 수강생 +" + added + "명" : "") + (overflow ? " · 대기 보너스 ₩" + fmtNum(overflow * 30000) : "") + (saved ? "" : " (저장 공간 부족)"));
+  setTicker("실행 인증 완료! 평판 +" + tb.rep + (added ? " · 새 원생 +" + added + "명 등원" : "") + (overflow ? " · 만석 대기 보너스 ₩" + fmtNum(overflow * 30000) : ""), true);
+  checkProgress(false);
   if(fireEvent) setTimeout(() => { if(!modalStack.length) openEvent(); }, 460);
+  else setTimeout(drainPopups, 520);
   return true;
 }
-let optShowPromoHint = null;
 
 /* ============================================================
+   EVENTS/* ============================================================
    EVENTS
    ============================================================ */
 let currentEvent = null;
 function pickEvent(){
-  const pool = EVENTS.filter(e => (e.minLv || 1) <= state.level && state.recentEvents.indexOf(e.id) < 0);
-  const list = pool.length ? pool : EVENTS.filter(e => (e.minLv || 1) <= state.level);
+  const lvNow = Math.min(5, stageLv());
+  const pool = EVENTS.filter(e => (e.minLv || 1) <= lvNow && state.recentEvents.indexOf(e.id) < 0);
+  const list = pool.length ? pool : EVENTS.filter(e => (e.minLv || 1) <= lvNow);
   const ev = list[Math.floor(Math.random() * list.length)] || EVENTS[0];
   state.recentEvents = [ev.id].concat(state.recentEvents || []).slice(0, 3);
   persist();
@@ -1829,75 +2288,194 @@ $("#evChoices").addEventListener("click", e => {
 $("#evClose").addEventListener("click", closeEvent);
 
 /* ============================================================
-   PROMOTION
+   TYCOON ENGINE — 1초 틱 성장 루프 · 마일스톤 · 넥스트 미션 게이트
    ============================================================ */
-function syncPromoSubmit(){
-  const ok = $("#promoMemo").value.trim().length >= 5;
-  const b = $("#promoSubmit");
-  b.disabled = !ok;
-  b.textContent = ok ? "승급하기" : "한 줄 각오를 적으면 열려요 (5자 이상)";
+let tickGain = { students: 0, cash: 0 };
+
+function checkProgress(silent){
+  // 1) 수강생 마일스톤 — 풀스크린 축하 팝업
+  let guard = 0;
+  while(guard++ < 60){
+    let topDone = 0;
+    Object.keys(state.milestones).forEach(k => { topDone = Math.max(topDone, Number(k) || 0); });
+    const nextN = nextMilestoneAfter(topDone);
+    if(state.students < nextN) break;
+    if(state.milestones[nextN]) break;
+    state.milestones[nextN] = Date.now();
+    const mw = milestoneAt(nextN);
+    state.cash += mw.cash; state.lifetime += mw.cash; state.rep += mw.rep;
+    const stg = STAGES.find(s => s.min === nextN);
+    queuePopup({
+      kind: "milestone", n: nextN, countTo: nextN,
+      kicker: "MILESTONE!",
+      num: nextN.toLocaleString("ko-KR") + "명",
+      title: "드디어 수강생 " + nextN.toLocaleString("ko-KR") + "명 달성!",
+      tag: stg ? ("Lv." + stg.lv + " " + stg.name + " 진입! " + stg.tagline) : (nextN.toLocaleString("ko-KR") + "명 돌파! 학원이 또 한 번 커졌어요."),
+      rew: [{ cls:"cash", txt:"₩" + fmtNum(mw.cash) }, { cls:"rep", txt:"평판 +" + mw.rep }],
+      unlock: stg ? ("성장 단계 Lv." + stg.lv + " · " + stg.name) : ""
+    });
+  }
+  // 2) 넥스트 미션 게이트
+  guard = 0;
+  while(guard++ < 12){
+    const g = gateObj();
+    if(!g) break;
+    if(state.students < g.students) break;
+    if(!gateMissionDoneNow()) break;
+    const m = MISSION_BY_ID[g.mission];
+    state.gatesDone += 1;
+    state.cash += g.cash; state.lifetime += g.cash; state.rep += g.rep;
+    queuePopup({
+      kind: "gate", n: g.students,
+      kicker: "MISSION CLEAR!",
+      num: "목표 달성!",
+      title: "수강생 " + g.students + "명 목표 완료!",
+      tag: "「" + m.title + "」 실행 인증까지! " + (g.unlock || ""),
+      rew: [{ cls:"cash", txt:"₩" + fmtNum(g.cash) }, { cls:"rep", txt:"평판 +" + g.rep },
+            { cls:"stage", txt:"다음 목표 " + (GATES[state.gatesDone] ? GATES[state.gatesDone].students + "명" : "무한 확장") }],
+      unlock: ""
+    });
+    if(silent) break;
+  }
+  // 3) 단계 동기화
+  const sl = stageLv();
+  if(sl > (state.stage || 1)) state.stage = sl;
 }
-function openPromo(){
-  if(!canPromote()) return;
-  const next = nextLevelObj();
-  if(!next) return;
-  $("#promoModalTitle").textContent = "Lv." + next.lv + " " + next.name;
-  $("#promoModalReqs").innerHTML = Object.keys(currentLevel().nextReq).map(k =>
-    '<span class="req-chip ok">' + iconSvg("check", STAT[k].ink, 10) + STAT[k].label + " " + state.stats[k] + "</span>").join("");
-  $("#promoMemo").value = "";
-  syncPromoSubmit();
-  openModal("promoBack");
-  setTimeout(() => { try{ $("#promoMemo").focus(); }catch(e){} }, 260);
+
+function stepTick(silent){
+  const cap = capacity();
+  const inc = Math.max(0, Math.round(incomePerTick()));
+  state.cash += inc; state.lifetime += inc;
+  if(!silent) tickGain.cash += inc;
+  if(state.students < cap){
+    state.inflowAcc += inflowPerTick();
+    const add = Math.min(cap - state.students, Math.floor(state.inflowAcc + 1e-9));
+    if(add > 0){
+      state.inflowAcc -= add;
+      state.students += add;
+      if(!silent) tickGain.students += add;
+    }
+  } else {
+    state.inflowAcc = Math.min(state.inflowAcc, 0.99);
+  }
+  checkProgress(silent);
 }
-function submitPromo(){
-  const memo = $("#promoMemo").value.trim();
-  if(memo.length < 5) return false;
-  if(!canPromote()) return false;
-  promote(memo);
-  return true;
+
+let saveSoonTimer = null;
+function saveSoon(){
+  if(saveSoonTimer) return;
+  saveSoonTimer = setTimeout(() => { saveSoonTimer = null; state.lastSeen = Date.now(); persist(); }, 4000);
 }
-function promote(memo){
-  const prevLv = state.level;
-  bpOverview = false; bpPreview = null;
-  state.level = Math.min(5, state.level + 1);
-  state.promotedLog = state.promotedLog || [];
-  state.promotedLog.push({ from: prevLv, to: state.level, at: Date.now(), memo: memo || "" });
+
+function tickOnce(){
+  if(!state.onboarded) return;
+  const now = Date.now();
+  const elapsed = now - (state.lastTick || now);
+  if(elapsed < TICK_MS) return;
+  const steps = Math.min(Math.floor(elapsed / TICK_MS), OFFLINE_MAX_TICKS);
+  const beforeS = state.students;
+  tickGain = { students: 0, cash: 0 };
+  for(let i = 0; i < steps; i++) stepTick(false);
+  state.lastTick = now;
+  state.lastSeen = now;
+  if(steps > 0){
+    if(tickGain.students > 0){
+      bumpEl($("#tstatStudents"));
+      floatText("floatStudents", "+" + tickGain.students + "명");
+      if(state.students >= capacity()) setTicker("만석! 자리가 꽉 찼어요 — 책상·교실을 늘려 보세요.", true);
+      else setTicker("새 원생 " + tickGain.students + "명 등원! 이제 수강생 " + state.students + "명", true);
+    }
+    if(tickGain.cash > 0) floatText("floatCash", "+₩" + fmtWon(tickGain.cash));
+    renderHero();
+    renderGate();
+    syncFacilities();
+    if(state.students !== beforeS) renderMissions();
+    saveSoon();
+    drainPopups();
+  }
+}
+
+/* 오프라인 진행 보상 (최대 4시간) */
+function processOffline(){
+  const now = Date.now();
+  const elapsed = now - (state.lastTick || now);
+  if(elapsed < TICK_MS * 5){ state.lastTick = now; return; }
+  const steps = Math.min(Math.floor(elapsed / TICK_MS), OFFLINE_MAX_TICKS);
+  if(steps <= 0){ state.lastTick = now; return; }
+  const g0 = { students: state.students, cash: state.cash, rep: state.rep };
+  for(let i = 0; i < steps; i++) stepTick(true);
+  state.lastTick = now; state.lastSeen = now;
+  const addS = state.students - g0.students, addC = state.cash - g0.cash;
+  if(addS > 0 || addC >= 1000){
+    const mins = Math.floor(steps * TICK_MS / 60000);
+    const hrs = Math.floor(mins / 60), mm = mins % 60;
+    const offTag = $("#offTag");
+    if(offTag) offTag.textContent = "자리 비운 " + (hrs ? hrs + "시간 " : "") + (mm ? mm + "분 " : (mins ? "" : "잠깐 ")) + "동안 학원이 스스로 자랐어요. (최대 4시간)";
+    const rows = $("#offRows");
+    if(rows) rows.innerHTML =
+      '<div class="off-row"><span>새로 온 수강생</span><b>+' + addS + '명</b></div>' +
+      '<div class="off-row"><span>쌓인 수업료</span><b>+₩' + fmtNum(addC) + '</b></div>';
+    openModal("offBack", true);
+  }
   persist();
-  closeModal("promoBack");
-  const L = currentLevel();
-  renderAll();
-  // level-up dialog
-  $("#lvupNum").textContent = "Lv." + L.lv;
-  $("#lvupName").textContent = L.name;
-  $("#lvupTag").textContent = L.tagline;
-  const unlocked = MISSIONS.filter(m => m.minLv === L.lv);
-  $("#lvupUnlock").textContent = unlocked.length
-    ? "새 미션 해금! " + unlocked.map(m => "「" + m.title + "」").join(", ")
-    : (L.lv === 5 ? "모든 단계를 완주했어요. 이제 원장님은 전설입니다!" : "");
-  $("#lvupUnlock").hidden = !$("#lvupUnlock").textContent;
-  spawnConfetti();
-  openModal("lvupBack");
 }
+
+/* ---------- 풀스크린 축하 팝업 큐 ---------- */
+const popupQueue = [];
+let popupBusy = false;
+function queuePopup(p){ popupQueue.push(p); }
+function drainPopups(){
+  if(popupBusy || !popupQueue.length) return;
+  if(modalStack.length) return;
+  popupBusy = true;
+  showPopup(popupQueue.shift());
+}
+function showPopup(p){
+  $("#mileKicker").textContent = p.kicker || "MILESTONE!";
+  const numEl = $("#mileNum");
+  numEl.textContent = p.num || "";
+  numEl.classList.toggle("small", !p.countTo && (p.num || "").length > 4);
+  numEl.classList.remove("bump"); void numEl.offsetWidth; numEl.classList.add("bump");
+  $("#mileTitle").textContent = p.title || "";
+  $("#mileTag").textContent = p.tag || "";
+  $("#mileRew").innerHTML = (p.rew || []).map(r => '<span class="mile-chip ' + r.cls + '">' + escapeHtml(r.txt) + '</span>').join("");
+  const un = $("#mileUnlock");
+  un.hidden = !p.unlock; un.textContent = p.unlock || "";
+  $("#mileStars").textContent = p.kind === "milestone" ? "★ ★ ★" : "✦ ✦ ✦";
+  spawnConfetti("mileConfetti");
+  openModal("mileBack", true);
+  if(p.countTo){
+    const el = $("#mileNum"), t0 = performance.now();
+    (function up(now){
+      const k = Math.min(1, (now - t0) / 650);
+      const v = Math.max(1, Math.round(p.countTo * (1 - Math.pow(1 - k, 3))));
+      el.textContent = v.toLocaleString("ko-KR") + "명";
+      if(k < 1 && popupBusy) requestAnimationFrame(up);
+      else if(k >= 1) el.textContent = p.countTo.toLocaleString("ko-KR") + "명";
+    })(t0);
+  }
+}
+function closePopup(){
+  closeModal("mileBack");
+  popupBusy = false;
+  renderAll();
+  setTimeout(drainPopups, 420);
+}
+
 function spawnConfetti(boxId){
-  const box = $(boxId ? "#" + boxId : "#lvupConfetti");
+  const box = $(boxId ? "#" + boxId : "#mileConfetti");
   if(!box) return;
   const colors = ["#D96C4D", "#F3C651", "#4A7BB0", "#4E8A6C", "#22304F", "#E9B949"];
   let h = "";
-  for(let i = 0; i < 18; i++){
+  for(let i = 0; i < 26; i++){
     h += '<i style="left:' + (4 + Math.random() * 92) + '%;background:' + colors[i % colors.length] +
       ';animation-delay:' + (Math.random() * 0.5) + 's;width:' + (6 + Math.random() * 5) + 'px;height:' + (6 + Math.random() * 5) + 'px"></i>';
   }
   box.innerHTML = h;
 }
-$("#btnPromote").addEventListener("click", openPromo);
-$("#promoMemo").addEventListener("input", syncPromoSubmit);
-$("#promoMemo").addEventListener("keydown", e => { if(e.key === "Enter" && !$("#promoSubmit").disabled) submitPromo(); });
-$("#promoSubmit").addEventListener("click", submitPromo);
-$("#lvupClose").addEventListener("click", () => closeModal("lvupBack"));
-$("#lvupCard").addEventListener("click", () => { closeModal("lvupBack"); openCard(); });
-$("#lvupBack").addEventListener("click", e => { if(e.target.id === "lvupBack" || e.target.closest("#lvupClose")) closeModal("lvupBack"); });
 
 /* ============================================================
+   SHARE CARD (1080 × 1350)/* ============================================================
    SHARE CARD (1080 × 1350)
    ============================================================ */
 const CARD_W = 1080, CARD_H = 1350;
@@ -1944,7 +2522,7 @@ async function renderCard(){
   const cv = $("#cardCanvas");
   const ctx = cv.getContext("2d");
   const W = CARD_W, H = CARD_H;
-  const L = currentLevel();
+  const L = curStage();
   const st = state.stats;
   const titleText = getTitle();
   const navy = "#22304F", paper = "#FFFDF7", cream = "#FFF6E4", gold = "#F3C651", goldDeep = "#C9922E", coral = "#D96C4D";
@@ -1983,11 +2561,11 @@ async function renderCard(){
   fitPx(ctx, L.name, 40, W - nx - 56 - 190, "Galmuri11");
   ctx.fillText(L.name, nx, 184);
   ctx.font = "24px " + GAL_FONT; ctx.fillStyle = "#5A6786";
-  ctx.fillText("재원 " + L.students + "명 · 실행 인증 " + (state.totalDone || 0) + "컷 · 연속 " + (state.streak.count || 0) + "일", nx, 228);
+  ctx.fillText("수강생 " + state.students + "명 · 누적 매출 ₩" + fmtWon(state.lifetime) + " · 평판 " + state.rep, nx, 228);
   // 5 tier stars
   for(let i = 0; i < 5; i++){
     starPath(ctx, W - 56 - (4 - i) * 40, 156, 16);
-    if(i < L.lv){ ctx.fillStyle = gold; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = navy; ctx.stroke(); }
+    if(i < Math.min(5, L.lv)){ ctx.fillStyle = gold; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = navy; ctx.stroke(); }
     else { ctx.lineWidth = 3; ctx.strokeStyle = "rgba(34,48,79,.30)"; ctx.stroke(); }
   }
 
@@ -1995,7 +2573,7 @@ async function renderCard(){
   const sx = 52, sy = 250, sw = W - 104, sh = 560;
   ctx.save(); rr(ctx, sx, sy, sw, sh, 26); ctx.clip();
   ctx.translate(sx, sy - 8);
-  drawScene(ctx, sw, Math.round(sw * 110 / 180), { level: L.lv, academy: state.academy || "나의 첫 학원", t: 1.4, still: true });
+  drawScene(ctx, sw, Math.round(sw * 110 / 180), { level: sceneLv(), academy: state.academy || "나의 첫 학원", t: 1.4, still: true });
   ctx.restore();
   rr(ctx, sx, sy, sw, sh, 26); ctx.lineWidth = 7; ctx.strokeStyle = navy; ctx.stroke();
   // name plate
@@ -2204,11 +2782,6 @@ document.addEventListener("click", e => {
   const b = e.target.closest ? e.target.closest("[data-boost]") : null;
   if(b) fireBoost(b.getAttribute("data-boost"));
 });
-$("#promoCheatOpen").addEventListener("click", () => openCheatShop($("#promoCheatHook").dataset.cheat || null));
-$("#promoCheatBoost").addEventListener("click", () => {
-  const cid = $("#promoCheatHook").dataset.cheat || "monster";
-  fireBoost(cid);
-});
 $("#topCardBtn").addEventListener("click", openCard);
 $("#barCardBtn").addEventListener("click", openCard);
 $("#bpToggle").addEventListener("click", () => {
@@ -2220,13 +2793,38 @@ $("#bpStages").addEventListener("click", e => {
   if(!b) return;
   const lv = Number(b.getAttribute("data-lv"));
   bpOverview = false;
-  bpPreview = (lv === state.level) ? null : lv;
+  bpPreview = (lv === sceneLv()) ? null : lv;
   renderBpRoad(); drawSceneCanvas();
 });
 $("#bpPreviewExit").addEventListener("click", () => {
   bpPreview = null;
   renderBpRoad(); drawSceneCanvas();
 });
+
+/* ---------- v6 타이쿤 바인딩 ---------- */
+$("#gateGo").addEventListener("click", () => {
+  const g = gateObj();
+  if(!g) return;
+  if(gateMissionDoneNow()){
+    const exp = $("#expCard");
+    if(exp && exp.scrollIntoView) exp.scrollIntoView({ behavior: "smooth", block: "start" });
+    toast("미션은 완료! 수강생 " + g.students + "명까지 " + Math.max(0, g.students - state.students) + "명 남았어요");
+    return;
+  }
+  openMission(g.mission);
+});
+$("#facList").addEventListener("click", e => {
+  const b = e.target.closest("[data-buy]");
+  if(b && !b.disabled) buyFacility(b.getAttribute("data-buy"));
+});
+$("#tstatStudents").addEventListener("click", () => {
+  if(state.students >= capacity()){
+    const exp = $("#expCard");
+    if(exp && exp.scrollIntoView) exp.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+$("#mileClose").addEventListener("click", closePopup);
+$("#offClose").addEventListener("click", () => closeModal("offBack"));
 
 $("#tabs").addEventListener("click", e => {
   const t = e.target.closest(".tab");
@@ -2249,18 +2847,35 @@ function init(){
   $("#brandMark").innerHTML = iconSvg("crown", "#F3C651", 20);
   $("#setupLogo").innerHTML = iconSvg("crown", "#F3C651", 30);
   $("#dzIcon").innerHTML = iconSvg("camera", "#8E98AF", 30);
+  $("#icoStudents").innerHTML = iconSvg("students", "#B24E32", 14);
+  $("#icoCash").innerHTML = iconSvg("cash", "#946B12", 14);
+  $("#icoRep").innerHTML = iconSvg("star", "#2F6147", 14);
   // 💎 현질 상점 라벨 (픽셀 보석 아이콘 + 상점 이름)
   $("#topCheatBtn").innerHTML = iconSvg("gem", "#F3C651", 12) + " 상점";
   $("#barCheatBtn").innerHTML = iconSvg("gem", "#946B12", 13) + " 현질 상점";
   $("#teaserTitle").innerHTML = iconSvg("gem", "#946B12", 15) + " 현질 상점";
   $("#boostTitle").innerHTML = iconSvg("gem", "#946B12", 15) + " 현질 치트키 발동 슬롯";
   $("#cheatTitle").innerHTML = iconSvg("gem", "#C8942B", 17) + " 원장님 시간 사는 현질 상점";
+  loadState();
   buildStats();
   buildBpRoad();
-  loadState();
+  buildFacilities();
   sceneT0 = performance.now();
   renderAll();
-  if(!state.onboarded) openSetup("onboard");
+  if(!state.onboarded){
+    openSetup("onboard");
+  } else {
+    processOffline();
+    renderAll();
+  }
+  setInterval(tickOnce, 400);
+  document.addEventListener("visibilitychange", () => {
+    if(document.hidden){ if(state.onboarded){ state.lastTick = Date.now(); state.lastSeen = Date.now(); persist(); } }
+    else if(state.onboarded){ tickOnce(); }
+  });
+  window.addEventListener("beforeunload", () => {
+    if(state.onboarded){ state.lastTick = Date.now(); state.lastSeen = Date.now(); persist(); }
+  });
   if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
     window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
   }
@@ -2273,18 +2888,31 @@ function init(){
 }
 window.__dm = {
   state: () => JSON.parse(JSON.stringify(state)),
+  storage: () => { try{ return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); }catch(e){ return null; } },
+  stage: () => curStage(),
+  stageLv: () => stageLv(),
+  cap: () => capacity(),
+  gate: () => ({ idx: state.gatesDone, gate: gateObj(), done: gateMissionDoneNow() }),
+  gates: () => GATES,
+  facilities: () => FACILITIES,
+  facCost: (id) => facCost(FAC_BY_ID[id]),
+  buy: (id) => buyFacility(id),
+  tick: (n) => { for(let i = 0; i < (n || 1); i++) stepTick(false); state.lastTick = Date.now(); renderAll(); drainPopups(); },
+  adv: (sec) => { for(let i = 0; i < (sec || 1); i++) stepTick(false); state.lastTick = Date.now(); renderAll(); drainPopups(); },
+  queue: () => popupQueue.slice(),
+  closePopup: closePopup,
+  popupOpen: () => modalStack.indexOf("mileBack") >= 0,
+  offline: (minutes) => { state.lastTick = Date.now() - Math.max(0, Number(minutes) || 0) * 60000; processOffline(); renderAll(); },
+  patch: (obj) => { Object.assign(state, obj); persist(); renderAll(); },
   bp: () => ({ overview: bpOverview, preview: bpPreview }),
   bpToggle: () => { $("#bpToggle").click(); },
   bpStage: (lv) => { const b = document.querySelector('.bp-stage[data-lv="' + lv + '"]'); if(b) b.click(); },
   getTitle: getTitle,
-  canPromote: canPromote,
   openMission: openMission,
   submitMission: submitMission,
   openEvent: (id) => openEvent(id ? EVENTS.find(e => e.id === id) : null),
   chooseEventOption: chooseEventOption,
   closeEvent: closeEvent,
-  openPromo: openPromo,
-  submitPromo: submitPromo,
   openCard: openCard,
   renderCard: renderCard,
   openModal: openModal,
@@ -2293,7 +2921,8 @@ window.__dm = {
   openBoost: (cheatId) => fireBoost(cheatId),
   openCheatShop: (cid) => openCheatShop(cid || null),
   boostsToday: () => JSON.parse(JSON.stringify(boostsToday())),
-  cheats: () => CHEATS
+  cheats: () => CHEATS,
+  reset: () => { localStorage.removeItem(STORE_KEY); location.reload(); }
 };
 init();
 })();
