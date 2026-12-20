@@ -26,7 +26,8 @@
 - 간판 글자는 일반 표기만: `EPL`, `영어학원`, `공부방`, `1관`, `2관`, `문구점`, `분식`, `상담실`. (학생·학원 실명 없음)
 - 외부 이미지·AI 생성 이미지 없이 `tests/make_art_v7.py`(PIL, 논리 320×200 → 4배 최근접 = 1280×800)로 직접 그림. Galmuri11 픽셀 폰트로 간판 글자를 1비트 크리스프하게 렌더.
 - 서비스 워커 캐시 `director-maker-v6` → **`director-maker-v7`** (기존 설치 사용자에게 새 아트 반영).
-- 단계별 검증 스크린샷: `screenshots/art-v7-lv1.png` ~ `art-v7-lv5.png`(1080×660 스테이지 캔버스), 라이브 확인 `art-v7-live.png`, 청사진 오버뷰 `art-v7-overview-lv5.png`.
+- 단계별 검증 스크린샷: `screenshots/art-v7-lv1.png` ~ `art-v7-lv5.png`(1080×660 스테이지 캔버스 · 같은 단계 모바일 화면 `-page.png`), 라이브 확인 `art-v7-live.png`(Lv.4 2관 화면), 청사진 오버뷰 `art-v7-overview-lv5.png`.
+- 검증: `tests/e2e_tycoon_test.py` **84/84 PASS** 유지 · 라이브 모바일 390×844 가로 스크롤 0 · 콘솔 에러 0 · 새 아트 5장(1280×800) 로드 · 캐시 `director-maker-v7` 확인.
 
 ---
 
