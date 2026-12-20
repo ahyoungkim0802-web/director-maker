@@ -1,9 +1,9 @@
 /* ============================================================
-   원장 메이커 — 성장 청사진(도트 픽셀 아트 하늘섬) 렌더 엔진 v2
+   원장 메이커 — 성장 청사진(도트 픽셀 아트 동네 학원 건물) 렌더 엔진 v3
    - 코드로 건물/사람을 그리지 않고, 미리 만든 고퀄리티 도트 픽셀 아트
-     assets/lv1.png ~ lv5.png (1280×800, 파스텔 하늘 + 구름 + 하늘섬)를
+     assets/lv1.png ~ lv5.png (1280×800, 파스텔 하늘 + 동네 골목·거리·학원 건물)를
      메인 스테이지 · 5단계 로드맵 오버뷰 · 성적표 카드 · 광고 소재에 공용으로 씁니다.
-   - Lv.1 작은 오두막 섬 → Lv.5 금빛 돔 본사 타워의 거대한 하늘섬.
+   - Lv.1 상가의 작은 단칸 공부방 → Lv.4 두 동이 붙은 1관·2관 → Lv.5 큰 학원 빌딩 + 2관.
    - API (window.DMBlueprint)
      · ready            : 5장 로드 완료 Promise
      · isReady()
@@ -117,7 +117,7 @@ function drawPlaceholder(ctx, W, H, lv) {
   ctx.font = Math.round(H * 0.07) + "px " + FONT_PIX;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText("Lv." + lv + " 하늘섬 불러오는 중…", W / 2, H * 0.62);
+  ctx.fillText("Lv." + lv + " 학원 불러오는 중…", W / 2, H * 0.62);
 }
 
 /* 떠다니는 반짝 가루 — 아주 옅게, 픽셀 아트를 가리지 않음 */
@@ -135,7 +135,7 @@ function drawMotes(ctx, W, H, t, lv, still) {
   }
 }
 
-/* Lv.5 전설 섬 — 금빛 반짝임 + 살짝 날리는 색종이 */
+/* Lv.5 전설의 거리 — 금빛 반짝임 + 살짝 날리는 색종이 */
 function drawConfetti(ctx, W, H, t) {
   const cols = ["#F3C651", "#FF9B7C", "#8FE4FF", "#FFE9A8", "#B6E38B"];
   for (let i = 0; i < 16; i++) {
@@ -153,7 +153,7 @@ function drawConfetti(ctx, W, H, t) {
 }
 
 /* ------------------------------------------------------------
-   메인 스테이지 — 해당 레벨 하늘섬 한 장을 꽉 차게
+   메인 스테이지 — 해당 레벨 학원 건물 한 장을 꽉 차게
    ------------------------------------------------------------ */
 function drawScene(ctx, W, H, opt) {
   opt = opt || {};
@@ -173,7 +173,7 @@ function drawScene(ctx, W, H, opt) {
   if (opt.mini) {
     drawCover(ctx, img, 0, 0, W, H, 1.02, 0, 0);
   } else {
-    // 천천히 둥둥 떠 있는 하늘섬 (줌 1.045 로 가장자리 노출 방지)
+    // 천천히 살짝 흔들리는 스테이지 (줌 1.045 로 가장자리 노출 방지)
     const bob = still ? 0 : Math.sin(t * 0.85 + lv * 0.6) * H * 0.007;
     drawCover(ctx, img, 0, 0, W, H, 1.045, 0, bob);
     drawMotes(ctx, W, H, t, lv, still);
@@ -183,7 +183,7 @@ function drawScene(ctx, W, H, opt) {
 }
 
 /* ------------------------------------------------------------
-   5단계 성장 로드맵 오버뷰 — Lv.1 → Lv.5 하늘섬이 점점 커지며 한 화면에
+   5단계 성장 로드맵 오버뷰 — Lv.1 → Lv.5 학원 건물이 점점 커지며 한 화면에
    (1080×660 기준 좌표계로 그린 뒤 W,H 에 맞춰 스케일)
    ------------------------------------------------------------ */
 const STAGE_TILES = [
@@ -265,13 +265,13 @@ function drawOverview(ctx, W, H, opt) {
   ctx.fillText("성장 청사진", 34, 52);
   ctx.fillStyle = INK_SOFT;
   ctx.font = "16px " + FONT_PIX;
-  ctx.fillText("하늘섬이 자라는 5단계 로드맵", 188, 52);
+  ctx.fillText("동네 학원이 자라는 5단계 로드맵", 188, 52);
   ctx.textAlign = "right";
   ctx.fillStyle = INK;
   ctx.font = "18px " + FONT_PIX;
   ctx.fillText("Lv." + cur + " / 5 · " + LEVEL_INFO[cur - 1].short, 1046, 52);
 
-  /* 5개 하늘섬 타일 — 갈수록 커지며 오른쪽 위로 */
+  /* 5개 학원 타일 — 갈수록 커지며 오른쪽 위로 */
   STAGE_TILES.forEach(function (tl, idx) {
     const info = LEVEL_INFO[idx];
     const img = IMGS[idx];
