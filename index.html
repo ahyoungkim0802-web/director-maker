@@ -2305,6 +2305,7 @@ function checkProgress(silent){
     const mw = milestoneAt(nextN);
     state.cash += mw.cash; state.lifetime += mw.cash; state.rep += mw.rep;
     const stg = STAGES.find(s => s.min === nextN);
+    const nextStg = stg ? (STAGES[stg.lv] || null) : null;
     queuePopup({
       kind: "milestone", n: nextN, countTo: nextN,
       kicker: "MILESTONE!",
@@ -2312,7 +2313,7 @@ function checkProgress(silent){
       title: "드디어 수강생 " + nextN.toLocaleString("ko-KR") + "명 달성!",
       tag: stg ? ("Lv." + stg.lv + " " + stg.name + " 진입! " + stg.tagline) : (nextN.toLocaleString("ko-KR") + "명 돌파! 학원이 또 한 번 커졌어요."),
       rew: [{ cls:"cash", txt:"₩" + fmtNum(mw.cash) }, { cls:"rep", txt:"평판 +" + mw.rep }],
-      unlock: stg ? ("성장 단계 Lv." + stg.lv + " · " + stg.name) : ""
+      unlock: nextStg ? ("다음 단계 Lv." + nextStg.lv + " " + nextStg.name + "까지 " + Math.max(0, nextStg.min - state.students) + "명 남았어요!") : (stg ? "최종 단계 달성! 이제부터는 기록입니다." : "")
     });
   }
   // 2) 넥스트 미션 게이트
